@@ -4,12 +4,17 @@
 - timeouts; retries on connect/timeout errors, 5xx and 429 (honouring `Retry-After`, capped)
 - an honest User-Agent
 - never logs or raises with query strings (they can carry API keys): errors show scheme://host/path only
+
+Thread-safe: the runner fetches different sources in parallel. Per-host spacing is reserved under a lock,
+so two adapters on one host (e.g. two Greenhouse boards) still keep the minimum interval. Error counts are
+also kept per thread, so each source's health reports only its own errors.
 """
 
 from __future__ import annotations
 
 import email.utils
 import ssl
+import threading
 import time
 from collections.abc import Callable, Mapping
 from datetime import UTC, datetime
@@ -77,6 +82,10 @@ class HttpClient:
         self._monotonic = monotonic or time.monotonic
         self._wall_clock = wall_clock or (lambda: datetime.now(UTC))
         self._last: dict[str, float] = {}
+        self._lock = threading.Lock()
+        self._local = threading.local()
+        self._group_until: dict[str, float] = {}
+        self._group_backoff_used: set[str] = set()
         self._client = httpx.Client(
             headers={"User-Agent": cfg.user_agent, "Accept": "application/json"},
             timeout=cfg.timeout_seconds,
@@ -96,13 +105,43 @@ class HttpClient:
     def __exit__(self, *exc: object) -> None:
         self.close()
 
+    def sleep(self, seconds: float) -> None:
+        if seconds > 0:
+            self._sleep(seconds)
+
     def _wait_for_host(self, host: str) -> None:
-        last = self._last.get(host)
-        if last is not None:
-            wait = self.cfg.per_host_min_interval_seconds - (self._monotonic() - last)
-            if wait > 0:
-                self._sleep(wait)
-        self._last[host] = self._monotonic()
+        with self._lock:  # reserve the next slot for this host, then sleep outside the lock
+            now = self._monotonic()
+            last = self._last.get(host)
+            slot = now if last is None else max(now, last + self.cfg.per_host_min_interval_seconds)
+            self._last[host] = slot
+        self.sleep(slot - now)
+
+    def _count_error(self) -> None:
+        with self._lock:
+            self.errors += 1
+        self._local.errors = self.thread_errors() + 1
+
+    def thread_errors(self) -> int:
+        """Errors counted on the calling thread (one source runs on one thread at a time)."""
+        return getattr(self._local, "errors", 0)
+
+    # a shared pause for a group of hosts (Workday's global 429 backoff, §6)
+
+    def hold_group(self, group: str, seconds: float) -> bool:
+        """Pause every request of `group` for `seconds`. Only the first call per client (= per run) takes
+        effect and returns True; later calls return False (the caller then gives up on that source)."""
+        with self._lock:
+            if group in self._group_backoff_used:
+                return False
+            self._group_backoff_used.add(group)
+            self._group_until[group] = self._monotonic() + seconds
+        return True
+
+    def wait_group(self, group: str) -> None:
+        with self._lock:
+            wait = self._group_until.get(group, 0.0) - self._monotonic()
+        self.sleep(wait)
 
     def request(
         self,
@@ -112,29 +151,35 @@ class HttpClient:
         params: Mapping[str, Any] | None = None,
         json: Any = None,
         headers: Mapping[str, str] | None = None,
+        retry_429: bool = True,
     ) -> httpx.Response:
         """Send with politeness + retries. Returns the final response for any non-retryable status
-        (callers decide what 4xx means); raises HttpError when retries are exhausted."""
+        (callers decide what 4xx means); raises HttpError when retries are exhausted.
+
+        `retry_429=False` hands a 429 straight back, for callers with their own policy (Workday)."""
         host = urlsplit(url).netloc.lower()
         attempts = self.cfg.max_retries + 1
         for attempt in range(attempts):
             self._wait_for_host(host)
-            self.requests += 1
+            with self._lock:
+                self.requests += 1
             try:
                 resp = self._client.request(method, url, params=params, json=json, headers=headers)
             except httpx.TransportError as e:
-                self.errors += 1
+                self._count_error()
                 if attempt + 1 < attempts:
-                    self._sleep(2.0**attempt)
+                    self.sleep(2.0**attempt)
                     continue
                 raise HttpError(method, url, None, type(e).__name__) from None
             if resp.status_code not in RETRY_STATUSES:
                 return resp
-            self.errors += 1
+            self._count_error()
+            if resp.status_code == 429 and not retry_429:
+                return resp
             if attempt + 1 >= attempts:
                 raise HttpError(method, url, resp.status_code)
             delay = retry_after_seconds(resp.headers.get("Retry-After"), self._wall_clock())
-            self._sleep(min(MAX_RETRY_AFTER_SECONDS, delay if delay is not None else 2.0**attempt))
+            self.sleep(min(MAX_RETRY_AFTER_SECONDS, delay if delay is not None else 2.0**attempt))
         raise AssertionError("unreachable")
 
     def get_json(self, url: str, *, params: Mapping[str, Any] | None = None) -> Any:

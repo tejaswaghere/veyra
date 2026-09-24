@@ -11,10 +11,11 @@ from veyra.sources.base import SourceAdapter
 from veyra.sources.greenhouse import GreenhouseAdapter
 from veyra.sources.jibe import JibeAdapter
 from veyra.sources.lever import LeverAdapter
+from veyra.sources.workday import WorkdayAdapter
 
 ADAPTERS: dict[str, type[SourceAdapter]] = {
-    a.kind: a for a in (GreenhouseAdapter, LeverAdapter, JibeAdapter)
-}  # workday (M5), adzuna (M8), email (M9) join here
+    a.kind: a for a in (GreenhouseAdapter, LeverAdapter, JibeAdapter, WorkdayAdapter)
+}  # adzuna (M8), email (M9) join here
 
 
 def build_adapters(
@@ -33,7 +34,8 @@ def build_adapters(
         name = f"{kind}:{company.id}"
         if wanted and kind not in wanted and name not in wanted:
             continue
-        adapters.append(cls(kind_cfg, company, http, clock))
+        extra = {"locations": cfg.profile.locations} if kind == "workday" else {}  # India facet detection
+        adapters.append(cls(kind_cfg, company, http, clock, **extra))
     if wanted:
         known = {a.kind for a in adapters} | {a.name for a in adapters}
         unknown = sorted(wanted - known)

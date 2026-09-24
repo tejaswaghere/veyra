@@ -160,5 +160,10 @@ def _split_multi(raw: str) -> list[str]:
     return [p.strip() for p in re.split(r"\s*[;|]\s*|\s+/\s+", raw) if p.strip()]
 
 
+def is_placeholder(raw: str) -> bool:
+    """Workday's "2 Locations": a count, not a place."""
+    return bool(_PLACEHOLDER.match(raw))
+
+
 def is_known(loc: Location) -> bool:
     return loc.country is not None or loc.tier is not None or loc.remote != "no"

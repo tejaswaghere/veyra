@@ -1,0 +1,842 @@
+{
+ "total": 501,
+ "jobPostings": [
+  {
+   "title": "Associate II, Client Contact",
+   "externalPath": "/job/IND-HRYN-402/Associate-II--Client-Contact_JR0309624",
+   "timeType": "Full time",
+   "locationsText": "IND HRYN 402",
+   "postedOn": "Posted Today",
+   "bulletFields": [
+    "JR0309624"
+   ]
+  },
+  {
+   "title": "Associate II, BPS Operations Processing",
+   "externalPath": "/job/US-WI-MKE-4900/Associate-II--BPS-Operations-Processing_JR0309510",
+   "timeType": "Full time",
+   "locationsText": "US WI MKE 4900",
+   "postedOn": "Posted Today",
+   "bulletFields": [
+    "JR0309510"
+   ]
+  },
+  {
+   "title": "Director, Production Operations",
+   "externalPath": "/job/US-NY-NYC-OVA-FLR62/Director--Production-Operations_JR0308742",
+   "timeType": "Full time",
+   "locationsText": "US NY NYC OVA FLR62",
+   "postedOn": "Posted Today",
+   "bulletFields": [
+    "JR0308742"
+   ]
+  },
+  {
+   "title": "Director, Production Operations",
+   "externalPath": "/job/US-NY-NYC-OVA-FLR62/Director--Production-Operations_JR0308743",
+   "timeType": "Full time",
+   "locationsText": "US NY NYC OVA FLR62",
+   "postedOn": "Posted Today",
+   "bulletFields": [
+    "JR0308743"
+   ]
+  },
+  {
+   "title": "Manager, Software Engineering",
+   "externalPath": "/job/US-FL-JAX-347/Manager--Software-Engineering_JR0309129",
+   "timeType": "Full time",
+   "locationsText": "US FL JAX 347",
+   "postedOn": "Posted Today",
+   "bulletFields": [
+    "JR0309129"
+   ]
+  },
+  {
+   "title": "AWS Production & Payment Application Support",
+   "externalPath": "/job/IND-PUNE-FL7/AWS-Production---Payment-Application-Support_JR0309769",
+   "timeType": "Full time",
+   "locationsText": "IND PUNE FL7",
+   "postedOn": "Posted Today",
+   "bulletFields": [
+    "JR0309769"
+   ]
+  },
+  {
+   "title": "Treasury Management Application Support (Quantum)",
+   "externalPath": "/job/IND-PUNE-FL7/Treasury-Management-Application-Support--Quantum-_JR0309768",
+   "timeType": "Full time",
+   "locationsText": "IND PUNE FL7",
+   "postedOn": "Posted Today",
+   "bulletFields": [
+    "JR0309768"
+   ]
+  },
+  {
+   "title": "Senior Production Support Analyst",
+   "externalPath": "/job/TUN-ARIA-150/Senior-Production-Support-Analyst_JR0308887",
+   "timeType": "Full time",
+   "locationsText": "TUN ARIA 150",
+   "postedOn": "Posted Today",
+   "bulletFields": [
+    "JR0308887"
+   ]
+  },
+  {
+   "title": "Associate II, Client Contact",
+   "externalPath": "/job/IND-HRYN-402/Associate-II--Client-Contact_JR0309616",
+   "timeType": "Full time",
+   "locationsText": "IND HRYN 402",
+   "postedOn": "Posted Today",
+   "bulletFields": [
+    "JR0309616"
+   ]
+  },
+  {
+   "title": "Cloud Engg (AWS ,Azure)",
+   "externalPath": "/job/IND-BNGL-FL2-3-TWR-3/Cloud-Engg--AWS--Azure-_JR0309799",
+   "timeType": "Full time",
+   "locationsText": "IND BNGL FL2-3 TWR 3",
+   "postedOn": "Posted Today",
+   "bulletFields": [
+    "JR0309799"
+   ]
+  },
+  {
+   "title": "Leave of Absence and Benefits Analyst",
+   "externalPath": "/job/GBR-MLTN-120/Leave-of-Absence-and-Benefits-Analyst_JR0309083",
+   "timeType": "Full time",
+   "locationsText": "GBR MLTN 120",
+   "postedOn": "Posted Today",
+   "bulletFields": [
+    "JR0309083"
+   ]
+  },
+  {
+   "title": "Loan Syndication - Collateral Admin Role",
+   "externalPath": "/job/IND-PUNE-FL7/Loan-Syndication---Collateral-Admin-Role_JR0309540",
+   "timeType": "Full time",
+   "locationsText": "IND PUNE FL7",
+   "postedOn": "Posted Today",
+   "bulletFields": [
+    "JR0309540"
+   ]
+  },
+  {
+   "title": "Principal Analyst - Corporate & External Affairs",
+   "externalPath": "/job/IRL-DUBL-11-12/Principal-Analyst---Corporate---External-Affairs_JR0309225",
+   "timeType": "Full time",
+   "locationsText": "IRL DUBL 11-12",
+   "postedOn": "Posted Today",
+   "bulletFields": [
+    "JR0309225"
+   ]
+  },
+  {
+   "title": "Engineer Lead, Software (Snowflate, Python, DBT)",
+   "externalPath": "/job/IND-CHNN-32-AB-3FL-STE-C-D/Engineer-Lead--Software--Snowflate--Python--DBT-_JR0309801-1",
+   "timeType": "Full time",
+   "locationsText": "IND CHNN 32 A&B 3FL STE C-D",
+   "postedOn": "Posted Today",
+   "bulletFields": [
+    "JR0309801"
+   ]
+  },
+  {
+   "title": "Senior Manager, Cloud Engineering",
+   "externalPath": "/job/GBR-KNRB-ST-JAMES/Senior-Manager--Cloud-Engineering_JR0309378",
+   "timeType": "Full time",
+   "locationsText": "GBR KNRB ST JAMES",
+   "postedOn": "Posted Today",
+   "bulletFields": [
+    "JR0309378"
+   ]
+  },
+  {
+   "title": "Treasury/ Payment Application Support - Swift/TRAX/Quantum – 3-6 Yrs – 24/5 Rotational Shift – Pune",
+   "externalPath": "/job/IND-PUNE-FL7/Treasury--Payment-Application-Support---Swift-TRAX-Quantum---3-6-Yrs---24-5-Rotational-Shift---Pune_JR0309770",
+   "timeType": "Full time",
+   "locationsText": "IND PUNE FL7",
+   "postedOn": "Posted Today",
+   "bulletFields": [
+    "JR0309770"
+   ]
+  },
+  {
+   "title": "Analyst Lead, Compliance (Payments Domain)",
+   "externalPath": "/job/IND-PUNE-FL7/Analyst-Lead--Compliance_JR0309053",
+   "timeType": "Full time",
+   "locationsText": "IND PUNE FL7",
+   "postedOn": "Posted Today",
+   "bulletFields": [
+    "JR0309053"
+   ]
+  },
+  {
+   "title": "Cards/Payments - Automation QA",
+   "externalPath": "/job/IND-CHNN-32-AB-3FL-STE-C-D/Cards-Payments---Automation-QA_JR0309790",
+   "timeType": "Full time",
+   "locationsText": "IND CHNN 32 A&B 3FL STE C-D",
+   "postedOn": "Posted Today",
+   "bulletFields": [
+    "JR0309790"
+   ]
+  },
+  {
+   "title": "Supervisor, Client Contact",
+   "externalPath": "/job/IND-HRYN-402/Supervisor--Client-Contact_JR0308198",
+   "timeType": "Full time",
+   "locationsText": "IND HRYN 402",
+   "postedOn": "Posted Today",
+   "bulletFields": [
+    "JR0308198"
+   ]
+  },
+  {
+   "title": "Supervisor, Client Contact",
+   "externalPath": "/job/IND-HRYN-402/Supervisor--Client-Contact_JR0305051-1",
+   "timeType": "Full time",
+   "locationsText": "IND HRYN 402",
+   "postedOn": "Posted Today",
+   "bulletFields": [
+    "JR0305051"
+   ]
+  }
+ ],
+ "facets": [
+  {
+   "facetParameter": "timeType",
+   "descriptor": "Full/Part-time",
+   "values": [
+    {
+     "descriptor": "Full time",
+     "id": "3a87763b9d0a10238c90353c358d1c1d",
+     "count": 498
+    },
+    {
+     "descriptor": "Part time",
+     "id": "3a87763b9d0a10238c9035166afd1c1c",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "facetParameter": "workerSubType",
+   "descriptor": "Job Type",
+   "values": [
+    {
+     "descriptor": "Fixed Term (Fixed Term)",
+     "id": "a2088ec533f41026080d82fbfcbc1387",
+     "count": 1
+    },
+    {
+     "descriptor": "Regular",
+     "id": "a2088ec533f41026080d724dc8701384",
+     "count": 488
+    },
+    {
+     "descriptor": "Temporary",
+     "id": "a2088ec533f41026080d7dfd0c391385",
+     "count": 12
+    }
+   ]
+  },
+  {
+   "facetParameter": "jobFamilyGroup",
+   "descriptor": "Job Category",
+   "values": [
+    {
+     "descriptor": "Administrative",
+     "id": "0e1af0e1ee1d1001836c3bbdc7940000",
+     "count": 1
+    },
+    {
+     "descriptor": "Analytics & AI",
+     "id": "d26eff0fee761001831d2319121c0000",
+     "count": 4
+    },
+    {
+     "descriptor": "Architecture",
+     "id": "fea3e38a3564100183196e657c1e0000",
+     "count": 1
+    },
+    {
+     "descriptor": "BPS",
+     "id": "041bdfd5e4d01001834c7fdbd0320000",
+     "count": 30
+    },
+    {
+     "descriptor": "Business Ops & Leadership",
+     "id": "67bfefe10eff1001833a9e2885240000",
+     "count": 2
+    },
+    {
+     "descriptor": "Client Contact Management",
+     "id": "041bdfd5e4d01001834c93b101a70000",
+     "count": 16
+    },
+    {
+     "descriptor": "Client Services Management (New)",
+     "id": "0e1af0e1ee1d1001836c8b8a29230000",
+     "count": 35
+    },
+    {
+     "descriptor": "Engineering",
+     "id": "041bdfd5e4d01001834cb559a5f10000",
+     "count": 104
+    },
+    {
+     "descriptor": "Finance",
+     "id": "d26eff0fee761001831d7e66edfa0000",
+     "count": 9
+    },
+    {
+     "descriptor": "Learning",
+     "id": "7f383875dd521001834598af68560000",
+     "count": 1
+    },
+    {
+     "descriptor": "Legal (New)",
+     "id": "d26eff0fee761001831d97a4a9120000",
+     "count": 22
+    },
+    {
+     "descriptor": "Marketing & Communications",
+     "id": "7f383875dd5210018345b02252560000",
+     "count": 4
+    },
+    {
+     "descriptor": "Other (New)",
+     "id": "a0b9127138f4100183637a54f3710000",
+     "count": 12
+    },
+    {
+     "descriptor": "People Office (New)",
+     "id": "041bdfd5e4d01001834cfa78ccf10000",
+     "count": 19
+    },
+    {
+     "descriptor": "Procurement & Supply Chain",
+     "id": "d26eff0fee761001831dc4bc6eee0000",
+     "count": 4
+    },
+    {
+     "descriptor": "Product",
+     "id": "a0b9127138f4100183639e55ae1b0000",
+     "count": 13
+    },
+    {
+     "descriptor": "Product & Solutions",
+     "id": "67bfefe10eff1001833b3277b0650000",
+     "count": 1
+    },
+    {
+     "descriptor": "Production Operations & Support",
+     "id": "67bfefe10eff1001833b3b79caf00000",
+     "count": 59
+    },
+    {
+     "descriptor": "Professional Services (New)",
+     "id": "67bfefe10eff1001833b4349ae3b0000",
+     "count": 38
+    },
+    {
+     "descriptor": "Project & Program Management",
+     "id": "972f8275a36e1001836b7a7c77eb0000",
+     "count": 17
+    },
+    {
+     "descriptor": "Revenue Operations & Support",
+     "id": "041bdfd5e4d01001834d46d1949c0000",
+     "count": 4
+    },
+    {
+     "descriptor": "Risk Management (New)",
+     "id": "a0b9127138f410018363dcbf33160000",
+     "count": 8
+    },
+    {
+     "descriptor": "Sales (New)",
+     "id": "67bfefe10eff1001833b6f21a1e30000",
+     "count": 46
+    },
+    {
+     "descriptor": "Strategy",
+     "id": "972f8275a36e1001836ba4a98f990000",
+     "count": 16
+    },
+    {
+     "descriptor": "Technology",
+     "id": "7f383875dd52100183463a63dbc20000",
+     "count": 35
+    }
+   ]
+  },
+  {
+   "facetParameter": "locationMainGroup",
+   "values": [
+    {
+     "facetParameter": "locations",
+     "descriptor": "Locations",
+     "values": [
+      {
+       "descriptor": "AUS MLBN Virtual",
+       "id": "a34755e3a59d1001ac5337031f6a0000",
+       "count": 2
+      },
+      {
+       "descriptor": "AUS SYDN 55",
+       "id": "a2088ec533f41026992e7364bf1ea9b8",
+       "count": 3
+      },
+      {
+       "descriptor": "AUT VIEN 2 Ste205",
+       "id": "05ef544360bc010e87542c544b96edce",
+       "count": 1
+      },
+      {
+       "descriptor": "BEL DIEG 6A",
+       "id": "a2088ec533f41026992e6fa12d76a9b3",
+       "count": 3
+      },
+      {
+       "descriptor": "BRA CAMP 301 BLDG 1 UNITS 11A-16A",
+       "id": "e3ffe6485ba61001bb6ab1dc4acf0000",
+       "count": 3
+      },
+      {
+       "descriptor": "BRA SAOP 215",
+       "id": "a2088ec533f410269925ddeedadfa2d1",
+       "count": 8
+      },
+      {
+       "descriptor": "BRA Virtual",
+       "id": "5e8227ba5e531000a98d45bc0cf10000",
+       "count": 2
+      },
+      {
+       "descriptor": "CAN TRNT 5000 Ste 900",
+       "id": "48d2c045ca1a0101e79afc7e762b0000",
+       "count": 1
+      },
+      {
+       "descriptor": "CHE ZURI 2",
+       "id": "a2088ec533f4102699324ff6ae11ac4c",
+       "count": 2
+      },
+      {
+       "descriptor": "CYP NICO 4 FLR 1",
+       "id": "191f7c57cf8c1001bb48cdabdfa50000",
+       "count": 11
+      },
+      {
+       "descriptor": "CYP Virtual",
+       "id": "43787681209f1000aace9563e1a10000",
+       "count": 1
+      },
+      {
+       "descriptor": "CZE PRAG 626-80",
+       "id": "d8f529846af31001bb69757f5cca0000",
+       "count": 1
+      },
+      {
+       "descriptor": "DEU FRKF 18 FL6_E",
+       "id": "a2088ec533f41026992dc901d51ca8f5",
+       "count": 5
+      },
+      {
+       "descriptor": "DEU HMBG 29 FLR 1",
+       "id": "3096a8a048111001bb4db2d555830000",
+       "count": 1
+      },
+      {
+       "descriptor": "DEU MNCH 18",
+       "id": "a2088ec533f41026992da59cfc31a8cd",
+       "count": 1
+      },
+      {
+       "descriptor": "DEU NNBG 13 FL 2",
+       "id": "5ecdffad1b83100113fea8ad15df0000",
+       "count": 4
+      },
+      {
+       "descriptor": "ESP MADR 132 FLR9",
+       "id": "21d52971608401074e92dc95d01ac24f",
+       "count": 1
+      },
+      {
+       "descriptor": "GBR BIRM 51-53 FLR 1",
+       "id": "a2088ec533f41026992cdd741b60a81e",
+       "count": 1
+      },
+      {
+       "descriptor": "GBR KNRB ST JAMES",
+       "id": "7b4f9475be621001bb6631ab926f0000",
+       "count": 1
+      },
+      {
+       "descriptor": "GBR LNDN 25 WALBROOK FL5_FIS",
+       "id": "e0b10bad2a5b10001581d0f5d6080000",
+       "count": 1
+      },
+      {
+       "descriptor": "GBR LNDN 25 Walbrook FL5&6",
+       "id": "82e2a7c8d65d01102e2ccd54ab416ee9",
+       "count": 22
+      },
+      {
+       "descriptor": "GBR LNDN Virtual",
+       "id": "1c1650b1c64e1001585d3921698d0000",
+       "count": 1
+      },
+      {
+       "descriptor": "GBR MLTN 120",
+       "id": "d8f529846af31001bb6ad9a569100000",
+       "count": 1
+      },
+      {
+       "descriptor": "HGK HGKG 50 13/F STE1301",
+       "id": "1f3cc60e3de61000c0711a9c7ff40000",
+       "count": 3
+      },
+      {
+       "descriptor": "IND BNGL FL2-3 TWR 3",
+       "id": "a2088ec533f41026992d77049749a891",
+       "count": 30
+      },
+      {
+       "descriptor": "IND CHNN 32 A&B 3FL STE C-D",
+       "id": "a2088ec533f41026992e5a04dbb3a995",
+       "count": 16
+      },
+      {
+       "descriptor": "IND CHNN 32 A&B 3RD FL Unit 2",
+       "id": "abb80038590d01916fd231e4f2012c6b",
+       "count": 1
+      },
+      {
+       "descriptor": "IND HRYN 402",
+       "id": "a2088ec533f41026992e481e6765a97c",
+       "count": 10
+      },
+      {
+       "descriptor": "IND HYDB 18-23 OB3",
+       "id": "bbc5678ae20c0100b02e92a2fe4b0000",
+       "count": 6
+      },
+      {
+       "descriptor": "IND MHLI A-45 2ND FL",
+       "id": "9c2c0b2003c81001995c54e53f650000",
+       "count": 1
+      },
+      {
+       "descriptor": "IND MUMB FL3",
+       "id": "a2088ec533f41026992e20cf8ae5a945",
+       "count": 2
+      },
+      {
+       "descriptor": "IND NOID C-25 SEC-62 TWR 1",
+       "id": "191f7c57cf8c1001bb496d0089360000",
+       "count": 5
+      },
+      {
+       "descriptor": "IND PUNE FL2",
+       "id": "f3837ff2985c015f5cf3d7635118d0a2",
+       "count": 9
+      },
+      {
+       "descriptor": "IND PUNE FL7",
+       "id": "a2088ec533f41026992fbf03338faaad",
+       "count": 42
+      },
+      {
+       "descriptor": "Ireland Anywhere",
+       "id": "67f84b3c7388015d3c6fa69dcf0317d1",
+       "count": 1
+      },
+      {
+       "descriptor": "IRL DUBL 11-12",
+       "id": "d5563f62d79b1001a2723f0206490000",
+       "count": 2
+      },
+      {
+       "descriptor": "JPN TOKY 1-3-1 FLR12 BldgJA",
+       "id": "a2088ec533f410269928a809ea0ba52e",
+       "count": 5
+      },
+      {
+       "descriptor": "MEX MEX 5640 FLR 3",
+       "id": "3096a8a048111001bb4e50b75ad10000",
+       "count": 3
+      },
+      {
+       "descriptor": "MEX MEX Virtual",
+       "id": "2a8e346a291d01bb64ffd09c95019883",
+       "count": 1
+      },
+      {
+       "descriptor": "NZL MANU 4 Virtual",
+       "id": "a2088ec533f41026992a171d2771a62a",
+       "count": 1
+      },
+      {
+       "descriptor": "PHL MANI 2305",
+       "id": "a2088ec533f410269922c5ad25f69fc3",
+       "count": 12
+      },
+      {
+       "descriptor": "PHL QUEZ 3 FLR 16",
+       "id": "97da1630bfba1001bb43f85538710000",
+       "count": 2
+      },
+      {
+       "descriptor": "POL POZN 3 BLDG B FL4",
+       "id": "e8b56f91109b0100b0f2453ff16e0000",
+       "count": 2
+      },
+      {
+       "descriptor": "POL WRO 12 FLR4",
+       "id": "aef5e682b2b5017d085f841212388210",
+       "count": 4
+      },
+      {
+       "descriptor": "POL WRSW 75",
+       "id": "a2088ec533f410269922a67502c99f9b",
+       "count": 6
+      },
+      {
+       "descriptor": "SGP SING 8",
+       "id": "f4234ced20e501ed57e13c12af470a83",
+       "count": 5
+      },
+      {
+       "descriptor": "SRB BELG 136B FLR2",
+       "id": "a2088ec533f410269931dd5d1845ac0b",
+       "count": 2
+      },
+      {
+       "descriptor": "THA BNGK 944 FL 22-27",
+       "id": "fa4262803a101001f18f54a02c430000",
+       "count": 1
+      },
+      {
+       "descriptor": "TUN ARIA 150",
+       "id": "a2088ec533f410269931b14e438eabcf",
+       "count": 4
+      },
+      {
+       "descriptor": "US Anywhere",
+       "id": "67f84b3c7388014d647d23ddcf03eed4",
+       "count": 18
+      },
+      {
+       "descriptor": "US AR LIT 4001",
+       "id": "a2088ec533f410269930d950840dab52",
+       "count": 1
+      },
+      {
+       "descriptor": "US CA FAI 4560 Client",
+       "id": "a2088ec533f410269922d2a2daf59fd2",
+       "count": 1
+      },
+      {
+       "descriptor": "US CO DEN 1700 Client",
+       "id": "a2088ec533f410269922791c474b9f64",
+       "count": 1
+      },
+      {
+       "descriptor": "US CO DEN 8500 Virtual",
+       "id": "a69316782dbe018e31568901513ddadb",
+       "count": 3
+      },
+      {
+       "descriptor": "US CT MAD 1291 Virtual",
+       "id": "a2088ec533f4102699258fb868a3a277",
+       "count": 1
+      },
+      {
+       "descriptor": "US DC WAS 1600 Virtual",
+       "id": "a2088ec533f410269923ea74b6d8a105",
+       "count": 1
+      },
+      {
+       "descriptor": "US FL JAX 347",
+       "id": "43ac3cf000c4018fbf8697d401208cbc",
+       "count": 166
+      },
+      {
+       "descriptor": "US FL MIA 2100 Virtual",
+       "id": "9587c36dd284012d62106b11df0ed8c0",
+       "count": 1
+      },
+      {
+       "descriptor": "US GA ALP 5995 FLR 1-3",
+       "id": "e3ffe6485ba61001bb6ccc3404430000",
+       "count": 1
+      },
+      {
+       "descriptor": "US GA ATL 201 STE 900",
+       "id": "ad93596b0037100105f27805d9350000",
+       "count": 69
+      },
+      {
+       "descriptor": "US GA ATL 300 Client",
+       "id": "a2088ec533f4102699234fc32c3ca060",
+       "count": 1
+      },
+      {
+       "descriptor": "US GA CMH 7101 BLDG 100-300",
+       "id": "3096a8a048111001bb4f1f686b190000",
+       "count": 5
+      },
+      {
+       "descriptor": "US GA CMH ONE RIVERFRONT",
+       "id": "5c7b90972e371001bb6d856a31640000",
+       "count": 11
+      },
+      {
+       "descriptor": "US GA COL 6000 Client",
+       "id": "a2088ec533f4102699233db30e67a04c",
+       "count": 1
+      },
+      {
+       "descriptor": "US GA SUW 300_DC",
+       "id": "a36e40be73c81001bb6d3aa719fa0000",
+       "count": 1
+      },
+      {
+       "descriptor": "US GA Virtual",
+       "id": "65ddf3bb4428018b907c98c70c016281",
+       "count": 1
+      },
+      {
+       "descriptor": "US IL BOL 270 SteA",
+       "id": "a2088ec533f410269923023fd035a00b",
+       "count": 5
+      },
+      {
+       "descriptor": "US IL CHI 222 STE 1700",
+       "id": "fd9716653e251001eb56f959ff3b0000",
+       "count": 9
+      },
+      {
+       "descriptor": "US IL ITA 350 Client",
+       "id": "a2088ec533f41026992aa958fe6ea6ac",
+       "count": 1
+      },
+      {
+       "descriptor": "US IL ORD 1165",
+       "id": "a2088ec533f41026992a71c3737aa68e",
+       "count": 2
+      },
+      {
+       "descriptor": "US IL Virtual",
+       "id": "a2088ec533f410269922f9a050839fff",
+       "count": 1
+      },
+      {
+       "descriptor": "US MA BOS 1 Virtual",
+       "id": "a2088ec533f4102699252f9e4f04a222",
+       "count": 1
+      },
+      {
+       "descriptor": "US MA CAT 10",
+       "id": "a2088ec533f4102699251da0d45fa213",
+       "count": 9
+      },
+      {
+       "descriptor": "US MN EAG 2900 STE 125",
+       "id": "1c89b5c5bbff1000ac380b3665ba0000",
+       "count": 1
+      },
+      {
+       "descriptor": "US MO STL 800 Client",
+       "id": "a2088ec533f4102699245be1445aa178",
+       "count": 1
+      },
+      {
+       "descriptor": "US NC CHA Virtual",
+       "id": "a2088ec533f4102699242c7eb7c3a14b",
+       "count": 1
+      },
+      {
+       "descriptor": "US NE OMA 4501 Virtual",
+       "id": "a2088ec533f41026992605e76f10a2f4",
+       "count": 1
+      },
+      {
+       "descriptor": "US NJ CHR 101 STE 201",
+       "id": "02441e32b9261001e7b89c6ecee80000",
+       "count": 4
+      },
+      {
+       "descriptor": "US NJ JCY Virtual",
+       "id": "a2088ec533f410269931a9f930baabc5",
+       "count": 2
+      },
+      {
+       "descriptor": "US NY NYC OVA FLR62",
+       "id": "ebe889e445091001166537507c6e0000",
+       "count": 28
+      },
+      {
+       "descriptor": "US NY NYC Virtual",
+       "id": "a2088ec533f41026993192be1a27abbb",
+       "count": 3
+      },
+      {
+       "descriptor": "US OH CMH 1500",
+       "id": "5c7b90972e371001bb6dac85c4f90000",
+       "count": 9
+      },
+      {
+       "descriptor": "US PA COL Virtual",
+       "id": "a2088ec533f41026993187407334abb6",
+       "count": 2
+      },
+      {
+       "descriptor": "US PA IND 324 Client",
+       "id": "26ea74b1d72201d5ef7fbb706b9470e1",
+       "count": 1
+      },
+      {
+       "descriptor": "US PA PIT 1000 Virtual",
+       "id": "f4234ced20e5014f74defd7f60472fd9",
+       "count": 2
+      },
+      {
+       "descriptor": "US TX ADD 16633 Ste300",
+       "id": "a2088ec533f41026992f398d1a5daa2b",
+       "count": 1
+      },
+      {
+       "descriptor": "US TX DAL 1601 Client",
+       "id": "a2088ec533f41026992f24b9e751aa21",
+       "count": 1
+      },
+      {
+       "descriptor": "US TX HOU Virtual",
+       "id": "a2088ec533f41026992ecc846ca0a9f9",
+       "count": 2
+      },
+      {
+       "descriptor": "US TX SAT 6550",
+       "id": "79f1fdf90cc5011161502a68e3016120",
+       "count": 10
+      },
+      {
+       "descriptor": "US WI MKE 4900",
+       "id": "a2088ec533f41026992be1edf53ba7a1",
+       "count": 83
+      },
+      {
+       "descriptor": "VNM HANO 41A STE 510-511",
+       "id": "673d1e95842f1000ad5065f34edf0000",
+       "count": 1
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "userAuthenticated": false
+}

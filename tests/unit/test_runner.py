@@ -180,6 +180,28 @@ def test_counts_filter_enrich_budget_and_partial(cfg: VeyraConfig, http) -> None
     assert "⚠ fake:acme partial" in health_footer(report.health)
 
 
+def test_enrich_budget_goes_to_newest_and_skips_stored_jds(cfg: VeyraConfig, http) -> None:
+    ages = {"1": 10, "2": 1, "3": 5, "4": 30}
+    postings = [raw(int(n), source_job_id=n, published_at=NOW - timedelta(hours=h)) for n, h in ages.items()]
+    first = FakeAdapter(http, postings, budget=2)
+    store = JobStore()
+    run_sources([first], store, cfg, clock=FixedClock(NOW))
+    assert first.enriched == ["2", "3"]  # the two newest
+    assert any("enriched 2 of 4" in n for n in first.notes)
+
+    again = FakeAdapter(http, postings, budget=4)
+    run_sources([again], store, cfg, clock=FixedClock(NOW + timedelta(days=1)))
+    assert again.enriched == []  # every stored record already has a JD: no detail refetch
+
+
+def test_parallel_fetch_keeps_adapter_order(cfg: VeyraConfig, http) -> None:
+    adapters = [FakeAdapter(http, [raw(n, source=f"fake:s{n}")], name=f"s{n}") for n in range(6)]
+    store = JobStore()
+    report = run_sources(adapters, store, cfg, clock=FixedClock(NOW), parallel=4)
+    assert [h.source for h in report.health] == [f"fake:s{n}" for n in range(6)]
+    assert [i.record.sources[0].source for i in report.ingested] == [f"fake:s{n}" for n in range(6)]
+
+
 def test_closures_only_from_full_ok_sources(cfg: VeyraConfig, http) -> None:
     store = JobStore()
     run_sources([FakeAdapter(http, [raw(1), raw(2)])], store, cfg, clock=FixedClock(NOW))
@@ -204,18 +226,12 @@ def test_closures_only_from_full_ok_sources(cfg: VeyraConfig, http) -> None:
 def test_registry_filters_and_rejects_unknown(cfg: VeyraConfig, http) -> None:
     clock = FixedClock(NOW)
     names = [a.name for a in build_adapters(cfg, http, clock, only=["greenhouse", "lever", "jibe"])]
-    assert names == [
-        "greenhouse:pubmatic",
-        "greenhouse:druva",
-        "jibe:zs",
-        "jibe:avalara",
-        "lever:mindtickle",
-    ] or sorted(names) == sorted(
-        ["greenhouse:pubmatic", "greenhouse:druva", "jibe:zs", "jibe:avalara", "lever:mindtickle"]
-    )
+    assert names == ["greenhouse:pubmatic", "greenhouse:druva", "jibe:zs", "jibe:avalara", "lever:mindtickle"]
     assert [a.name for a in build_adapters(cfg, http, clock, only=["jibe:zs"])] == ["jibe:zs"]
-    with pytest.raises(ValueError, match="workday"):
-        build_adapters(cfg, http, clock, only=["workday"])  # not implemented until M5
+    workday = build_adapters(cfg, http, clock, only=["workday"])
+    assert len(workday) == 16 and {a.kind for a in workday} == {"workday"}
+    with pytest.raises(ValueError, match="adzuna"):
+        build_adapters(cfg, http, clock, only=["adzuna"])  # not implemented until M8
 
 
 # ── acceptance: veyra run --dry-run --sources greenhouse,lever,jibe ───────────

@@ -1,0 +1,481 @@
+{
+ "total": 14,
+ "jobPostings": [
+  {
+   "title": "Credit & Collections Analyst 2",
+   "externalPath": "/job/Pune---Panchshil---India-Office/Credit---Collections-Analyst-2_R04693",
+   "locationsText": "Pune - Panchshil - India (Office)",
+   "postedOn": "Posted Today",
+   "bulletFields": [
+    "R04693",
+    "0"
+   ]
+  },
+  {
+   "title": "Regional Accountant",
+   "externalPath": "/job/Bangalore---India-Office/Regional-Accountant_R04701",
+   "locationsText": "Bangalore - India (Office)",
+   "postedOn": "Posted Today",
+   "remoteType": "On-site",
+   "bulletFields": [
+    "R04701",
+    "1"
+   ]
+  },
+  {
+   "title": "Software Engineer 4 (MTS 4)",
+   "externalPath": "/job/Pune---Panchshil---India-Office/Software-Engineer-4--MTS-4-_R04561-1",
+   "locationsText": "Pune - Panchshil - India (Office)",
+   "postedOn": "Posted 2 Days Ago",
+   "remoteType": "Hybrid",
+   "bulletFields": [
+    "R04561",
+    "1"
+   ]
+  },
+  {
+   "title": "Software QA Engineer 4 (MTS-4)",
+   "externalPath": "/job/Pune---Panchshil---India-Office/Software-QA-Engineer-4--MTS-4-_R04560",
+   "locationsText": "Pune - Panchshil - India (Office)",
+   "postedOn": "Posted 2 Days Ago",
+   "remoteType": "Hybrid",
+   "bulletFields": [
+    "R04560",
+    "1"
+   ]
+  },
+  {
+   "title": "Software Engineer (Full Stack)",
+   "externalPath": "/job/Bangalore---India-Office/Software-Engineer--Full-Stack-_R04280",
+   "locationsText": "Bangalore - India (Office)",
+   "postedOn": "Posted 2 Days Ago",
+   "bulletFields": [
+    "R04280",
+    "0"
+   ]
+  },
+  {
+   "title": "Front End Engineer",
+   "externalPath": "/job/Bangalore---India-Office/Front-End-Engineer_R04350",
+   "locationsText": "Bangalore - India (Office)",
+   "postedOn": "Posted 14 Days Ago",
+   "bulletFields": [
+    "R04350",
+    "0"
+   ]
+  },
+  {
+   "title": "Case Escalation Manager",
+   "externalPath": "/job/Pune---Panchshil---India-Office/Case-Escalation-Manager_R04711",
+   "locationsText": "Pune - Panchshil - India (Office)",
+   "postedOn": "Posted 14 Days Ago",
+   "bulletFields": [
+    "R04711",
+    "0"
+   ]
+  },
+  {
+   "title": "Staff ML Engineer",
+   "externalPath": "/job/Pune---Panchshil---India-Office/Staff-ML-Engineer_R04445",
+   "locationsText": "2 Locations",
+   "postedOn": "Posted 27 Days Ago",
+   "remoteType": "Hybrid",
+   "bulletFields": [
+    "R04445",
+    "1"
+   ]
+  },
+  {
+   "title": "Senior Manager Software Engineering",
+   "externalPath": "/job/Pune---Panchshil---India-Office/Senior-Manager-Software-Engineering_R04578-1",
+   "locationsText": "Pune - Panchshil - India (Office)",
+   "postedOn": "Posted 28 Days Ago",
+   "bulletFields": [
+    "R04578",
+    "0"
+   ]
+  },
+  {
+   "title": "Software Engineer",
+   "externalPath": "/job/Bangalore---India-Office/Software-Engineer_R04234",
+   "locationsText": "Bangalore - India (Office)",
+   "postedOn": "Posted 30+ Days Ago",
+   "bulletFields": [
+    "R04234",
+    "0"
+   ]
+  },
+  {
+   "title": "Staff Software Engineer",
+   "externalPath": "/job/Cohesity---Pune---Panchshil/Staff-Software-Engineer_R02619",
+   "locationsText": "Cohesity - Pune - Panchshil",
+   "postedOn": "Posted 30+ Days Ago",
+   "bulletFields": [
+    "R02619",
+    "0"
+   ]
+  },
+  {
+   "title": "Staff Software Engineer, Storage Filesystem",
+   "externalPath": "/job/Cohesity---Bangalore---Elnath/Software-Engineer--Storage-Filesystem_R02376",
+   "locationsText": "Cohesity - Bangalore - Elnath",
+   "postedOn": "Posted 30+ Days Ago",
+   "bulletFields": [
+    "R02376",
+    "0"
+   ]
+  },
+  {
+   "title": "Senior Manager, Software Engineering",
+   "externalPath": "/job/Bangalore---India-Office/Senior-Manager--Software-Engineering_R03690",
+   "locationsText": "Bangalore - India (Office)",
+   "postedOn": "Posted 30+ Days Ago",
+   "bulletFields": [
+    "R03690",
+    "0"
+   ]
+  },
+  {
+   "title": "Sr. Sales Engineer",
+   "externalPath": "/job/Bangalore---India-Office/Sr-Sales-Engineer_R03573-1",
+   "locationsText": "Bangalore - India (Office)",
+   "postedOn": "Posted 30+ Days Ago",
+   "remoteType": "On-site",
+   "bulletFields": [
+    "R03573",
+    "1"
+   ]
+  }
+ ],
+ "facets": [
+  {
+   "facetParameter": "jobFamilyGroup",
+   "descriptor": "Job Category",
+   "values": [
+    {
+     "descriptor": "Engineering Function",
+     "id": "bc49ac1bdf470163505619a5bee79ed7",
+     "count": 10
+    },
+    {
+     "descriptor": "Finance & Accounting Function",
+     "id": "bc49ac1bdf4701f52fd31ca5bee7a0d7",
+     "count": 2
+    },
+    {
+     "descriptor": "Sales Function",
+     "id": "bc49ac1bdf4701c0d59b34a5bee7aed7",
+     "count": 1
+    },
+    {
+     "descriptor": "Customer Services & Support Function",
+     "id": "bc49ac1bdf4701f602e215a5bee79cd7",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "facetParameter": "jobFamily",
+   "descriptor": "Sub Category",
+   "values": [
+    {
+     "descriptor": "Software Engineering",
+     "id": "d1c80cf1820a1001fc9787a18b7f0000",
+     "count": 9
+    },
+    {
+     "descriptor": "Credit & Collections",
+     "id": "8aefeb1ec3b11001fda79551f3730000",
+     "count": 1
+    },
+    {
+     "descriptor": "Sales Engineering",
+     "id": "d1c80cf1820a1001fc9761b593c90000",
+     "count": 1
+    },
+    {
+     "descriptor": "Software QA Engineering",
+     "id": "f4b6629414761001fbbbbc05cd180000",
+     "count": 1
+    },
+    {
+     "descriptor": "Critical Accounts",
+     "id": "d1c80cf1820a1001fc95f45cdad00000",
+     "count": 1
+    },
+    {
+     "descriptor": "Accounting",
+     "id": "d1c80cf1820a1001fc95792c66fb0000",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "facetParameter": "workerSubType",
+   "descriptor": "Job Type",
+   "values": [
+    {
+     "descriptor": "Regular",
+     "id": "bc49ac1bdf4701767c7306c476e7970e",
+     "count": 14
+    }
+   ]
+  },
+  {
+   "facetParameter": "timeType",
+   "descriptor": "Time Type",
+   "values": [
+    {
+     "descriptor": "Full time",
+     "id": "bbfc54853c3c013f2bc9dd319ee46e00",
+     "count": 14
+    }
+   ]
+  },
+  {
+   "facetParameter": "remoteType",
+   "descriptor": "Remote Type",
+   "values": [
+    {
+     "descriptor": "Hybrid",
+     "id": "a7ef2e904b301001fec93d737d1b0000",
+     "count": 3
+    },
+    {
+     "descriptor": "On-site",
+     "id": "a7ef2e904b301001fec93cd9e6280001",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "facetParameter": "locationMainGroup",
+   "values": [
+    {
+     "facetParameter": "locationCountry",
+     "descriptor": "Location Country",
+     "values": [
+      {
+       "descriptor": "United States of America",
+       "id": "bc33aa3152ec42d4995f4791a106ed09",
+       "count": 87
+      },
+      {
+       "descriptor": "India",
+       "id": "c4f78be1a8f14da0ab49ce1162348a5e",
+       "count": 14
+      },
+      {
+       "descriptor": "United Kingdom",
+       "id": "29247e57dbaf46fb855b224e03170bc7",
+       "count": 13
+      },
+      {
+       "descriptor": "Ireland",
+       "id": "04a05835925f45b3a59406a2a6b72c8a",
+       "count": 13
+      },
+      {
+       "descriptor": "Germany",
+       "id": "dcc5b7608d8644b3a93716604e78e995",
+       "count": 11
+      },
+      {
+       "descriptor": "France",
+       "id": "54c5b6971ffb4bf0b116fe7651ec789a",
+       "count": 8
+      },
+      {
+       "descriptor": "Singapore",
+       "id": "80938777cac5440fab50d729f9634969",
+       "count": 6
+      },
+      {
+       "descriptor": "Netherlands",
+       "id": "9696868b09c64d52a62ee13b052383cc",
+       "count": 6
+      },
+      {
+       "descriptor": "Japan",
+       "id": "8b705da2becf43cfaccc091da0988ab2",
+       "count": 5
+      },
+      {
+       "descriptor": "Malaysia",
+       "id": "972dc4ba8d454bc0b893ff84b1529077",
+       "count": 4
+      },
+      {
+       "descriptor": "Australia",
+       "id": "d903bb3fedad45039383f6de334ad4db",
+       "count": 3
+      },
+      {
+       "descriptor": "Switzerland",
+       "id": "187134fccb084a0ea9b4b95f23890dbe",
+       "count": 3
+      },
+      {
+       "descriptor": "Israel",
+       "id": "084562884af243748dad7c84c304d89a",
+       "count": 3
+      },
+      {
+       "descriptor": "Sweden",
+       "id": "6a800a4736884df5826858d435650f45",
+       "count": 3
+      },
+      {
+       "descriptor": "Korea, Republic of",
+       "id": "7a5a2aadf9d34086a2bfbfd408bc28da",
+       "count": 3
+      },
+      {
+       "descriptor": "Thailand",
+       "id": "873d0f604e3b458c990cb4d83a5c0f14",
+       "count": 2
+      },
+      {
+       "descriptor": "Norway",
+       "id": "d07f8ca8625e4345b98a91d0558b872a",
+       "count": 2
+      },
+      {
+       "descriptor": "Colombia",
+       "id": "e8106cd6a3534f2dba6fdee2d41db89d",
+       "count": 2
+      },
+      {
+       "descriptor": "Belgium",
+       "id": "a04ea128f43a42e59b1e6a19e8f0b374",
+       "count": 2
+      },
+      {
+       "descriptor": "Spain",
+       "id": "bd34c524a6a04ae6915f5d96fa086199",
+       "count": 2
+      },
+      {
+       "descriptor": "Hong Kong",
+       "id": "d4afdeb461d446e4babd204bd102dba8",
+       "count": 2
+      },
+      {
+       "descriptor": "Saudi Arabia",
+       "id": "50423b5190ad49bb89e94cd58dfaad69",
+       "count": 2
+      },
+      {
+       "descriptor": "Poland",
+       "id": "131d5ac7e3ee4d7b962bdc96e498e412",
+       "count": 2
+      },
+      {
+       "descriptor": "Canada",
+       "id": "a30a87ed25634629aa6c3958aa2b91ea",
+       "count": 2
+      },
+      {
+       "descriptor": "Costa Rica",
+       "id": "99abe7e6bb3f4c108aebebf01a369ec5",
+       "count": 1
+      },
+      {
+       "descriptor": "Italy",
+       "id": "8cd04a563fd94da7b06857a79faaf815",
+       "count": 1
+      },
+      {
+       "descriptor": "South Africa",
+       "id": "4db3c26940b944919b83612cc1193eed",
+       "count": 1
+      },
+      {
+       "descriptor": "Türkiye",
+       "id": "c2e3bac5bbbb47b29dfc6e8b56a1586e",
+       "count": 1
+      },
+      {
+       "descriptor": "Austria",
+       "id": "d004c0d1a6c84511ab048669fcdf9fd7",
+       "count": 1
+      },
+      {
+       "descriptor": "Indonesia",
+       "id": "b31234dbcdda4da9ba8fa073c5944e36",
+       "count": 1
+      },
+      {
+       "descriptor": "United Arab Emirates",
+       "id": "7b4fa1f369bd4604ba3692682fcbe345",
+       "count": 1
+      },
+      {
+       "descriptor": "Brazil",
+       "id": "1a29bb1357b240ab99a2fa755cc87c0e",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "facetParameter": "locations",
+     "descriptor": "Locations",
+     "values": [
+      {
+       "descriptor": "Bangalore - India (Office)",
+       "id": "c7cf3a6056fc10012236accc9a6c0000",
+       "count": 7
+      },
+      {
+       "descriptor": "Pune - Panchshil - India (Office)",
+       "id": "c7cf3a6056fc100161a6d10dedbe0000",
+       "count": 6
+      },
+      {
+       "descriptor": "Cohesity - Bangalore - Elnath",
+       "id": "c388b672b6ab100154fb8e85fe2c0000",
+       "count": 1
+      },
+      {
+       "descriptor": "Cohesity - Pune - Panchshil",
+       "id": "19cd3d4a10421000eee00a0bb0b50000",
+       "count": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "facetParameter": "distance",
+   "descriptor": "Distance",
+   "values": [
+    {
+     "descriptor": "10 miles",
+     "id": "a538cdb60a631000078a2c60ed1700f3",
+     "count": 1
+    },
+    {
+     "descriptor": "25 miles",
+     "id": "a538cdb60a631000078a2c6a410300f4",
+     "count": 1
+    },
+    {
+     "descriptor": "50 miles",
+     "id": "a538cdb60a631000078a2c6eadd300f5",
+     "count": 1
+    },
+    {
+     "descriptor": "100 miles",
+     "id": "a538cdb60a631000078a2c71efcc00f6",
+     "count": 1
+    },
+    {
+     "descriptor": "Any Distance",
+     "id": "a538cdb60a631000078a2c74f73b00f7",
+     "count": 1
+    }
+   ]
+  }
+ ],
+ "userAuthenticated": false
+}

@@ -1,0 +1,206 @@
+{
+ "jobPostingInfo": {
+  "id": "a479ded324e0102763a80fbda75d0000",
+  "title": "Senior Java Developer - Vice President",
+  "jobDescription": "<p><br />The Opportunity: Are You Ready to Build the Future of Risk Analytics?<br />Want to solve one of the most challenging big data problems in finance today? Are you excited by the idea of working directly with front-office and risk quants on massive-scale analytics for critical regulations like FRTB? Do you want to tame billions of rows of complex financial data with Apache Spark and deliver insights to senior leaders in a fraction of a second?<br />Citi is looking for an elite, hands-on technologist to engineer the next-generation analytics platform for our Market Risk organization. This isn&#39;t just another data job. You will be the architect and builder of a high-performance system that ingests, processes, and serves petabytes of risk calculation data, making it instantly accessible and understandable to the entire firm.<br /> <br />Your Role and Impact<br />As a Senior Technologist, you will be at the heart of the action, designing the systems that power our most sophisticated risk-based calculations. You will take the raw, trade-level Present Value (PV) outputs from our Historical VaR and FRTB Expected Shortfall engines and transform them into a strategic data asset.<br />Your impact will be immediate and far-reaching. You will build the data pipelines that handle immense volumes, create intelligent APIs that democratize data access, and leverage cutting-edge OLAP and NLP technologies to provide unparalleled drill-down and analytical capabilities. You will be the go-to expert who empowers senior stakeholders in the Markets and Risk organizations to make faster, smarter decisions.<br /> <br />Key Responsibilities<br />•    Architect and build robust, scalable data pipelines to ingest and process billions of trade-level PV calculations from various stress engines.<br />•    Develop and optimize large-scale aggregation jobs using Apache Spark, ensuring high performance and efficiency.<br />•    Design and deliver a suite of &#34;intelligent data APIs&#34; that provide flexible, on-demand access to both aggregated and non-aggregated risk data for teams across the firm.<br />•    Integrate Natural Language Processing (NLP) capabilities to create intuitive, query-based interfaces for data exploration, lowering the barrier to entry for complex analytics.<br />•    Load and model massive aggregated datasets into high-performance OLAP engines like Apache Pinot, Apache Druid, and Trino.<br />•    Build powerful, interactive analytical tools and dashboards on top of the OLAP layer, providing summary views and lightning-fast drill-down capabilities.<br />•    Partner directly with senior stakeholders in the Front Office, Quantitative teams, and Risk Management to understand their analytical needs and deliver innovative solutions.<br /> <br />What We&#39;re Looking For</p><p>•   10&#43; years of experience with Strong programming skills in <b>Python, Java and/or Scala, and expert-level SQL.</b><br />•    A true passion for <b>data, analytics, and solving complex problems</b> at massive scale.<br />•    A degree in a quantitative or technical field such as Computer Science, Financial Mathematics, or Financial Engineering.<br />•    Expert-level, hands-on experience with <b>big data technologies, particularly Apache Spark.</b><br />•    Proven experience with high-performance <b>OLAP databases</b> such as Apache Pinot, Apache Druid, or Trino.<br />•    Strong background in fundamental computer science concepts, including data structures and algorithms.<br />•    A mindset for &#39;AI-first&#39; development, constantly looking for ways to embed intelligence into systems.<br />•    Experience or a strong interest in applying Natural Language Processing (NLP) to data access and analytics.<br />•    A knack for solving &#39;needle in a haystack&#39; problems, with a talent for debugging complex data and access issues.<br />•    Experience in the financial industry with an understanding of market risk, derivatives, and risk calculations (VaR, Stress Testing, PV) is highly desirable.<br />•    Exceptional problem-solving skills and the ability to work independently and lead technical projects.<br />•    Excellent communication skills, with the confidence to collaborate with senior business and quantitative stakeholders.</p><p style=\"text-align:inherit\"><span><span><span><span><span><span><span><span><span><span><span><span class=\"WHR0\">------------------------------------------------------</span></span></span></span></span></span></span></span></span></span></span></span></p><h2><b>Job Family Group: </b></h2>Technology<p style=\"text-align:inherit\"><span><span><span><span><span><span><span><span><span><span><span><span class=\"WHR0\">------------------------------------------------------</span></span></span></span></span></span></span></span></span></span></span></span></p><h2><b>Job Family:</b></h2>Applications Development<p style=\"text-align:inherit\"><span><span><span><span><span><span><span><span class=\"WHR0\">------------------------------------------------------</span></span></span></span></span></span></span></span></p><h2><b>Time Type:</b></h2>Full time<p style=\"text-align:inherit\"><span><span class=\"WHP0\">------------------------------------------------------</span></span></p><h2><b>Most Relevant Skills </b></h2>Please see the requirements listed above.<p>------------------------------------------------------</p><h2><b>Other Relevant Skills </b></h2>For complementary skills, please see above and/or contact the recruiter.<p>------------------------------------------------------</p><p style=\"text-align:left\"><i><span>Citi is an equal opportunity employer, and qualified candidates will receive consideration without regard to their race, color, religion, sex, sexual orientation, gender identity, national origin, disability, status as a protected veteran, or any other characteristic protected by law.</span></i></p><p style=\"text-align:inherit\"><i><span> </span></i></p><p style=\"text-align:left\"><i><span>If you are a person with a disability and need a reasonable accommodation to use our search tools and/or apply for a career opportunity review </span></i><i><a href=\"https://www.citigroup.com/citi/accessibility/application-accessibility.htm\" target=\"_blank\">Accessibility at Citi</a><span>.</span></i><br /><br /><i><span>View Citi’s </span><a href=\"https://www.citigroup.com/global/eeo-aa-policy\" target=\"_blank\">EEO Policy Statement</a><span> and the </span><a href=\"https://www.eeoc.gov/sites/default/files/2023-06/22-088_EEOC_KnowYourRights6.12ScreenRdr.pdf\" target=\"_blank\">Know Your Rights</a><span> poster.</span></i></p>",
+  "location": "Chennai Tamil Nadu India",
+  "postedOn": "Posted Today",
+  "startDate": "2026-09-24",
+  "timeType": "Full time",
+  "jobReqId": "26988108",
+  "jobPostingId": "Senior-Java-Developer---Vice-President_26988108",
+  "jobPostingSiteId": "2",
+  "country": {
+   "descriptor": "India",
+   "id": "c4f78be1a8f14da0ab49ce1162348a5e"
+  },
+  "canApply": true,
+  "posted": true,
+  "includeResumeParsing": true,
+  "jobRequisitionLocation": {
+   "descriptor": "1/124, SHIVAJI GARDENS, MOONLI",
+   "country": {
+    "descriptor": "India",
+    "id": "c4f78be1a8f14da0ab49ce1162348a5e",
+    "alpha2Code": "IN"
+   }
+  },
+  "remoteType": "Hybrid",
+  "externalUrl": "https://citi.wd5.myworkdayjobs.com/2/job/Chennai-Tamil-Nadu-India/Senior-Java-Developer---Vice-President_26988108",
+  "questionnaireId": "ca21de088a1c1034f93a320d07f50000",
+  "secondaryQuestionnaireId": "e32326e1708d010e4b0cfc82f40059a3",
+  "timeLeftToApply": "13 days left to apply",
+  "endDate": "2026-10-08",
+  "jobPostingEndDateAsText": "End Date: October 8, 2026"
+ },
+ "hiringOrganization": {
+  "name": "12542 Citicorp Services India Private Limited",
+  "url": ""
+ },
+ "similarJobs": [
+  {
+   "title": "Controls Tech EIM Database Lead / Database Engineering Lead",
+   "externalPath": "/job/Chennai-Tamil-Nadu-India/Controls-Tech-EIM-Database-Lead---Database-Engineering-Lead_26994706",
+   "timeType": "Full time",
+   "locationsText": "2 Locations",
+   "postedOn": "Posted 2 Days Ago",
+   "startDate": "2026-09-22",
+   "remoteType": "Hybrid"
+  },
+  {
+   "title": "Oracle EBS P2P Tech Lead - Vice President",
+   "externalPath": "/job/Pune-Maharashtra-India/Oracle-EBS-P2P-Tech-Lead---Vice-President_26994168",
+   "timeType": "Full time",
+   "locationsText": "2 Locations",
+   "postedOn": "Posted 7 Days Ago",
+   "startDate": "2026-09-17",
+   "remoteType": "Hybrid"
+  },
+  {
+   "title": "Oracle EBS P2P Tech Lead - Vice President",
+   "externalPath": "/job/Pune-Maharashtra-India/Oracle-EBS-P2P-Tech-Lead---Vice-President_26994156",
+   "timeType": "Full time",
+   "locationsText": "2 Locations",
+   "postedOn": "Posted 7 Days Ago",
+   "startDate": "2026-09-17",
+   "remoteType": "Hybrid"
+  },
+  {
+   "title": "Apps Dev Tech Lead Analyst - C13 - PUNE",
+   "externalPath": "/job/Pune-Maharashtra-India/Apps-Dev-Tech-Lead-Analyst---C13---PUNE_26987539",
+   "timeType": "Full time",
+   "locationsText": "2 Locations",
+   "postedOn": "Posted 9 Days Ago",
+   "startDate": "2026-09-15",
+   "remoteType": "Hybrid",
+   "timeLeftToApply": "1 hour left to apply",
+   "jobPostingEndDateAsText": "End Date: September 25, 2026"
+  },
+  {
+   "title": "Agentic AI and Tableau Applications Lead - Vice President",
+   "externalPath": "/job/Pune-Maharashtra-India/Agentic-AI-and-Tableau-Applications-Lead---Vice-President_26976391",
+   "timeType": "Full time",
+   "locationsText": "2 Locations",
+   "postedOn": "Posted Today",
+   "startDate": "2026-09-24",
+   "remoteType": "Hybrid"
+  },
+  {
+   "title": "Lead Python & SQL Application Developer - Vice President",
+   "externalPath": "/job/Chennai-Tamil-Nadu-India/Lead-Python---SQL-Application-Developer---Vice-President_26993149",
+   "timeType": "Full time",
+   "locationsText": "Chennai Tamil Nadu India",
+   "postedOn": "Posted 7 Days Ago",
+   "startDate": "2026-09-17",
+   "remoteType": "Hybrid",
+   "timeLeftToApply": "30+ days left to apply",
+   "jobPostingEndDateAsText": "End Date: October 30, 2026"
+  },
+  {
+   "title": "Senior Agentic AI Engineer - Vice President",
+   "externalPath": "/job/Pune-Maharashtra-India/Senior-Agentic-AI-Engineer---Vice-President_26993138",
+   "timeType": "Full time",
+   "locationsText": "2 Locations",
+   "postedOn": "Posted 8 Days Ago",
+   "startDate": "2026-09-16",
+   "remoteType": "Hybrid"
+  },
+  {
+   "title": "Senior Java Solutions Architect- Vice President",
+   "externalPath": "/job/Chennai-Tamil-Nadu-India/Senior-Java-Solutions-Architect--Vice-President_26979907",
+   "timeType": "Full time",
+   "locationsText": "Chennai Tamil Nadu India",
+   "postedOn": "Posted 30+ Days Ago",
+   "startDate": "2026-08-05",
+   "remoteType": "Hybrid"
+  },
+  {
+   "title": "Lead Java Backend Engineer - Vice President",
+   "externalPath": "/job/Chennai-Tamil-Nadu-India/Lead-Java-Backend-Engineer---Vice-President_26984220",
+   "timeType": "Full time",
+   "locationsText": "2 Locations",
+   "postedOn": "Posted 30+ Days Ago",
+   "startDate": "2026-08-13",
+   "remoteType": "Hybrid",
+   "timeLeftToApply": "5 days left to apply",
+   "jobPostingEndDateAsText": "End Date: September 30, 2026"
+  },
+  {
+   "title": "Data Quality Tech Lead VP",
+   "externalPath": "/job/Chennai-Tamil-Nadu-India/Data-Quality-Tech-Lead-VP_26983574",
+   "timeType": "Full time",
+   "locationsText": "Chennai Tamil Nadu India",
+   "postedOn": "Posted 30+ Days Ago",
+   "startDate": "2026-08-11",
+   "remoteType": "Hybrid",
+   "timeLeftToApply": "4 days left to apply",
+   "jobPostingEndDateAsText": "End Date: September 29, 2026"
+  },
+  {
+   "title": "Lead Full Stack Java Engineer - Vice President",
+   "externalPath": "/job/Chennai-Tamil-Nadu-India/Lead-Full-Stack-Java-Engineer---Vice-President_26994631",
+   "timeType": "Full time",
+   "locationsText": "Chennai Tamil Nadu India",
+   "postedOn": "Posted 7 Days Ago",
+   "startDate": "2026-09-17",
+   "remoteType": "Hybrid"
+  },
+  {
+   "title": "Senior Python Developer Vice President",
+   "externalPath": "/job/Chennai-Tamil-Nadu-India/Apps-Dev-Tech-Lead-Analyst---C13---CHENNAI_26972124",
+   "timeType": "Full time",
+   "locationsText": "2 Locations",
+   "postedOn": "Posted 30+ Days Ago",
+   "startDate": "2026-07-08",
+   "remoteType": "Hybrid"
+  },
+  {
+   "title": "Senior Oracle EPM Functional Consultant - Vice President",
+   "externalPath": "/job/Pune-Maharashtra-India/Senior-Java-Full-Stack-Developer---Vice-President_26986817",
+   "timeType": "Full time",
+   "locationsText": "2 Locations",
+   "postedOn": "Posted 7 Days Ago",
+   "startDate": "2026-09-17",
+   "remoteType": "Hybrid"
+  },
+  {
+   "title": "AWS Application Developer lead Engineer",
+   "externalPath": "/job/Chennai-Tamil-Nadu-India/AWS-Lead-Solution-Engineer_26982011",
+   "timeType": "Full time",
+   "locationsText": "Chennai Tamil Nadu India",
+   "postedOn": "Posted 6 Days Ago",
+   "startDate": "2026-09-18",
+   "remoteType": "Hybrid"
+  },
+  {
+   "title": "Senior Python Developer Vice President",
+   "externalPath": "/job/Chennai-Tamil-Nadu-India/Apps-Dev-Tech-Lead-Analyst---C13---CHENNAI_26972158",
+   "timeType": "Full time",
+   "locationsText": "2 Locations",
+   "postedOn": "Posted 30+ Days Ago",
+   "startDate": "2026-07-08",
+   "remoteType": "Hybrid"
+  },
+  {
+   "title": "Senior Agentic AI Engineer - Vice President",
+   "externalPath": "/job/Pune-Maharashtra-India/Senior-Agentic-AI-Engineer---Vice-President_26993136",
+   "timeType": "Full time",
+   "locationsText": "2 Locations",
+   "postedOn": "Posted 8 Days Ago",
+   "startDate": "2026-09-16",
+   "remoteType": "Hybrid"
+  },
+  {
+   "title": "Lead Architect - Vice President",
+   "externalPath": "/job/Chennai-Tamil-Nadu-India/Lead-Architect---Vice-President_26984086",
+   "timeType": "Full time",
+   "locationsText": "Chennai Tamil Nadu India",
+   "postedOn": "Posted 21 Days Ago",
+   "startDate": "2026-09-03",
+   "remoteType": "Hybrid",
+   "timeLeftToApply": "30+ days left to apply",
+   "jobPostingEndDateAsText": "End Date: October 31, 2026"
+  }
+ ],
+ "userAuthenticated": false
+}

@@ -18,6 +18,7 @@ from veyra.config import VeyraConfig
 from veyra.evaluate.pipeline import BAND_ORDER, Breakdown, evaluate, to_last_eval
 from veyra.evaluate.urgency import best_date
 from veyra.models import Band, DatePrecision, JobRecord, NormalizedJob, RawPosting, SourceRef
+from veyra.normalize.locations import is_placeholder
 from veyra.normalize.posting import normalize_posting
 from veyra.store.jsonl_store import JobStore
 
@@ -52,7 +53,8 @@ def description_hash(text: str | None) -> str | None:
 
 
 def job_cities(job: NormalizedJob) -> list[str]:
-    return list(dict.fromkeys(loc.city or loc.raw for loc in job.locations))
+    """Display locations: city when known, else the raw text; Workday "2 Locations" placeholders dropped."""
+    return list(dict.fromkeys(loc.city or loc.raw for loc in job.locations if not is_placeholder(loc.raw)))
 
 
 # ── matching ──────────────────────────────────────────────────────────────────────────────────────────────

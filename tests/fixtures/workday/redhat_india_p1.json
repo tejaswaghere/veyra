@@ -1,0 +1,258 @@
+{
+ "total": 5,
+ "jobPostings": [
+  {
+   "title": "Business/Data Analyst - Training & Certification",
+   "externalPath": "/job/Bangalore---Carina/Business-Data-Analyst---Training---Certification_R-058905-2",
+   "locationsText": "Bangalore - Carina",
+   "postedOn": "Posted 6 Days Ago",
+   "remoteType": "Hybrid",
+   "bulletFields": [
+    "R-058905"
+   ]
+  },
+  {
+   "title": "Associate Consultant - OpenShift",
+   "externalPath": "/job/Kolkata---MSO/Associate-Consultant---OpenShift_R-058865-1",
+   "locationsText": "Kolkata - MSO",
+   "postedOn": "Posted 15 Days Ago",
+   "remoteType": "Onsite",
+   "bulletFields": [
+    "R-058865"
+   ]
+  },
+  {
+   "title": "Senior Consultant - Middleware/OCP",
+   "externalPath": "/job/Remote-India-Mumbai/Senior-Consultant---Middleware-OCP_R-059564-1",
+   "locationsText": "Remote India Mumbai",
+   "postedOn": "Posted 15 Days Ago",
+   "remoteType": "Hybrid",
+   "bulletFields": [
+    "R-059564"
+   ]
+  },
+  {
+   "title": "Consultant - Openshift",
+   "externalPath": "/job/New-Delhi/Consultant---Openshift_R-058970-1",
+   "locationsText": "New Delhi",
+   "postedOn": "Posted 24 Days Ago",
+   "remoteType": "Onsite",
+   "bulletFields": [
+    "R-058970"
+   ]
+  },
+  {
+   "title": "Technical Account Manager - OpenStack",
+   "externalPath": "/job/Mumbai/Technical-Account-Manager---OpenStack_R-058899-2",
+   "locationsText": "Mumbai",
+   "postedOn": "Posted 30+ Days Ago",
+   "remoteType": "Hybrid",
+   "bulletFields": [
+    "R-058899"
+   ]
+  }
+ ],
+ "facets": [
+  {
+   "facetParameter": "a",
+   "descriptor": "Country",
+   "values": [
+    {
+     "descriptor": "United States of America",
+     "id": "bc33aa3152ec42d4995f4791a106ed09",
+     "count": 54
+    },
+    {
+     "descriptor": "Japan",
+     "id": "8b705da2becf43cfaccc091da0988ab2",
+     "count": 22
+    },
+    {
+     "descriptor": "Singapore",
+     "id": "80938777cac5440fab50d729f9634969",
+     "count": 20
+    },
+    {
+     "descriptor": "Australia",
+     "id": "d903bb3fedad45039383f6de334ad4db",
+     "count": 14
+    },
+    {
+     "descriptor": "Ireland",
+     "id": "04a05835925f45b3a59406a2a6b72c8a",
+     "count": 12
+    },
+    {
+     "descriptor": "Brazil",
+     "id": "1a29bb1357b240ab99a2fa755cc87c0e",
+     "count": 6
+    },
+    {
+     "descriptor": "India",
+     "id": "c4f78be1a8f14da0ab49ce1162348a5e",
+     "count": 5
+    },
+    {
+     "descriptor": "United Kingdom",
+     "id": "29247e57dbaf46fb855b224e03170bc7",
+     "count": 4
+    },
+    {
+     "descriptor": "Netherlands",
+     "id": "9696868b09c64d52a62ee13b052383cc",
+     "count": 4
+    },
+    {
+     "descriptor": "Germany",
+     "id": "dcc5b7608d8644b3a93716604e78e995",
+     "count": 4
+    },
+    {
+     "descriptor": "Canada",
+     "id": "a30a87ed25634629aa6c3958aa2b91ea",
+     "count": 4
+    },
+    {
+     "descriptor": "Spain",
+     "id": "bd34c524a6a04ae6915f5d96fa086199",
+     "count": 3
+    },
+    {
+     "descriptor": "Saudi Arabia",
+     "id": "50423b5190ad49bb89e94cd58dfaad69",
+     "count": 2
+    },
+    {
+     "descriptor": "New Zealand",
+     "id": "55273a1b49934d97ae15342ef51f6b95",
+     "count": 2
+    },
+    {
+     "descriptor": "Italy",
+     "id": "8cd04a563fd94da7b06857a79faaf815",
+     "count": 2
+    },
+    {
+     "descriptor": "France",
+     "id": "54c5b6971ffb4bf0b116fe7651ec789a",
+     "count": 2
+    },
+    {
+     "descriptor": "Taiwan",
+     "id": "a4e08b475d6a4176853c9d1cb9854e02",
+     "count": 1
+    },
+    {
+     "descriptor": "Switzerland",
+     "id": "187134fccb084a0ea9b4b95f23890dbe",
+     "count": 1
+    },
+    {
+     "descriptor": "Mexico",
+     "id": "e2adff9272454660ac4fdb56fc70bb51",
+     "count": 1
+    },
+    {
+     "descriptor": "Korea, Republic of",
+     "id": "7a5a2aadf9d34086a2bfbfd408bc28da",
+     "count": 1
+    },
+    {
+     "descriptor": "Israel",
+     "id": "084562884af243748dad7c84c304d89a",
+     "count": 1
+    },
+    {
+     "descriptor": "Indonesia",
+     "id": "b31234dbcdda4da9ba8fa073c5944e36",
+     "count": 1
+    },
+    {
+     "descriptor": "Colombia",
+     "id": "e8106cd6a3534f2dba6fdee2d41db89d",
+     "count": 1
+    },
+    {
+     "descriptor": "Austria",
+     "id": "d004c0d1a6c84511ab048669fcdf9fd7",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "facetParameter": "b",
+   "descriptor": "Region/State/Province",
+   "values": [
+    {
+     "descriptor": "Mahārāshtra",
+     "id": "a3c37012f51642f4a7b3dafc8ac37801",
+     "count": 2
+    },
+    {
+     "descriptor": "West Bengal",
+     "id": "45e48705169d4f589729d2a0190b53bb",
+     "count": 1
+    },
+    {
+     "descriptor": "Karnātaka",
+     "id": "701eb5584934425d930bc84b9e8b04eb",
+     "count": 1
+    },
+    {
+     "descriptor": "Delhi",
+     "id": "a1dd3300691e478c83f6632acd616705",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "facetParameter": "c",
+   "descriptor": "Remote Type",
+   "values": [
+    {
+     "descriptor": "Hybrid",
+     "id": "c0dc068729fd100110e3536e3af70000",
+     "count": 3
+    },
+    {
+     "descriptor": "Onsite",
+     "id": "48e76bf7cb5510011a9542195ab40000",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "facetParameter": "d",
+   "descriptor": "Job Function",
+   "values": [
+    {
+     "descriptor": "Consulting",
+     "id": "c18026e7757601bed732126f4e43e84a",
+     "count": 3
+    },
+    {
+     "descriptor": "Operations",
+     "id": "c18026e775760108b0a7146f4e43f64a",
+     "count": 1
+    },
+    {
+     "descriptor": "Engineering",
+     "id": "c18026e77576010f6ef6126f4e43ec4a",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "facetParameter": "e",
+   "descriptor": "Full/Part-time",
+   "values": [
+    {
+     "descriptor": "Full time",
+     "id": "3afab13eadf301a2eaafadcc15425800",
+     "count": 5
+    }
+   ]
+  }
+ ],
+ "userAuthenticated": false
+}

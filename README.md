@@ -4,10 +4,10 @@
 (Workday, Greenhouse, Lever, Jibe), Adzuna and alert emails, filters and scores them against
 `config/profile.yaml`, and sends one Telegram digest a day.
 
-Status: **M4** – config validation (M0), normalisers (M1), evaluation (M2), the JSONL state store with
-4-layer dedupe and a daily JD archive (M3), and the source layer: polite `HttpClient`, Greenhouse, Lever and
-Jibe adapters, broad filter, isolated runner with per-source health, and `veyra run --dry-run` (M4).
-See `docs/HANDOFF.md` §14 for the milestone plan.
+Status: **M5** – config validation (M0), normalisers (M1), evaluation (M2), the JSONL state store with
+4-layer dedupe and a daily JD archive (M3), the source layer with Greenhouse, Lever and Jibe (M4), and the
+Workday adapter for all 16 Workday companies, limited to their India jobs (M5). `veyra run --dry-run` prints
+the digest and a per-source health table. See `docs/HANDOFF.md` §14 for the milestone plan.
 
 ## Run locally
 
@@ -21,7 +21,7 @@ pip install -e ".[dev]"
 veyra validate-config             # checks config/*.yaml
 veyra explain tests/fixtures/jobs/01_pune_fresher_aiml.yaml   # full score breakdown of a fixture
 veyra explain vy_3f9a2c01d4 --state-dir .state/state         # …or of a stored job (id or posting URL)
-veyra run --dry-run --sources greenhouse,lever,jibe           # live fetch → digest on stdout, writes nothing
+veyra run --dry-run                                           # live fetch → digest + health table, writes nothing
 veyra probe greenhouse:pubmatic                               # one source live; --record saves fixtures
 pytest                            # tests (no network)
 ruff check . && ruff format --check .

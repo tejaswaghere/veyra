@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import sys
+import time
 from pathlib import Path
 
 from veyra.config.loader import ConfigError, load_config
@@ -140,7 +141,7 @@ def _cmd_run(args: argparse.Namespace) -> int:
     from veyra.dedupe import select_new
     from veyra.health import load_health
     from veyra.http import HttpClient
-    from veyra.runner import preview, run_sources
+    from veyra.runner import health_table, preview, run_sources
     from veyra.sources.registry import build_adapters
     from veyra.store.jsonl_store import JobStore
 
@@ -153,7 +154,7 @@ def _cmd_run(args: argparse.Namespace) -> int:
     cfg = _load_or_report(args.config_dir)
     if cfg is None:
         return 1
-    clock = SystemClock()
+    clock, started = SystemClock(), time.perf_counter()
     only = [s for s in (args.sources or "").split(",") if s.strip()] or None
     store = JobStore.load(args.state_dir)  # read-only in a dry run: never saved
     with HttpClient(cfg.sources.http) as http:
@@ -171,6 +172,8 @@ def _cmd_run(args: argparse.Namespace) -> int:
             baseline=args.baseline,
         )
     print(preview(report, select_new(store), store, cfg, now=report.started_at))
+    print(f"\nSource health ({time.perf_counter() - started:.0f}s total)")
+    print(health_table(report.health, report.notes))
     return 0
 
 

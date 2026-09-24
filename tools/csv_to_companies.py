@@ -11,7 +11,7 @@ Derivation rules:
 - mode: `search` for the companies §3.3 names, `full` for the rest.
 - boost: P1 → 1, otherwise 0; +1 for employers with a large India engineering centre and internal
   mobility (PHASE0_REPORT §E). Capped at 3. These are defaults to tune by hand.
-- enabled: true, except Workday entries whose site is still TBD (Cohesity – verify in M5).
+- enabled: true, except Workday entries whose site is still TBD (none left: Cohesity confirmed in M5).
 """
 
 from __future__ import annotations

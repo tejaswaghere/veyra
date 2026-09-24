@@ -10,3 +10,9 @@ Recordings were trimmed for repo size: each keeps the response envelope unchange
 `description`/`responsibilities`/`qualifications` are cut to 1,500 characters. `meta.total` (Greenhouse)
 was set to the kept count; Jibe's `totalCount` still reports the live total.
 `jibe/avalara_india_p2.json` is page 2 of the same query (fetched with curl, same User-Agent).
+
+`workday/` (recorded 2026-09-24 in M5, untrimmed): per tenant, `<id>_list_p0` (unfiltered page 0 with its
+`facets`), `<id>_india_p0` / `_india_p1` (the India-filtered listing; page 1 shows that `total` is only
+reported on page 0 and that an offset past the end returns page 0 again), and `<id>_india_detail`
+(the detail of the first India posting). `barclays`, `fis`, `broadcom` and `qualys` have only `_list_p0`,
+kept for their differently-named India location facets.

@@ -1,8 +1,12 @@
 """One run over the configured sources (HANDOFF §1, §5 runner contract).
 
-Each adapter runs in isolation: any exception becomes a `failed` health record and the run continues.
-Survivors of the broad filter are enriched (up to the adapter's budget), then ingested into the store
-(dedupe + evaluation). Closures are inferred only from FULL sources whose run was `ok`.
+Phase 1 – fetch, in parallel across sources (at most `MAX_PARALLEL_SOURCES` threads): list → broad filter →
+enrich survivors. Each adapter is isolated: any exception becomes a `failed` health record and the run
+continues. The enrich budget goes to the newest postings first, and a posting whose stored record already
+has a JD is not fetched again. Phase 1 only *reads* the store.
+
+Phase 2 – ingest, serially and in adapter order (deterministic): dedupe + evaluation into the store.
+Closures are then inferred only from FULL sources whose run was `ok`.
 
 `preview()` is a plain-text digest for `veyra run --dry-run`; the Telegram renderer arrives in M6.
 """
@@ -11,6 +15,7 @@ from __future__ import annotations
 
 import time
 from collections.abc import Sequence
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from datetime import datetime
 
@@ -19,12 +24,14 @@ from veyra.config import VeyraConfig
 from veyra.dedupe import Ingested, Selection, backlog, digest_order, ingest
 from veyra.evaluate.explain import explain_record, render_line
 from veyra.health import empty, finalize
-from veyra.models import Band, Completeness, JobRecord, SourceHealth
+from veyra.models import Band, Completeness, JobRecord, RawPosting, SourceHealth
+from veyra.normalize.dates import parse_workday_posted
 from veyra.sources import broad_filter
 from veyra.sources.base import SourceAdapter
 from veyra.store.jsonl_store import JobStore, infer_closures
 
 ERROR_MAX_CHARS = 300
+MAX_PARALLEL_SOURCES = 4  # different hosts; per-host spacing is still enforced by HttpClient
 
 
 @dataclass
@@ -42,31 +49,63 @@ class RunReport:
         return {i.record.veyra_id: i.jd_text for i in self.ingested if i.jd_text}
 
 
-def _run_one(
-    adapter: SourceAdapter,
-    store: JobStore,
-    cfg: VeyraConfig,
-    *,
-    now: datetime,
-    baseline: bool,
-    report: RunReport,
-) -> SourceHealth:
+@dataclass
+class _Fetched:
+    health: SourceHealth
+    postings: list[RawPosting]
+
+
+def _posted_at(p: RawPosting) -> datetime | None:
+    return p.published_at or parse_workday_posted(p.posted_relative_text, p.retrieved_at).at
+
+
+def _has_stored_jd(store: JobStore, p: RawPosting) -> bool:
+    vid = store.by_source_key.get((p.source, p.source_job_id))
+    return bool(vid and store.records[vid].description_hash)
+
+
+def _fail(health: SourceHealth, e: Exception) -> None:
+    health.status = "failed"
+    health.last_error = f"{type(e).__name__}: {e}"[:ERROR_MAX_CHARS]
+
+
+def _fetch(adapter: SourceAdapter, store: JobStore, cfg: VeyraConfig) -> _Fetched:
     health = empty(adapter.name)
-    started, errors_before = time.perf_counter(), adapter.http.errors
+    started, errors_before = time.perf_counter(), adapter.http.thread_errors()
+    postings: list[RawPosting] = []
     try:
-        postings = list(adapter.list_postings())
-        health.retrieved = len(postings)
-        survivors = [p for p in postings if broad_filter.passes(p, cfg)]
-        health.passed_broad_filter = len(survivors)
+        listed = list(adapter.list_postings())
+        health.retrieved = len(listed)
+        postings = [p for p in listed if broad_filter.passes(p, cfg)]
+        health.passed_broad_filter = len(postings)
 
         budget = adapter.enrich_budget
-        for posting in survivors:
-            if budget is not None and health.enriched < budget:
+        if budget is not None:
+            wanted = [i for i, p in enumerate(postings) if not _has_stored_jd(store, p)]
+            newest_first = sorted(wanted, key=lambda i: _posted_at(postings[i]) or datetime.min.replace(
+                tzinfo=postings[i].retrieved_at.tzinfo), reverse=True)  # fmt: skip
+            for i in newest_first[:budget]:
                 try:
-                    posting = adapter.enrich(posting)
+                    postings[i] = adapter.enrich(postings[i])
                 except Exception as e:  # contract: per-item failure → keep the list-level posting
-                    adapter.skip(f"enrich {posting.source_job_id}", e)
+                    adapter.skip(f"enrich {postings[i].source_job_id}", e)
                 health.enriched += 1
+            if len(wanted) > budget:
+                adapter.notes.append(f"enriched {budget} of {len(wanted)} new postings (budget)")
+    except Exception as e:
+        _fail(health, e)
+    health.duration_s = round(time.perf_counter() - started, 2)
+    health.http_errors = adapter.http.thread_errors() - errors_before
+    return _Fetched(health, postings)
+
+
+def _ingest(
+    adapter: SourceAdapter, fetched: _Fetched, store: JobStore, cfg: VeyraConfig, *, now: datetime,
+    baseline: bool, report: RunReport,
+) -> SourceHealth:  # fmt: skip
+    health = fetched.health
+    if health.status != "failed":
+        for posting in fetched.postings:
             try:
                 result = ingest(store, posting, cfg, now=now, baseline=baseline)
             except Exception as e:
@@ -77,11 +116,6 @@ def _run_one(
                 health.eligible += 1
                 health.new += int(result.created)
         health.status = "partial" if adapter.errors else "ok"
-    except Exception as e:
-        health.status = "failed"
-        health.last_error = f"{type(e).__name__}: {e}"[:ERROR_MAX_CHARS]
-    health.duration_s = round(time.perf_counter() - started, 2)
-    health.http_errors = adapter.http.errors - errors_before
     if adapter.notes:
         report.notes[adapter.name] = list(adapter.notes)
     return health
@@ -95,12 +129,15 @@ def run_sources(
     clock: Clock,
     previous_health: dict[str, SourceHealth] | None = None,
     baseline: bool = False,
+    parallel: int = MAX_PARALLEL_SOURCES,
 ) -> RunReport:
     now = clock.now()
     previous_health = previous_health or {}
     report = RunReport(started_at=now, baseline=baseline)
-    for adapter in adapters:
-        current = _run_one(adapter, store, cfg, now=now, baseline=baseline, report=report)
+    with ThreadPoolExecutor(max_workers=max(1, parallel)) as pool:
+        fetched = list(pool.map(lambda a: _fetch(a, store, cfg), adapters))
+    for adapter, result in zip(adapters, fetched, strict=True):
+        current = _ingest(adapter, result, store, cfg, now=now, baseline=baseline, report=report)
         report.health.append(finalize(current, previous_health.get(adapter.name), now=now))
 
     status = {h.source: h.status for h in report.health}
@@ -126,6 +163,31 @@ def health_footer(health: Sequence[SourceHealth]) -> str:
         elif h.status == "partial":
             parts.append(f"⚠ {h.source} partial")
     return " · ".join(parts)
+
+
+def health_table(health: Sequence[SourceHealth], notes: dict[str, list[str]] | None = None) -> str:
+    """One row per source: what it retrieved, what survived each stage, time and errors."""
+    head = ("source", "status", "retr", "filt", "enr", "elig", "new", "secs", "errs")
+    rows = [head] + [
+        (h.source, h.status, str(h.retrieved), str(h.passed_broad_filter), str(h.enriched), str(h.eligible),
+         str(h.new), f"{h.duration_s:.1f}", str(h.http_errors))
+        for h in health
+    ]  # fmt: skip
+    widths = [max(len(r[i]) for r in rows) for i in range(len(head))]
+
+    def fmt(row: Sequence[str]) -> str:  # text columns left-aligned, numbers right-aligned
+        return "  ".join(
+            c.ljust(w) if i < 2 else c.rjust(w) for i, (c, w) in enumerate(zip(row, widths, strict=True))
+        )
+
+    lines = [fmt(r) for r in rows]
+    lines.insert(1, "  ".join("-" * w for w in widths))
+    for h in health:
+        if h.last_error:
+            lines.append(f"  {h.source}: {h.last_error}")
+        for note in (notes or {}).get(h.source, []):
+            lines.append(f"  {h.source}: {note}")
+    return "\n".join(lines)
 
 
 def _entry(n: int, rec: JobRecord, now: datetime) -> list[str]:

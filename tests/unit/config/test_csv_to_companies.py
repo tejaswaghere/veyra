@@ -50,12 +50,12 @@ def test_spec_examples(companies: dict[str, dict]) -> None:
     assert (companies["cybage"]["category"], companies["cybage"]["boost"]) == ("product_engineering", 0)
 
 
-def test_jibe_lever_and_tbd_site(companies: dict[str, dict]) -> None:
+def test_jibe_lever_and_confirmed_cohesity_site(companies: dict[str, dict]) -> None:
     assert companies["zs"]["source"] == {"type": "jibe", "base": "https://jobs.zs.com"}
     assert companies["avalara"]["source"] == {"type": "jibe", "base": "https://careers.avalara.com"}
     assert companies["mindtickle"]["source"] == {"type": "lever", "site": "mindtickle"}
-    assert companies["cohesity"]["source"]["site"] == "TBD"
-    assert companies["cohesity"]["enabled"] is False
+    assert companies["cohesity"]["source"]["site"] == "Cohesity_Careers"  # confirmed live in M5
+    assert companies["cohesity"]["enabled"] is True
 
 
 def test_slugify() -> None:

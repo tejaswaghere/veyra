@@ -66,8 +66,8 @@ companies:            # generated in M0 from docs/companies_validated.csv, then 
     aliases: [cohesity]
     category: product
     boost: 1
-    enabled: false
-    source: {type: workday, host: cohesity.wd5.myworkdayjobs.com, tenant: cohesity, site: TBD, mode: full}
+    enabled: true
+    source: {type: workday, host: cohesity.wd5.myworkdayjobs.com, tenant: cohesity, site: Cohesity_Careers, mode: full}
   # P2 · replace (spin-off from the Veritas–Cohesity deal) · V1
   - id: arctera
     name: Arctera
@@ -75,7 +75,7 @@ companies:            # generated in M0 from docs/companies_validated.csv, then 
     category: product
     boost: 0
     enabled: true
-    source: {type: workday, host: veritas.wd1.myworkdayjobs.com, tenant: veritas, site: Arctera, mode: full}
+    source: {type: workday, host: arctera.wd501.myworkdayjobs.com, tenant: arctera, site: Arctera, mode: full}
   # P3 · investigate · none
   - id: bmc
     name: BMC Software / BMC Helix

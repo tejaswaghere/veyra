@@ -31,7 +31,7 @@ def test_default_companies_match_v1_source_assignments() -> None:
     assert by_type["jibe"] == {"zs", "avalara"}
     search = {cid for cid, c in companies.items() if getattr(c.source, "mode", None) == "search"}
     assert search == {"citi", "barclays", "deutsche-bank", "accenture", "salesforce", "adobe", "fiserv"}
-    assert not companies["cohesity"].enabled  # Workday site TBD until M5
+    assert companies["cohesity"].enabled  # Workday site confirmed in M5: Cohesity_Careers
 
 
 def test_cli_validate_config_ok(capsys) -> None:

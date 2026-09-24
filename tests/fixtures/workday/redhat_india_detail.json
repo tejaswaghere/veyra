@@ -1,0 +1,39 @@
+{
+ "jobPostingInfo": {
+  "id": "c0b2713ae0e3100187017d6735ea0000",
+  "title": "Business/Data Analyst - Training & Certification",
+  "jobDescription": "<p></p><p><b>About the Job:</b></p><p></p><p>The Red Hat Training and Certification team is seeking a customer-focused, data-driven, and results-oriented professional to join the RHLS Engagement team. This role is responsible for using data, analytics, and business insights to drive customer engagement, increase consumption, and support renewals for Red Hat Learning Subscription (RHLS) customers throughout the post-sale lifecycle. The role combines data science, business analysis, and customer engagement, requiring the ability to translate business and customer needs into data-driven solutions and actionable insights. The individual will work closely with RH data teams, regional sales leaders, sales teams, and cross-functional stakeholders globally to understand business requirements, integrate data from multiple sources, and develop scalable reporting, models, and monitoring mechanisms to track RHLS consumption and engagement metrics.</p><p></p><p></p><p><b>What You Will Do:  </b></p><p></p><ul><li><p>Establish regular touchpoints with internal stakeholders to understand learning progress, identify adoption challenges, maximize the value of RHLS subscriptions, and communicate key findings to relevant stakeholders.</p></li><li><p>Collect, integrate, and analyze data from multiple internal sources to develop a comprehensive view of customer engagement, learning consumption, subscription health, and renewal readiness.</p></li><li><p>Build and maintain analytical models, reports, dashboards, and automated monitoring mechanisms to provide leadership and regional teams with visibility into consumption patterns, engagement trends, and key business metrics.</p></li><li><p>Partner with sales teams, RH data teams, and other internal functions to gather inputs and business requirements, translate them into data and analytics solutions, and implement initiatives that improve learning consumption.</p></li><li><p>Leverage SQL, Python, and machine learning techniques to integrate data sources, build scalable data solutions, and develop tools that enable automated and data-driven decision-making.</p></li><li><p>Continuously analyze consumption and usage data to identify trends, customer segments, opportunities, risks, and areas for improvement. Leverage these insights to develop and execute proactive customer engagement and renewal strategies.</p></li><li><p>Define and document business requirements, KPIs, and success measures, and collaborate with technical and data teams to enhance data sources, reporting systems, processes, and analytical capabilities.</p></li><li><p>Possess excellent verbal and written communication skills to effectively collaborate and communicate with stakeholders and leaders</p></li></ul><p></p><p></p><p><b>What You Will Bring:  </b></p><p></p><ul><li><p>5&#43; years of experience in data analytics, data science, business analysis, customer success analytics, or a related field, with a track record of using data to solve business and customer challenges.</p></li><li><p>Proficiency in SQL, Python, statistical analysis and machine learning with experience integrating multiple data sources, building scalable data solutions, analytical models, and automated reporting capabilities.</p></li><li><p>Strong reporting and data visualization skills, with the ability to independently build accurate dashboards, reports, KPIs, and monitoring solutions that enable data-driven decision-making.</p></li><li><p>Strong business analysis and stakeholder management skills, including gathering requirements, defining KPIs, translating business needs into data solutions, and collaborating effectively with sales, regional, data, and cross-functional teams.</p></li><li><p>Customer-centric and results-oriented, with excellent communication and problem-solving skills and the ability to work independently in fast paced environments.</p></li></ul><p></p><p></p><p>#LI-VG11</p><p></p><p></p><p></p><p></p><p></p><p><b>About Red Hat</b></p><p><a href=\"https://www.redhat.com/\" target=\"_blank\"><u>Red Hat</u></a><span> is the world’s leading provider of enterprise</span><a href=\"https://www.redhat.com/en/about/open-source\" target=\"_blank\"><span> </span><u>open source</u></a><span> software solutions, using a community-powered approach to deliver high-performing Linux, cloud, container, and Kubernetes technologies. Spread across 40&#43; countries, our associates work flexibly across work environments, from in-office, to office-flex, to fully remote, depending on the requirements of their role. Red Hatters are encouraged to bring their best ideas, no matter their title or tenure. We&#39;re a leader in open source because of our open and inclusive environment. We hire creative, passionate people ready to contribute their ideas, help solve complex problems, and make an impact.</span></p><p></p><p><b>Inclusion at Red Hat</b><br />Red Hat’s culture is built on the open source principles of transparency, collaboration, and inclusion, where the best ideas can come from anywhere and anyone. When this is realized, it empowers people from different backgrounds, perspectives, and experiences to come together to share ideas, challenge the status quo, and drive innovation. Our aspiration is that everyone experiences this culture with equal opportunity and access, and that all voices are not only heard but also celebrated. We hope you will join our celebration, and we welcome and encourage applicants from all the beautiful dimensions that compose our global village.</p><p></p><p><b>Equal Opportunity Policy (EEO)</b><br />Red Hat is proud to be an equal opportunity workplace and an affirmative action employer. We review applications for employment without regard to their race, color, religion, sex, sexual orientation, gender identity, national origin, ancestry, citizenship, age, veteran status, genetic information, physical or mental disability, medical condition, marital status, or any other basis prohibited by law.</p><h3><br />Red Hat does not seek or accept unsolicited resumes or CVs from recruitment agencies. We are not responsible for, and will not pay, any fees, commissions, or any other payment related to unsolicited resumes or CVs except as required in a written contract between Red Hat and the recruitment agency or party requesting payment of a fee.</h3><h3><br />Red Hat supports individuals with disabilities and provides reasonable accommodations to job applicants. If you need assistance completing our online job application, email <a href=\"mailto:application-assistance&#64;redhat.com\" target=\"_blank\"><span>application-assistance&#64;redhat.com</span></a>. General inquiries, such as those regarding the status of a job application, will not receive a reply.</h3>",
+  "location": "Bangalore - Carina",
+  "postedOn": "Posted 6 Days Ago",
+  "startDate": "2026-09-18",
+  "timeType": "Full time",
+  "jobReqId": "R-058905",
+  "jobPostingId": "Business-Data-Analyst---Training---Certification_R-058905-2",
+  "jobPostingSiteId": "Jobs",
+  "country": {
+   "descriptor": "India",
+   "id": "c4f78be1a8f14da0ab49ce1162348a5e"
+  },
+  "canApply": true,
+  "posted": true,
+  "includeResumeParsing": true,
+  "jobRequisitionLocation": {
+   "descriptor": "Bangalore - Carina",
+   "country": {
+    "descriptor": "India",
+    "id": "c4f78be1a8f14da0ab49ce1162348a5e",
+    "alpha2Code": "IN"
+   }
+  },
+  "remoteType": "Hybrid",
+  "externalUrl": "https://redhat.wd5.myworkdayjobs.com/Jobs/job/Bangalore---Carina/Business-Data-Analyst---Training---Certification_R-058905-2",
+  "questionnaireId": "b7809aee755e1056263efe3362a40000",
+  "endDate": "2026-11-30"
+ },
+ "hiringOrganization": {
+  "name": "Red Hat India Private Limited",
+  "url": ""
+ },
+ "similarJobs": [],
+ "userAuthenticated": false
+}
