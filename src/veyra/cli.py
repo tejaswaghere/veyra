@@ -1,4 +1,4 @@
-"""Command-line entry point. Implemented so far: `validate-config` (M0), `explain <fixture.yaml>` (M2)."""
+"""Command-line entry point. So far: `validate-config` (M0), `explain <fixture|veyra_id|url>` (M2/M3)."""
 
 from __future__ import annotations
 
@@ -23,17 +23,36 @@ def _cmd_validate_config(args: argparse.Namespace) -> int:
     return 0
 
 
+def _explain_stored(target: str, state_dir: Path) -> int:
+    """A stored job, by veyra_id or posting URL: explained from its `last_eval`, no JD or config needed."""
+    from veyra.clock import SystemClock
+    from veyra.evaluate.explain import explain_record, render_full
+    from veyra.store.jsonl_store import JobStore, find_archived
+
+    store = JobStore.load(state_dir)
+    rec = store.get(target) if target.startswith("vy_") else store.find_by_url(target)
+    if rec is None and target.startswith("vy_"):
+        rec = find_archived(state_dir, target)
+    if rec is None:
+        print(f"explain: no job {target!r} in {state_dir} (jobs.jsonl or archive)", file=sys.stderr)
+        return 2
+    if not rec.last_eval:
+        print(f"explain: {rec.veyra_id} has no stored evaluation", file=sys.stderr)
+        return 2
+    print(f"{rec.veyra_id} · {rec.status} · {rec.canonical_url}")
+    print(render_full(explain_record(rec, now=SystemClock().now())))
+    return 0
+
+
 def _cmd_explain(args: argparse.Namespace) -> int:
     from veyra.evaluate.explain import explain_breakdown, load_fixture, render_full
     from veyra.evaluate.pipeline import process
 
     target = Path(args.target)
-    if target.suffix.lower() not in {".yaml", ".yml"} or not target.is_file():
-        print(
-            f"explain: {args.target!r} is not a fixture file. Explaining a veyra_id or URL needs the job "
-            "state store, which arrives in M3.",
-            file=sys.stderr,
-        )
+    if target.suffix.lower() not in {".yaml", ".yml"}:
+        return _explain_stored(args.target, args.state_dir)
+    if not target.is_file():
+        print(f"explain: fixture {args.target!r} not found", file=sys.stderr)
         return 2
     try:
         cfg = load_config(args.config_dir)
@@ -55,7 +74,8 @@ def build_parser() -> argparse.ArgumentParser:
     p = sub.add_parser("validate-config", help="load and validate config/*.yaml")
     p.set_defaults(func=_cmd_validate_config)
     p = sub.add_parser("explain", help="print the full score breakdown for a job")
-    p.add_argument("target", help="fixture.yaml (veyra_id / URL arrive with the state store in M3)")
+    p.add_argument("target", help="fixture.yaml, a veyra_id (vy_…) or a posting URL")
+    p.add_argument("--state-dir", type=Path, default=Path(".state/state"), help="default: ./.state/state")
     p.set_defaults(func=_cmd_explain)
     return parser
 

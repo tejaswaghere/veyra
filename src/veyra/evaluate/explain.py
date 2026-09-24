@@ -20,6 +20,9 @@ Fixture format (tests/fixtures/jobs/*.yaml):
       extra: {...}
     context: {first_seen_hours_ago: 2, baseline: false}
     expected: {...}                       # used by tests only
+
+Dedupe cases (9, 10) replace `posting:` with `runs: [{hours_later: 0, postings: [...]}, ...]`; each posting
+uses the format above, and `now` for run k is the fixture `now` + `hours_later`.
 """
 
 from __future__ import annotations
@@ -35,7 +38,7 @@ import yaml
 from veyra.config import VeyraConfig
 from veyra.evaluate.gate import HARD
 from veyra.evaluate.pipeline import Breakdown, to_last_eval
-from veyra.models import DatePrecision, RawPosting, SalaryRaw
+from veyra.models import DatePrecision, JobRecord, RawPosting, SalaryRaw
 
 FIXTURE_NOW = datetime(2026, 9, 24, 1, 47, tzinfo=UTC)  # 07:17 IST, the scheduled run time
 _POSTING_KEYS = {
@@ -61,15 +64,11 @@ def _dt(value: Any) -> datetime:
     return dt if dt.tzinfo else dt.replace(tzinfo=UTC)
 
 
-def load_fixture(path: Path | str) -> Fixture:
-    path = Path(path)
-    data = yaml.safe_load(path.read_text(encoding="utf-8"))
-    p: dict[str, Any] = data["posting"]
+def posting_from_dict(p: Mapping[str, Any], *, stem: str, now: datetime) -> RawPosting:
+    """One fixture `posting:` mapping → RawPosting (format in the module docstring)."""
     unknown = set(p) - _POSTING_KEYS
     if unknown:
-        raise ValueError(f"{path.name}: unknown posting keys {sorted(unknown)}")
-    now = _dt(data["now"]) if "now" in data else FIXTURE_NOW
-
+        raise ValueError(f"{stem}: unknown posting keys {sorted(unknown)}")
     if "published_at" in p:
         published, precision = _dt(p["published_at"]), DatePrecision.EXACT
     elif "published_hours_ago" in p:
@@ -90,14 +89,14 @@ def load_fixture(path: Path | str) -> Fixture:
         if s
         else None
     )
-    raw = RawPosting(
+    return RawPosting(
         source=p.get("source", "fixture"),
-        source_job_id=str(p.get("source_job_id", path.stem)),
+        source_job_id=str(p.get("source_job_id", stem)),
         title=p["title"],
         company_name=p.get("company_name"),
         company_id=p.get("company_id"),
         locations_raw=tuple(p.get("locations", ())),
-        url=p.get("url", f"https://example.com/jobs/{path.stem}"),
+        url=p.get("url", f"https://example.com/jobs/{stem}"),
         apply_url=p.get("apply_url"),
         description_text=p.get("description"),
         description_is_partial=bool(p.get("description_is_partial", False)),
@@ -111,6 +110,19 @@ def load_fixture(path: Path | str) -> Fixture:
         retrieved_at=now,
         extra=p.get("extra", {}),
     )
+
+
+def evaluation_fixtures(directory: Path | str) -> list[Path]:
+    """The single-posting fixtures in a directory (dedupe fixtures with `runs:` are left out)."""
+    paths = sorted(Path(directory).glob("*.yaml"))
+    return [p for p in paths if "posting" in yaml.safe_load(p.read_text(encoding="utf-8"))]
+
+
+def load_fixture(path: Path | str) -> Fixture:
+    path = Path(path)
+    data = yaml.safe_load(path.read_text(encoding="utf-8"))
+    now = _dt(data["now"]) if "now" in data else FIXTURE_NOW
+    raw = posting_from_dict(data["posting"], stem=path.stem, now=now)
     ctx = data.get("context", {})
     first_seen = (
         now - timedelta(hours=float(ctx["first_seen_hours_ago"])) if "first_seen_hours_ago" in ctx else None
@@ -336,4 +348,17 @@ def explain_breakdown(b: Breakdown, cfg: VeyraConfig, *, now: datetime) -> Expla
         first_seen_at=u.best_date if u.basis == "first_seen" else None,
         now=now,
         reason_evidence={r.code: r.evidence for r in b.gate.reasons},
+    )
+
+
+def explain_record(rec: JobRecord, *, now: datetime) -> Explanation:
+    """Explain a stored job: `last_eval` + record fields only, no JD needed."""
+    return explain(
+        rec.last_eval,
+        title=rec.title,
+        company=rec.company_display,
+        locations=rec.locations,
+        published_at=rec.published_at,
+        first_seen_at=rec.first_seen_at,
+        now=now,
     )

@@ -11,7 +11,14 @@ import pytest
 
 from tests.unit.config.conftest import CONFIG_DIR
 from veyra.config import VeyraConfig, load_config
-from veyra.evaluate.explain import explain, explain_breakdown, load_fixture, render_full, render_line
+from veyra.evaluate.explain import (
+    evaluation_fixtures,
+    explain,
+    explain_breakdown,
+    load_fixture,
+    render_full,
+    render_line,
+)
 from veyra.evaluate.pipeline import Breakdown, process, to_last_eval
 from veyra.models import DatePrecision, RawPosting, Salary, SalaryKind
 from veyra.normalize.salary import salary_display
@@ -51,7 +58,7 @@ def posting(**kw) -> RawPosting:
 # ── A1: last_eval ─────────────────────────────────────────────────────────────
 
 
-@pytest.mark.parametrize("path", sorted(GOLDEN.glob("*.yaml")), ids=lambda p: p.stem)
+@pytest.mark.parametrize("path", evaluation_fixtures(GOLDEN), ids=lambda p: p.stem)
 def test_last_eval_has_every_field_and_is_json_native(path: Path, cfg: VeyraConfig) -> None:
     fx = load_fixture(path)
     b = process(fx.raw, cfg, now=fx.now, first_seen_at=fx.first_seen_at, baseline=fx.baseline)

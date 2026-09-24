@@ -1,4 +1,4 @@
-"""HANDOFF §13 golden cases 1–8, 11–31 (cases 9–10 are dedupe cases and arrive with M3)."""
+"""HANDOFF §13 golden cases 1–8, 11–31. The dedupe cases 9–10 are in test_dedupe_cases.py."""
 
 from __future__ import annotations
 
@@ -8,12 +8,20 @@ import pytest
 
 from tests.unit.config.conftest import CONFIG_DIR
 from veyra.config import VeyraConfig, load_config
-from veyra.evaluate.explain import FIXTURE_NOW, Fixture, explain_breakdown, load_fixture, render_full
+from veyra.evaluate.explain import (
+    FIXTURE_NOW,
+    Fixture,
+    evaluation_fixtures,
+    explain_breakdown,
+    load_fixture,
+    render_full,
+)
 from veyra.evaluate.pipeline import Breakdown, process
 
 FIXTURES = Path(__file__).resolve().parents[1] / "fixtures" / "jobs"
-PATHS = sorted(FIXTURES.glob("*.yaml"))
-EXPECTED_CASES = {*range(1, 9), *range(11, 32)}
+ALL_PATHS = sorted(FIXTURES.glob("*.yaml"))
+PATHS = evaluation_fixtures(FIXTURES)
+EXPECTED_CASES = {*range(1, 32)}
 
 
 @pytest.fixture(scope="module")
@@ -25,8 +33,9 @@ def run(fx: Fixture, cfg: VeyraConfig) -> Breakdown:
     return process(fx.raw, cfg, now=fx.now, first_seen_at=fx.first_seen_at, baseline=fx.baseline)
 
 
-def test_every_m2_golden_case_has_a_fixture() -> None:
-    assert {int(p.stem.split("_")[0]) for p in PATHS} == EXPECTED_CASES
+def test_every_golden_case_has_a_fixture() -> None:
+    assert {int(p.stem.split("_")[0]) for p in ALL_PATHS} == EXPECTED_CASES
+    assert {int(p.stem.split("_")[0]) for p in PATHS} == EXPECTED_CASES - {9, 10}
 
 
 @pytest.mark.parametrize("path", PATHS, ids=[p.stem for p in PATHS])

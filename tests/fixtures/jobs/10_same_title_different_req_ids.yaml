@@ -1,0 +1,29 @@
+# HANDOFF §13 golden case 10 (dedupe) — fixture format documented in src/veyra/evaluate/explain.py
+name: Same company/title/city, different Workday req IDs → 2 separate jobs
+runs:
+- hours_later: 0
+  postings:
+  - title: Software Engineer I
+    source: workday:mastercard
+    source_job_id: /job/Pune-India/Software-Engineer-I_R-251001
+    company_id: mastercard
+    requisition_id: R-251001
+    url: https://mastercard.wd1.myworkdayjobs.com/en-US/CorporateCareers/job/Pune-India/Software-Engineer-I_R-251001
+    locations:
+    - Pune, India
+    description: 0-2 years of experience. Python, SQL, REST APIs and Git.
+    published_hours_ago: 10
+  - title: Software Engineer I
+    source: workday:mastercard
+    source_job_id: /job/Pune-India/Software-Engineer-I_R-251044
+    company_id: mastercard
+    requisition_id: R-251044
+    url: https://mastercard.wd1.myworkdayjobs.com/en-US/CorporateCareers/job/Pune-India/Software-Engineer-I_R-251044
+    locations:
+    - Pune, India
+    description: 0-2 years of experience. Python, SQL, REST APIs and Git.
+    published_hours_ago: 9
+expected:
+  records: 2
+  probable_duplicate: false
+  shown_total: 2

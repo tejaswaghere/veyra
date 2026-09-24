@@ -1,0 +1,31 @@
+# HANDOFF §13 golden case 9 (dedupe) — fixture format documented in src/veyra/evaluate/explain.py
+name: Same job via Workday + LinkedIn email → one job, notified once
+runs:
+- hours_later: 0
+  postings:
+  - title: Associate Software Engineer - AI
+    source: workday:redhat
+    source_job_id: /job/Pune/Associate-Software-Engineer---AI_R-052002-2
+    company_id: redhat
+    requisition_id: R-052002-2
+    url: https://redhat.wd5.myworkdayjobs.com/en-US/jobs/job/Pune/Associate-Software-Engineer---AI_R-052002-2
+    locations:
+    - IND-Pune-EON-Kharadi-Infrastructure
+    description: Freshers welcome. You will build AI features in Python with SQL and machine learning, on Linux
+      with Git.
+    published_hours_ago: 6
+- hours_later: 3
+  postings:
+  - title: Associate Software Engineer – AI
+    source: email:linkedin
+    source_job_id: '4012345678'
+    company_name: Red Hat
+    url: https://www.linkedin.com/jobs/view/4012345678/?trackingId=abc123
+    locations:
+    - Pune, Maharashtra, India
+    description: null
+    published_hours_ago: 1
+expected:
+  records: 2
+  probable_duplicate: true
+  shown_total: 1

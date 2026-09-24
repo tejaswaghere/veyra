@@ -17,11 +17,11 @@ import pytest
 
 from tests.unit.config.conftest import CONFIG_DIR
 from veyra.config import VeyraConfig, load_config
-from veyra.evaluate.explain import Fixture, load_fixture
+from veyra.evaluate.explain import Fixture, evaluation_fixtures, load_fixture
 from veyra.evaluate.pipeline import BAND_ORDER, Breakdown, order, process
 from veyra.models import Band, RawPosting, SalaryRaw
 
-FIXTURES = sorted((Path(__file__).resolve().parents[1] / "fixtures" / "jobs").glob("*.yaml"))
+FIXTURES = evaluation_fixtures(Path(__file__).resolve().parents[1] / "fixtures" / "jobs")
 
 SALARY_MUTATIONS: dict[str, SalaryRaw | None] = {
     "none": None,

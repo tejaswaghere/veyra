@@ -158,6 +158,7 @@ def test_cli_explain_fixture(capsys) -> None:
     assert "experience   20  entry_level_title_unstated" in out
 
 
-def test_cli_explain_id_needs_state_store(capsys) -> None:
-    assert main(["--config-dir", str(CONFIG_DIR), "explain", "vy_3f9a2c01d4"]) == 2
-    assert "arrives in M3" in capsys.readouterr().err
+def test_cli_explain_unknown_id(capsys, tmp_path: Path) -> None:
+    argv = ["--config-dir", str(CONFIG_DIR), "explain", "vy_3f9a2c01d4", "--state-dir", str(tmp_path)]
+    assert main(argv) == 2
+    assert "no job 'vy_3f9a2c01d4'" in capsys.readouterr().err
