@@ -390,7 +390,11 @@ class JobRecord:                         # one line in state/jobs.jsonl
     probable_duplicate_of: str | None
     status: Literal["open","closed_suspected"]; missing_full_runs: int
     description_hash: str | None
-    last_eval: dict                      # compact: decision, band, fit, rank, reasons, flags
+    last_eval: dict                      # compact: decision, band, fit, rank, reasons, flags,
+                                         # fit_parts, pref_parts, role_tier, role_match,
+                                         # exp{min,max,requirement,evidence}, skills_matched, skills_gap,
+                                         # salary_display, urgency_basis, is_internship, remote,
+                                         # evaluated_at, config_hash
     notified_at: datetime | None; baseline: bool
 
 @dataclass
@@ -401,6 +405,7 @@ class SourceHealth:
     last_success_at: datetime | None; last_error: str | None; recent_retrieved: list[int]   # last 7 runs
 ```
 `applications.yaml` entry: `{job: vy_xxxxxxxxxx, status: saved|applied|oa|interview|rejected|offer|ignored, date: YYYY-MM-DD, ignored_reason?: not_relevant|location|seniority|company|other, note?: str}`
+(`ignored` is renamed to `skipped` effective in M11, when storage moves to `state/actions.jsonl` events.)
 `missed.yaml` entry: `{url: str, company?: str, title?: str, found_on?: str, date: YYYY-MM-DD}`
 
 ---
@@ -548,6 +553,8 @@ Experience parsing (`normalize/experience.py`):
 
 `veyra explain <veyra_id|url|fixture.yaml>` prints every component, each reason code with its evidence text, and the matched and gap skills.
 
+`evaluate/explain.py::explain()` is the single producer of explanation text for CLI and digest.
+
 ---
 
 ## 9. Salary preference rules (`normalize/salary.py`, `evaluate/preference.py`)
@@ -596,7 +603,8 @@ For each normalised job, apply the layers in order. Stop at the first match.
 
 - Load `state/jobs.jsonl` into `dict[veyra_id, JobRecord]` with secondary indexes (source key, canonical URL, company+req).
 - Save by writing to a temp file and renaming it, one JSON object per line, **sorted by `veyra_id`**, keys sorted, UTC ISO-8601 timestamps. This keeps diffs stable.
-- **Compact records:** no full descriptions (store `description_hash` only); `last_eval` holds only decision/band/fit/rank/reasons/flags.
+- **Compact records:** no full descriptions in `jobs.jsonl` (store `description_hash` only); `last_eval` holds only the fields listed in §4.
+- **JD archive:** `state/jd/YYYY-MM-DD.jsonl.gz`: write-once, accept+review only, `{veyra_id, text}`.
 - **Closure inference:** only for `FULL` sources whose run was `ok`. Missing for 3 consecutive such runs → `closed_suspected`. Reappearing → back to `open`.
 - **Archive:** records with `last_seen_at` older than 60 days move to `state/archive/YYYY-MM.jsonl`.
 - `state/runs.jsonl` gets one summary line per run: counts per source, per band, duplicates linked, duration.
@@ -745,6 +753,9 @@ CLI surface at the end of V1:
 7. Don't change default thresholds or weights without asking. Propose, with `veyra explain` evidence.
 8. **Polite traffic:** ≥1 s between requests to the same host; Workday page size 20; respect `Retry-After`.
 
+**Planned for V1.1 (behind the "V1 done" gate)**
+- Telegram commands (`/applied vy_…`) instead of editing YAML (M11).
+
 **Explicitly deferred (V1.5+, each behind a spike and the "V1 done" gate)**
 - Eightfold adapter (Siemens, Eaton, BNY, HSBC, Microsoft): endpoints returned 403/404/429 in Phase 0.
 - SuccessFactors sitemap adapter (VOIS, John Deere, SAP, Capgemini, possibly Amdocs).
@@ -752,8 +763,7 @@ CLI surface at the end of V1:
 - Generic RSS adapter (Trakstar/CrelioHealth etc.).
 - Page-change watcher for drive pages (TCS NQT, Wipro Elite, Infosys).
 - Naukri / Indeed / Cutshort / Internshala alert-email parsers.
-- Telegram commands (`/applied vy_…`) instead of editing YAML.
 - Optional LLM step for JD requirement/skill extraction, only after a documented deterministic failure, JD-only input, behind an interface with a fallback.
 - Manual monthly Apify/LinkedIn benchmark, outside the pipeline, if you choose to accept that risk.
 
-**Not building (no demonstrated need):** dashboard/frontend, auto-apply, browser automation, Docker/Kubernetes, microservices, cloud or vector databases, LangChain/LangGraph, multi-agent anything, n8n, real-time alerts, paid APIs, LinkedIn/Naukri scraping, JobSpy.
+**Not building (no demonstrated need):** hosted dashboard/frontend (a local, read-only static page, `veyra ui`, is planned for V1.1 (M13), behind the V1-done gate), auto-apply, browser automation, Docker/Kubernetes, microservices, cloud or vector databases, LangChain/LangGraph, multi-agent anything, n8n, real-time alerts, paid APIs, LinkedIn/Naukri scraping, JobSpy.
