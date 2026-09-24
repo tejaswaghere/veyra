@@ -4,7 +4,8 @@
 (Workday, Greenhouse, Lever, Jibe), Adzuna and alert emails, filters and scores them against
 `config/profile.yaml`, and sends one Telegram digest a day.
 
-Status: **M0** – repo skeleton, config schema + validation. See `docs/HANDOFF.md` §14 for the milestone plan.
+Status: **M1** – config schema + validation (M0), pure normalisers for titles, levels, locations, experience,
+batch years, skills, salary, dates, company aliases and URLs (M1). See `docs/HANDOFF.md` §14 for the milestone plan.
 
 ## Run locally
 
