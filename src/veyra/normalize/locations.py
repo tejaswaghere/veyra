@@ -3,6 +3,10 @@
 Handles ATS formats like "IND-Pune-EON-Kharadi-Infrastructure", "Pune---Tower 6", "Pune, Maharashtra, India",
 "Remote - India", bare "Remote", and Workday's "2 Locations" placeholder (→ unknown, needs detail fetch).
 "IN" alone is Indiana, never India; India needs a city/state/country match or the "IND" code.
+
+A trailing 2-letter code ("London, GB", "Chicago, IL") is a US state when it is one, otherwise an ISO country
+code. Codes that are both ("DE" Delaware/Germany, "CA", "IL", …) stay US unless the city before the comma is
+a known foreign tech hub for that country ("Hamburg, DE"). A bare city with no country or code stays unknown.
 """
 
 from __future__ import annotations
@@ -32,6 +36,26 @@ _FOREIGN_COUNTRIES = {
     "sri lanka": "LK", "bangladesh": "BD", "pakistan": "PK", "costa rica": "CR", "romania": "RO",
     "czech republic": "CZ", "czechia": "CZ", "hungary": "HU", "portugal": "PT", "belgium": "BE",
     "denmark": "DK", "finland": "FI", "norway": "NO", "austria": "AT", "taiwan": "TW", "vietnam": "VN",
+    "colombia": "CO", "argentina": "AR", "chile": "CL", "peru": "PE", "turkey": "TR", "egypt": "EG",
+    "south africa": "ZA", "nigeria": "NG", "kenya": "KE", "saudi arabia": "SA", "qatar": "QA",
+    "indonesia": "ID", "thailand": "TH", "hong kong": "HK", "greece": "GR", "ukraine": "UA",
+}  # fmt: skip
+# ISO 3166 codes accepted as a ", CC" suffix. "IN" is deliberately absent (Indiana; India needs a city match).
+_ISO_CODES = set(_FOREIGN_COUNTRIES.values()) | {
+    "US", "LU", "SK", "BG", "RS", "HR", "EE", "LT", "LV", "SI", "IS",
+    "MA", "TN", "PA", "MD", "MT", "GE", "AL",
+}  # fmt: skip
+# Foreign hubs whose country code is also a US state code; consulted only to resolve such a suffix.
+_FOREIGN_CITY_FOR_CODE = {
+    "DE": {"berlin", "hamburg", "munich", "münchen", "munchen", "frankfurt", "cologne", "köln", "koln",
+           "stuttgart", "düsseldorf", "dusseldorf"},
+    "CA": {"toronto", "vancouver", "montreal", "montréal", "ottawa", "calgary", "waterloo", "mississauga"},
+    "IL": {"tel aviv", "jerusalem", "haifa", "herzliya"},
+    "AR": {"buenos aires", "córdoba", "cordoba"},
+    "CO": {"bogotá", "bogota", "medellín", "medellin"},
+    "PA": {"panama city"},
+    "MA": {"casablanca", "rabat"},
+    "ID": {"jakarta"},
 }  # fmt: skip
 _FOREIGN_NAMES = "|".join(re.escape(k) for k in sorted(_FOREIGN_COUNTRIES, key=len, reverse=True))
 _FOREIGN_RX = re.compile(rf"(?<![\w])({_FOREIGN_NAMES})(?![\w])", re.IGNORECASE)
@@ -41,6 +65,18 @@ _US_STATES = {
     "OH", "OK", "OR", "PA", "RI", "SC", "SD", "TN", "TX", "UT", "VT", "VA", "WA", "WV", "WI", "WY", "DC",
 }  # fmt: skip
 _STATE_SUFFIX = re.compile(r",\s*([A-Z]{2})\b(?:\s*,?\s*(?:\d{5}|USA?|United States))?\s*$")
+
+
+def _suffix_country(raw: str, text: str) -> str | None:
+    """Country from a trailing ", XX" code, or None when there is no usable code."""
+    m = _STATE_SUFFIX.search(raw)
+    if not m:
+        return None
+    code = m.group(1)
+    if code in _US_STATES:
+        city = text.split(",", 1)[0].strip()
+        return code if city in _FOREIGN_CITY_FOR_CODE.get(code, ()) else "US"
+    return code if code in _ISO_CODES else None
 
 
 def _tier_patterns(cfg: Locations) -> list[tuple[int, re.Pattern[str]]]:
@@ -74,10 +110,10 @@ def parse_location(raw: str, cfg: Locations) -> Location:
             city = label if t < max(cfg.tiers) else (None if matched == "india" else matched.title())
             break
 
-    us_state = _STATE_SUFFIX.search(raw)
+    suffix = _suffix_country(raw, text)
     foreign = _FOREIGN_RX.search(text)
-    if tier is None and us_state and us_state.group(1) in _US_STATES:
-        country: str | None = "US"  # "Indianapolis, IN"; but "Pune, IN" matched a tier above → India
+    if tier is None and suffix:
+        country: str | None = suffix  # "Indianapolis, IN" → US; but "Pune, IN" matched a tier above → India
     elif tier is not None or _INDIA.search(text):
         country = "India"
     elif foreign:

@@ -93,6 +93,8 @@ class FakeAdapter(SourceAdapter):
         ((), "Software Engineer", True),  # unknown location
         (("Sydney",), "Software Engineer", True),  # unrecognised place = unknown, not foreign
         (("New York, United States",), "Machine Learning Engineer", False),
+        (("London, GB",), "Machine Learning Engineer", False),  # ISO code suffix → foreign
+        (("Hamburg, DE",), "Machine Learning Engineer", False),  # Germany, not Delaware – still foreign
         (("Austin, TX", "Pune, India"), "Machine Learning Engineer", True),
         (("Pune",), "Account Executive", False),  # no role tier
         (("Pune",), "Associate Engineer", True),  # ambiguous tier counts

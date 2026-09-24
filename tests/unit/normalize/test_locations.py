@@ -40,6 +40,21 @@ from veyra.normalize.locations import is_known, parse_location, parse_locations
         ("London, United Kingdom", None, "GB", None, "no"),
         ("Austin, TX", None, "US", None, "no"),
         ("Sydney", None, None, None, "no"),  # unknown, not assumed foreign
+        # ISO country-code suffixes (Greenhouse "City, CC"), seen in live PubMatic/Druva payloads
+        ("London, GB", None, "GB", None, "no"),
+        ("Stockholm, SE", None, "SE", None, "no"),
+        ("Paris, FR", None, "FR", None, "no"),
+        ("Mexico City, MX", None, "MX", None, "no"),
+        ("New York, US", None, "US", None, "no"),
+        ("Bogotá, Colombia", None, "CO", None, "no"),
+        # codes that are both a US state and a country: US unless the city is a known foreign hub
+        ("Hamburg, DE", None, "DE", None, "no"),
+        ("Wilmington, DE", None, "US", None, "no"),
+        ("Toronto, CA", None, "CA", None, "no"),
+        ("Santa Clara, CA", None, "US", None, "no"),
+        ("Tel Aviv, IL", None, "IL", None, "no"),
+        ("Chicago, IL", None, "US", None, "no"),
+        ("Hamburg", None, None, None, "no"),  # no code: a bare city stays unknown, like Sydney
     ],
 )
 def test_parse_location(raw: str, city, country, tier, remote, cfg: VeyraConfig) -> None:
