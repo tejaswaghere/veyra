@@ -1,0 +1,15 @@
+# HANDOFF §13 golden case — fixture format documented in src/veyra/evaluate/explain.py
+name: '''Graduate Engineer Trainee – Software'' with Python + SQL → ambiguous with skill evidence'
+posting:
+  title: Graduate Engineer Trainee – Software
+  company_name: Acme Industries
+  locations:
+  - Pune, Maharashtra, India
+  description: Freshers with Python and SQL skills.
+  published_hours_ago: 4
+expected:
+  decision: accept
+  fields:
+    fit_role: 35
+  not_reasons:
+  - AMBIGUOUS_ROLE

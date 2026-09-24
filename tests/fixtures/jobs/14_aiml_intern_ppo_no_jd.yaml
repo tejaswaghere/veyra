@@ -1,0 +1,22 @@
+# HANDOFF §13 golden case — fixture format documented in src/veyra/evaluate/explain.py
+name: '''AI/ML Intern – 6 months, PPO'', Pune, no JD'
+posting:
+  title: AI/ML Intern – 6 months, PPO
+  company_id: pubmatic
+  source: greenhouse:pubmatic
+  locations:
+  - Pune
+  description: null
+  published_hours_ago: 12
+expected:
+  decision: accept
+  band: strong
+  fit: 87
+  fields:
+    fit_role: 50
+    fit_experience: 25
+    fit_skills: 12
+    pref_program: 2
+  flags:
+  - no_jd
+  - internship

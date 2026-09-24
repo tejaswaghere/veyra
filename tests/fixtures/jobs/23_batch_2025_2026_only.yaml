@@ -1,0 +1,14 @@
+# HANDOFF §13 golden case — fixture format documented in src/veyra/evaluate/explain.py
+name: '''Open to 2025 and 2026 graduates only'' → reject BATCH_MISMATCH'
+posting:
+  title: Software Engineer
+  company_name: Acme Services
+  locations:
+  - Pune, Maharashtra, India
+  description: Open to 2025 and 2026 graduates only. Python, SQL.
+  published_hours_ago: 4
+expected:
+  decision: reject
+  reasons:
+  - BATCH_MISMATCH
+  band: below

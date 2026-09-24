@@ -1,0 +1,17 @@
+# HANDOFF §13 golden case — fixture format documented in src/veyra/evaluate/explain.py
+name: '''Senior/Software Engineer (AI agents)'' → review, flag multi_level'
+posting:
+  title: Senior/Software Engineer (AI agents)
+  company_name: Acme Agents
+  locations:
+  - Pune, Maharashtra, India
+  description: Build AI agents with Python, SQL and LLMs.
+  published_hours_ago: 4
+expected:
+  decision: review
+  reasons:
+  - MULTI_LEVEL_TITLE
+  not_reasons:
+  - SENIORITY
+  flags:
+  - multi_level

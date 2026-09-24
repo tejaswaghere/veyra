@@ -1,0 +1,17 @@
+# HANDOFF §13 golden case — fixture format documented in src/veyra/evaluate/explain.py
+name: Fresher markers + '3+ years required' in same JD → review, conflict
+posting:
+  title: Software Engineer
+  company_name: Acme Consulting
+  locations:
+  - Pune, Maharashtra, India
+  description: Freshers are encouraged to apply. 3+ years of experience required. Python, SQL.
+  published_hours_ago: 4
+expected:
+  decision: review
+  reasons:
+  - EXPERIENCE_CONFLICT
+  not_reasons:
+  - EXPERIENCE_REQUIRED
+  flags:
+  - experience_conflict

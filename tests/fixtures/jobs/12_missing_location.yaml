@@ -1,0 +1,14 @@
+# HANDOFF §13 golden case — fixture format documented in src/veyra/evaluate/explain.py
+name: Missing location → location bonus 0, flag location_unknown
+posting:
+  title: Machine Learning Engineer
+  company_name: Acme AI Labs
+  locations: []
+  description: Freshers welcome. Python, SQL, machine learning.
+  published_hours_ago: 4
+expected:
+  decision: accept
+  fields:
+    pref_location: 0
+  flags:
+  - location_unknown

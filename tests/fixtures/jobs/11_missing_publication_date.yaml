@@ -1,0 +1,18 @@
+# HANDOFF §13 golden case — fixture format documented in src/veyra/evaluate/explain.py
+name: Missing publication date → urgency from first_seen, no penalty
+posting:
+  title: Python Developer
+  company_name: Acme Health
+  locations:
+  - Pune, Maharashtra, India
+  description: 0-2 years of experience. Python, SQL, Django, REST APIs.
+context:
+  first_seen_hours_ago: 2
+expected:
+  decision: accept
+  fields:
+    urgency_basis: first_seen
+    urgency: high
+    urgency_adj: 3
+  not_flags:
+  - stale

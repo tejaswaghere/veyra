@@ -1,0 +1,15 @@
+# HANDOFF §13 golden case — fixture format documented in src/veyra/evaluate/explain.py
+name: '''ASIC Verification Engineer – New College Grad'''
+posting:
+  title: ASIC Verification Engineer – New College Grad
+  company_id: nvidia
+  source: workday:nvidia
+  locations:
+  - India-Pune
+  description: New college graduates to work on ASIC verification with SystemVerilog and UVM.
+  published_hours_ago: 5
+expected:
+  decision: reject
+  reasons:
+  - OFF_TARGET_ROLE
+  band: below

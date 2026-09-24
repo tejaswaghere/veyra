@@ -1,0 +1,20 @@
+# HANDOFF §13 golden case — fixture format documented in src/veyra/evaluate/explain.py
+name: Workday 'Posted 30+ Days Ago' → STALE, −8, flag stale
+posting:
+  title: Software Engineer
+  company_id: redhat
+  source: workday:redhat
+  locations:
+  - Pune
+  posted_relative_text: Posted 30+ Days Ago
+  description: 0-2 years of experience. Python, SQL, Git, Linux.
+context:
+  first_seen_hours_ago: 1
+expected:
+  decision: accept
+  fields:
+    urgency: stale
+    urgency_adj: -8
+    urgency_basis: published
+  flags:
+  - stale

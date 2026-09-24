@@ -1,0 +1,14 @@
+# HANDOFF §13 golden case — fixture format documented in src/veyra/evaluate/explain.py
+name: '''Senior Data Scientist'''
+posting:
+  title: Senior Data Scientist
+  company_name: Acme Analytics
+  locations:
+  - Pune, Maharashtra, India
+  description: Python, SQL, machine learning.
+  published_hours_ago: 5
+expected:
+  decision: reject
+  reasons:
+  - SENIORITY
+  band: below

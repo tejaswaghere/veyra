@@ -1,0 +1,19 @@
+# HANDOFF §13 golden case — fixture format documented in src/veyra/evaluate/explain.py
+name: Excellent Pune fresher AI/ML role, full JD, posted 8h ago
+posting:
+  title: AI/ML Engineer – Fresher
+  company_name: Acme AI Labs
+  locations:
+  - Pune, Maharashtra, India
+  description: 'We are hiring freshers for our AI team in Pune. Skills: Python, ML, SQL, TensorFlow, Docker.'
+  published_hours_ago: 8
+expected:
+  decision: accept
+  band: strong
+  fit: 100
+  fields:
+    fit_role: 50
+    fit_experience: 25
+    fit_skills: 25
+    urgency: high
+    pref_location: 8

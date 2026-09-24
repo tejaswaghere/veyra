@@ -1,0 +1,14 @@
+# HANDOFF §13 golden case — fixture format documented in src/veyra/evaluate/explain.py
+name: '''Engineer III – Backend'' → reject LEVEL'
+posting:
+  title: Engineer III – Backend
+  company_name: Acme Payments
+  locations:
+  - Pune, Maharashtra, India
+  description: Python, SQL, distributed systems.
+  published_hours_ago: 4
+expected:
+  decision: reject
+  reasons:
+  - LEVEL
+  band: below

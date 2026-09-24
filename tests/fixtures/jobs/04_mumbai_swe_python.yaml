@@ -1,0 +1,18 @@
+# HANDOFF §13 golden case — fixture format documented in src/veyra/evaluate/explain.py
+name: Mumbai 'Software Engineer – Python', 0–2 yrs
+posting:
+  title: Software Engineer – Python
+  company_name: Acme Retail
+  locations:
+  - Mumbai, Maharashtra
+  description: 0-2 years of experience with Python and SQL.
+  published_hours_ago: 10
+expected:
+  decision: accept
+  band: good
+  fit: 70
+  fields:
+    fit_role: 35
+    fit_experience: 22
+    fit_skills: 13
+    pref_location: 5

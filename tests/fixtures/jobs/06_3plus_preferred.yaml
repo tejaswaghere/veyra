@@ -1,0 +1,17 @@
+# HANDOFF §13 golden case — fixture format documented in src/veyra/evaluate/explain.py
+name: '''3+ years preferred'', ML Engineer, Pune'
+posting:
+  title: ML Engineer
+  company_name: Acme Robotics
+  locations:
+  - Pune, Maharashtra, India
+  description: 3+ years preferred. You will work with Python, SQL and machine learning.
+  published_hours_ago: 6
+expected:
+  decision: accept
+  band: good
+  fit: 75
+  fields:
+    fit_role: 50
+    fit_experience: 6
+    fit_skills: 19

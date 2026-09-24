@@ -1,0 +1,15 @@
+# HANDOFF §13 golden case — fixture format documented in src/veyra/evaluate/explain.py
+name: Barclays 'Associate – Software Engineer' → review (bank ladder)
+posting:
+  title: Associate – Software Engineer
+  company_id: barclays
+  source: workday:barclays
+  locations:
+  - Pune, India
+  description: Build services in Python and Java. SQL knowledge required.
+  published_hours_ago: 4
+expected:
+  decision: review
+  reasons:
+  - LEVEL_REVIEW
+  band: review

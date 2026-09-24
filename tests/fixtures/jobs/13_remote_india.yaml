@@ -1,0 +1,18 @@
+# HANDOFF §13 golden case — fixture format documented in src/veyra/evaluate/explain.py
+name: '''Remote – India'' → tier 4, +1'
+posting:
+  title: Data Engineer
+  company_name: Acme Cloud
+  locations:
+  - Remote – India
+  description: 0-2 years of experience. Python, SQL, Airflow.
+  published_hours_ago: 4
+expected:
+  decision: accept
+  fields:
+    pref_location: 1
+  job:
+    best_tier: 4
+  not_flags:
+  - remote_unclear
+  - location_unknown

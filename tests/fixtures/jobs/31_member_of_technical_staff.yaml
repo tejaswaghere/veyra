@@ -1,0 +1,15 @@
+# HANDOFF §13 golden case — fixture format documented in src/veyra/evaluate/explain.py
+name: '''Member of Technical Staff'' (Nutanix-style) → not SENIORITY, review via MTS ladder'
+posting:
+  title: Member of Technical Staff
+  company_name: Nutanix
+  locations:
+  - Pune, India
+  description: Work on distributed storage in C++ and Go. Python, SQL are a plus.
+  published_hours_ago: 4
+expected:
+  decision: review
+  reasons:
+  - LEVEL_REVIEW
+  not_reasons:
+  - SENIORITY

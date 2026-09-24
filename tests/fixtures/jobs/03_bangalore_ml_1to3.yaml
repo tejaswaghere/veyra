@@ -1,0 +1,22 @@
+# HANDOFF §13 golden case — fixture format documented in src/veyra/evaluate/explain.py
+name: Bangalore ML Engineer, 1–3 yrs, PyTorch gap
+posting:
+  title: ML Engineer
+  company_name: Acme Vision
+  locations:
+  - Bengaluru, Karnataka, India
+  description: We need 1–3 years of experience. Python, machine learning and SQL are a must. Exposure to PyTorch.
+  published_hours_ago: 30
+expected:
+  decision: accept
+  band: good
+  fit: 79
+  fields:
+    fit_role: 50
+    fit_experience: 10
+    fit_skills: 19
+    pref_location: 3
+    urgency: medium
+  job:
+    skills_gap:
+    - pytorch

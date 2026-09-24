@@ -4,8 +4,8 @@
 (Workday, Greenhouse, Lever, Jibe), Adzuna and alert emails, filters and scores them against
 `config/profile.yaml`, and sends one Telegram digest a day.
 
-Status: **M1** – config schema + validation (M0), pure normalisers for titles, levels, locations, experience,
-batch years, skills, salary, dates, company aliases and URLs (M1). See `docs/HANDOFF.md` §14 for the milestone plan.
+Status: **M2** – config validation (M0), normalisers (M1), and evaluation: gate → fit → preference →
+urgency → band/rank, with `veyra explain <fixture.yaml>` (M2). See `docs/HANDOFF.md` §14 for the milestone plan.
 
 ## Run locally
 
@@ -17,6 +17,7 @@ python -m venv .venv
 pip install -e ".[dev]"
 
 veyra validate-config             # checks config/*.yaml
+veyra explain tests/fixtures/jobs/01_pune_fresher_aiml.yaml   # full score breakdown
 pytest                            # tests (no network)
 ruff check . && ruff format --check .
 ```

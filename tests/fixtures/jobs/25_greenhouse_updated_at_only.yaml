@@ -1,0 +1,22 @@
+# HANDOFF §13 golden case — fixture format documented in src/veyra/evaluate/explain.py
+name: Greenhouse with identical updated_at and no first_published → date from first_seen, never updated_at
+posting:
+  title: Software Engineer
+  company_id: druva
+  source: greenhouse:druva
+  locations:
+  - Pune
+  description: 0-2 years of experience. Python, Go, SQL.
+  extra:
+    updated_at: '2026-06-01T00:00:00Z'
+    first_published: null
+context:
+  first_seen_hours_ago: 5
+expected:
+  decision: accept
+  fields:
+    urgency_basis: first_seen
+    urgency: high
+    age_hours: 5.0
+  not_flags:
+  - stale

@@ -1,0 +1,16 @@
+# HANDOFF §13 golden case — fixture format documented in src/veyra/evaluate/explain.py
+name: Relevant Pune fresher role, ₹4 LPA → salary 0, same band as undisclosed twin
+posting:
+  title: Machine Learning Engineer
+  company_name: Acme Salary Twin
+  locations:
+  - Pune, Maharashtra, India
+  description: 'Freshers welcome to join our ML team in Pune. You will build models with Python, SQL, machine learning,
+    pandas and numpy. CTC: ₹4 LPA.'
+  published_hours_ago: 4
+expected:
+  decision: accept
+  band: strong
+  fit: 100
+  fields:
+    pref_salary: 0

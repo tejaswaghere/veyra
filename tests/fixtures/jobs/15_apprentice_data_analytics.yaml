@@ -1,0 +1,13 @@
+# HANDOFF §13 golden case — fixture format documented in src/veyra/evaluate/explain.py
+name: '''Apprentice – Data Analytics'' → experience 25'
+posting:
+  title: Apprentice – Data Analytics
+  company_name: Acme Insights
+  locations:
+  - Pune, Maharashtra, India
+  description: Apprenticeship for recent graduates. SQL, Excel and Python.
+  published_hours_ago: 4
+expected:
+  decision: accept
+  fields:
+    fit_experience: 25

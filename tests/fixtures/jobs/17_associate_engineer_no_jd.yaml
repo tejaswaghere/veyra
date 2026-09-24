@@ -1,0 +1,20 @@
+# HANDOFF §13 golden case — fixture format documented in src/veyra/evaluate/explain.py
+name: '''Associate Engineer'', no JD → review'
+posting:
+  title: Associate Engineer
+  company_id: fis
+  source: workday:fis
+  locations:
+  - Pune
+  description: null
+  published_hours_ago: 4
+expected:
+  decision: review
+  band: review
+  fit: 57
+  reasons:
+  - AMBIGUOUS_ROLE
+  fields:
+    fit_role: 25
+    fit_experience: 20
+    fit_skills: 12

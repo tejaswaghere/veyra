@@ -1,0 +1,17 @@
+# HANDOFF §13 golden case — fixture format documented in src/veyra/evaluate/explain.py
+name: Pune Python backend, 0–2 yrs
+posting:
+  title: Python Backend Developer
+  company_name: Acme Payments
+  locations:
+  - Pune, Maharashtra, India
+  description: 'Experience: 0–2 years. Tech: Python, Django, REST APIs, SQL, Git, AWS.'
+  published_hours_ago: 20
+expected:
+  decision: accept
+  band: strong
+  fit: 82
+  fields:
+    fit_role: 35
+    fit_experience: 22
+    fit_skills: 25

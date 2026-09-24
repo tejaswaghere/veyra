@@ -1,0 +1,26 @@
+# HANDOFF §13 golden case — fixture format documented in src/veyra/evaluate/explain.py
+name: Adzuna salary_is_predicted=1 → ESTIMATED, not shown, 0 bonus
+posting:
+  title: Python Developer
+  company_name: Acme Staffing Pvt Ltd
+  source: adzuna
+  locations:
+  - Pune, Maharashtra
+  description_is_partial: true
+  description: Python developer role in Pune working with SQL and REST APIs...
+  salary:
+    min: 1000000
+    max: 1400000
+    currency: INR
+    period: year
+    is_estimated: true
+    source_field: adzuna.salary_min/max
+  published_hours_ago: 6
+expected:
+  decision: accept
+  fields:
+    pref_salary: 0
+  flags:
+  - partial_jd
+  job:
+    salary_kind: estimated

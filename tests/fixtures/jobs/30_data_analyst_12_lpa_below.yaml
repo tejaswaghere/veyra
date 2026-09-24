@@ -1,0 +1,18 @@
+# HANDOFF §13 golden case — fixture format documented in src/veyra/evaluate/explain.py
+name: '''Data Analyst'', 0–2 yrs, ₹12 LPA → BELOW despite salary'
+posting:
+  title: Data Analyst
+  company_name: Acme Retail
+  locations:
+  - Pune, Maharashtra, India
+  description: 0-2 years of experience. Excel, SQL, Power BI. CTC ₹12 LPA.
+  published_hours_ago: 4
+expected:
+  decision: accept
+  band: below
+  fit: 48
+  fields:
+    fit_role: 20
+    fit_experience: 22
+    fit_skills: 6
+    pref_salary: 4

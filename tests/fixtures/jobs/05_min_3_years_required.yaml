@@ -1,0 +1,14 @@
+# HANDOFF §13 golden case — fixture format documented in src/veyra/evaluate/explain.py
+name: '''Minimum 3 years of experience required'''
+posting:
+  title: Data Scientist
+  company_name: Acme Analytics
+  locations:
+  - Pune, Maharashtra, India
+  description: Minimum 3 years of experience required. Python, SQL, machine learning.
+  published_hours_ago: 5
+expected:
+  decision: reject
+  reasons:
+  - EXPERIENCE_REQUIRED
+  band: below

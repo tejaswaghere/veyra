@@ -1,0 +1,14 @@
+# HANDOFF §13 golden case — fixture format documented in src/veyra/evaluate/explain.py
+name: '''Customer Support Executive'' → reject NON_TECHNICAL'
+posting:
+  title: Customer Support Executive
+  company_name: Acme Telecom
+  locations:
+  - Pune, Maharashtra, India
+  description: Handle customer queries over phone and email.
+  published_hours_ago: 4
+expected:
+  decision: reject
+  reasons:
+  - NON_TECHNICAL
+  band: below
