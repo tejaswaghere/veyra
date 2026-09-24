@@ -1,4 +1,7 @@
-"""`veyra explain`: fixture loading and a human-readable score breakdown (HANDOFF §8, §13 golden cases).
+"""`veyra explain`: the single producer of explanation text (HANDOFF §8), plus fixture loading (§13).
+
+`explain()` works from a stored `last_eval` alone, so any job Veyra has seen can be explained later without
+its JD. `render_full` is the CLI view; `render_line` is the digest's ✓/△/⚠ line.
 
 Fixture format (tests/fixtures/jobs/*.yaml):
 
@@ -21,6 +24,7 @@ Fixture format (tests/fixtures/jobs/*.yaml):
 
 from __future__ import annotations
 
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
@@ -28,8 +32,10 @@ from typing import Any
 
 import yaml
 
-from veyra.evaluate.pipeline import Breakdown
-from veyra.models import DatePrecision, RawPosting, SalaryKind, SalaryRaw
+from veyra.config import VeyraConfig
+from veyra.evaluate.gate import HARD
+from veyra.evaluate.pipeline import Breakdown, to_last_eval
+from veyra.models import DatePrecision, RawPosting, SalaryRaw
 
 FIXTURE_NOW = datetime(2026, 9, 24, 1, 47, tzinfo=UTC)  # 07:17 IST, the scheduled run time
 _POSTING_KEYS = {
@@ -120,67 +126,214 @@ def load_fixture(path: Path | str) -> Fixture:
     )
 
 
-def _salary_line(b: Breakdown) -> str:
-    s = b.job.salary
-    if s.kind == SalaryKind.UNDISCLOSED:
-        stated = "not disclosed"
-    elif s.kind == SalaryKind.ESTIMATED:
-        stated = "estimated by source (hidden, never scored)"
-    else:
-        rng = "–".join(f"{v:,.0f}" for v in (s.min, s.max) if v is not None)
-        stated = f"{s.currency} {rng} per {s.period or '?'}"
-    return f"{stated} → {b.preference.salary:+d} ({b.preference.salary_basis})"
+# ── explanation ───────────────────────────────────────────────────────────────────────────────────────────
+
+_SKILL_DISPLAY = {
+    "sql": "SQL", "aws": "AWS", "gcp": "GCP", "llm": "LLM", "rag": "RAG", "rest api": "REST API",
+    "power bi": "Power BI", "generative ai": "Generative AI", "numpy": "NumPy", "pytorch": "PyTorch",
+    "tensorflow": "TensorFlow", "xgboost": "XGBoost", "mongodb": "MongoDB", "opencv": "OpenCV",
+    "fastapi": "FastAPI", "langchain": "LangChain", "c++": "C++", "scikit-learn": "scikit-learn",
+    "pandas": "pandas",
+}  # fmt: skip
+
+# flag → (full text, short text for the digest line). Flags not listed here are informational only.
+_WARNINGS = {
+    "no_jd": ("no JD: skills checked against the title only", "no JD"),
+    "partial_jd": ("partial JD (snippet only)", "partial JD"),
+    "immediate_joiner": ("immediate joiner", "immediate joiner"),
+    "multi_level": ("multi-level title", "multi-level title"),
+    "remote_unclear": ("remote scope unclear", "remote scope unclear"),
+    "location_unknown": ("location unknown", "location unknown"),
+    "experience_conflict": ("fresher markers vs a hard experience requirement", "experience conflict"),
+    "stale": ("stale posting", "stale"),
+    "deadline_soon": ("application deadline within 3 days", "deadline soon"),
+}  # fmt: skip
 
 
-def explain(b: Breakdown) -> str:
-    job, ev, f, p, u = b.job, b.evaluation, b.fit, b.preference, b.urgency
-    exp = job.experience
-    exp_stated = (
-        "none stated"
-        if exp.min_years is None
-        else f"{exp.min_years:g}{'–' + format(exp.max_years, 'g') if exp.max_years is not None else '+'} yrs "
-        f"({exp.requirement})"
+def skill_name(skill: str) -> str:
+    return _SKILL_DISPLAY.get(skill, skill[:1].upper() + skill[1:])
+
+
+def _age(at: datetime, now: datetime) -> str:
+    hours = max(0.0, (now - at).total_seconds() / 3600)
+    return f"{hours:.0f}h" if hours < 48 else f"{hours / 24:.0f}d"
+
+
+def _years(exp: Mapping[str, Any]) -> str:
+    lo, hi = exp.get("min"), exp.get("max")
+    if lo is None:
+        return "none stated"
+    span = f"{lo:g}–{hi:g}" if hi is not None else f"{lo:g}+"
+    return f"{span} yrs, {exp.get('requirement')}"
+
+
+@dataclass(frozen=True)
+class Explanation:
+    """Why a job scored what it did, built from a stored `last_eval` plus a few record fields."""
+
+    title: str
+    company: str
+    decision: str
+    band: str
+    fit: int
+    preference: int
+    urgency_adj: int
+    rank: int
+    reasons: tuple[str, ...]  # "✗ SENIORITY: senior" (hard) / "? LEVEL_REVIEW: …" (review)
+    fit_parts: tuple[str, ...]
+    pref_parts: tuple[str, ...]
+    evidence: str | None  # the experience sentence, quoted by the renderers
+    pros: tuple[str, ...]  # matched skills, display names
+    gaps: tuple[str, ...]  # watch skills the JD also asks for
+    warnings: tuple[tuple[str, str], ...]  # (full, short)
+    skills_checked: bool  # False without a JD: unknown ≠ match
+    freshness: str
+    footer: str  # flags · config hash · evaluated at
+
+
+def explain(
+    last_eval: Mapping[str, Any],
+    *,
+    title: str,
+    company: str,
+    locations: Sequence[str],
+    published_at: datetime | None,
+    first_seen_at: datetime | None,
+    now: datetime,
+    reason_evidence: Mapping[str, str] | None = None,
+) -> Explanation:
+    """The single producer of explanation text (HANDOFF §8) for the CLI and the digest.
+
+    `reason_evidence` (code → triggering text) exists only when the job was just evaluated; a stored record
+    keeps the reason codes and the experience sentence."""
+    le = last_eval
+    fp, pp, exp = le["fit_parts"], le["pref_parts"], le["exp"]
+    flags = list(le["flags"])
+    urgency_adj = le["rank"] - le["fit"] - pp["total"]
+    evidence_by_code = reason_evidence or {}
+
+    reasons = tuple(
+        f"{'✗' if code in HARD else '?'} {code}"
+        + (f": {evidence_by_code[code]}" if code in evidence_by_code else "")
+        for code in le["reasons"]
     )
-    locs = ", ".join(f"{loc.raw} → tier {loc.tier} ({loc.remote})" for loc in job.locations) or "none"
+    role_detail = f" (title → {le['role_tier']}: '{le['role_match']}')" if le.get("role_match") else ""
+    fit_parts = (
+        f"role        {fp['role']:>3}  {fp['role_basis']}{role_detail}",
+        f"experience  {fp['experience']:>3}  {fp['experience_basis']} ({_years(exp)})",
+        f"skills      {fp['skills']:>3}  {fp['skills_basis']}",
+    )
+    salary = le.get("salary_display")
+    remote = le.get("remote", "no")
+    pref_parts = (
+        f"location      {pp['location']:+d}  {', '.join(locations) or 'none'}"
+        + (f" (remote: {remote})" if remote != "no" else ""),
+        f"salary        {pp['salary']:+d}  "
+        + (f"{salary} ({pp['salary_basis']})" if salary else pp["salary_basis"]),
+        f"company       {pp['company']:+d}  boost",
+        f"program       {pp['program']:+d}  internship={le['is_internship']}",
+        f"availability  {pp['availability']:+d}",
+    )
+
+    basis = le["urgency_basis"]
+    if basis in ("published", "email") and published_at is not None:
+        freshness = f"{'posted' if basis == 'published' else 'alert email'} {_age(published_at, now)} ago"
+        if first_seen_at is not None:
+            freshness += f" · first seen {_age(first_seen_at, now)} ago"
+    elif basis == "first_seen" and first_seen_at is not None:
+        freshness = f"first seen {_age(first_seen_at, now)} ago (no posting date)"
+    else:
+        freshness = "age unknown"
+    freshness += f" ({basis}) · urgency {urgency_adj:+d}"
+
+    warnings = []
+    for flag in flags:
+        if flag not in _WARNINGS:
+            continue
+        full, short = _WARNINGS[flag]
+        if flag == "immediate_joiner" and pp["availability"]:
+            full = f"{full} ({pp['availability']:+d})"
+        warnings.append((full, short))
+
+    return Explanation(
+        title=title,
+        company=company,
+        decision=le["decision"],
+        band=le["band"],
+        fit=le["fit"],
+        preference=pp["total"],
+        urgency_adj=urgency_adj,
+        rank=le["rank"],
+        reasons=reasons,
+        fit_parts=fit_parts,
+        pref_parts=pref_parts,
+        evidence=exp.get("evidence"),
+        pros=tuple(skill_name(s) for s in le["skills_matched"]),
+        gaps=tuple(skill_name(s) for s in le["skills_gap"]),
+        warnings=tuple(warnings),
+        skills_checked="no_jd" not in flags,
+        freshness=freshness,
+        footer=f"Flags {', '.join(flags) or '—'} · config {le['config_hash']} · "
+        f"evaluated {le['evaluated_at']}",
+    )
+
+
+def render_full(e: Explanation) -> str:
+    """The `veyra explain` view."""
     lines = [
-        f"{job.raw.title} — {job.company_display}",
-        f"  decision  {ev.decision.value.upper()} · band {ev.band.value.upper()} · "
-        f"fit {ev.fit} · preference {ev.preference:+d} · urgency {ev.urgency_adj:+d} · rank {ev.rank}",
+        f"{e.title} — {e.company}",
+        f"  decision  {e.decision.upper()} · band {e.band.upper()} · fit {e.fit} · "
+        f"preference {e.preference:+d} · urgency {e.urgency_adj:+d} · rank {e.rank}",
         "",
         "Gate",
+        *([f"  {r}" for r in e.reasons] or ["  ✓ no reasons fired"]),
+        "",
+        f"Fit {e.fit}/100",
+        *(f"  {x}" for x in e.fit_parts),
     ]
-    if b.gate.reasons:
-        for r in b.gate.reasons:
-            lines.append(f"  {'✗' if r.hard else '?'} {r.code}: {r.evidence}")
-    else:
-        lines.append("  ✓ no reasons fired")
+    if e.evidence:
+        lines.append(f"              evidence: “{e.evidence}”")
     lines += [
+        f"  ✓ matched:       {', '.join(e.pros) or '—'}"
+        + ("" if e.skills_checked else "   (title only: no JD)"),
+        f"  △ also asks for: {', '.join(e.gaps) or '—'}",
         "",
-        f"Fit {ev.fit}/100",
-        f"  role        {f.role:>3}  {f.role_basis} (title '{job.title_clean}', matched '{job.role_match}')",
-        f"  experience  {f.experience:>3}  {f.experience_basis} ({exp_stated}"
-        + (f"; fresher: {', '.join(exp.fresher_signals)}" if exp.fresher_signals else "")
-        + ")",
-        f"  skills      {f.skills:>3}  {f.skills_basis}",
-    ]
-    if exp.evidence:
-        lines.append(f"              evidence: “{exp.evidence}”")
-    lines += [
-        f"  ✓ matched: {', '.join(job.skills_matched) or '—'}",
-        f"  △ gap:     {', '.join(job.skills_gap) or '—'}",
+        f"Preference {e.preference:+d}",
+        *(f"  {x}" for x in e.pref_parts),
         "",
-        f"Preference {ev.preference:+d} (raw {p.raw_total:+d}, capped to [{p.cap_min}, {p.cap_max}])",
-        f"  location      {p.location:+d}  {locs}",
-        f"  salary        {p.salary:+d}  {_salary_line(b)}",
-        f"  company       {p.company:+d}  boost for {job.company_id or 'unknown company'}",
-        f"  program       {p.program:+d}  internship={job.is_internship} ppo={job.has_ppo}",
-        f"  availability  {p.availability:+d}  immediate_joiner={job.immediate_joiner}",
-        "",
-        f"Urgency {u.tier.value} {u.adj:+d}  basis {u.basis}, "
-        + (f"age {u.age_hours:.1f}h" if u.age_hours is not None else "age unknown"),
-        f"Level {job.level}"
-        + (f" ({job.level_evidence})" if job.level_evidence else "")
-        + f" · batch years {list(job.batch_years) or '—'}",
-        f"Flags {', '.join(ev.flags) or '—'}",
+        f"Freshness  {e.freshness}",
+        f"Warnings   {'; '.join(full for full, _ in e.warnings) or '—'}",
+        e.footer,
     ]
     return "\n".join(lines)
+
+
+def render_line(e: Explanation) -> str:
+    """The digest's compact ✓/△/⚠ line (HANDOFF §12)."""
+    parts = []
+    if e.pros:
+        parts.append("✓ " + ", ".join(e.pros))
+    if e.gaps:
+        parts.append("△ " + ", ".join(e.gaps))
+    if not e.skills_checked:
+        parts.append("(no JD details)")
+    shown = [short for _, short in e.warnings if short != "no JD"]
+    if shown:
+        parts.append("⚠ " + ", ".join(shown))
+    return "   ".join(parts)
+
+
+def explain_breakdown(b: Breakdown, cfg: VeyraConfig, *, now: datetime) -> Explanation:
+    """Explain a job that was just evaluated (fixtures, dry runs). Same path as a stored record, plus the
+    gate's evidence text."""
+    u = b.urgency
+    return explain(
+        to_last_eval(b, cfg, evaluated_at=now),
+        title=b.job.raw.title,
+        company=b.job.company_display,
+        locations=b.job.raw.locations_raw,
+        published_at=u.best_date if u.basis in ("published", "email") else None,
+        first_seen_at=u.best_date if u.basis == "first_seen" else None,
+        now=now,
+        reason_evidence={r.code: r.evidence for r in b.gate.reasons},
+    )

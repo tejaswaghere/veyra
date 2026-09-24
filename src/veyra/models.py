@@ -208,7 +208,10 @@ class JobRecord:
     status: Literal["open", "closed_suspected"]
     missing_full_runs: int
     description_hash: str | None
-    last_eval: dict[str, Any]  # compact: decision, band, fit, rank, reasons, flags
+    # compact, JSON-native (evaluate.pipeline.to_last_eval): decision, band, fit, rank, reasons, flags,
+    # fit_parts, pref_parts, role_tier, role_match, exp{min,max,requirement,evidence}, skills_matched,
+    # skills_gap, salary_display, urgency_basis, is_internship, remote, evaluated_at, config_hash
+    last_eval: dict[str, Any]
     notified_at: datetime | None
     baseline: bool
 

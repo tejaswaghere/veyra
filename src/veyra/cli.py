@@ -24,7 +24,7 @@ def _cmd_validate_config(args: argparse.Namespace) -> int:
 
 
 def _cmd_explain(args: argparse.Namespace) -> int:
-    from veyra.evaluate.explain import explain, load_fixture
+    from veyra.evaluate.explain import explain_breakdown, load_fixture, render_full
     from veyra.evaluate.pipeline import process
 
     target = Path(args.target)
@@ -44,7 +44,7 @@ def _cmd_explain(args: argparse.Namespace) -> int:
         return 1
     fx = load_fixture(target)
     breakdown = process(fx.raw, cfg, now=fx.now, first_seen_at=fx.first_seen_at, baseline=fx.baseline)
-    print(explain(breakdown))
+    print(render_full(explain_breakdown(breakdown, cfg, now=fx.now)))
     return 0
 
 

@@ -6,8 +6,11 @@ prefixed with the file name (and line, for YAML syntax errors) so they are easy 
 
 from __future__ import annotations
 
+import hashlib
+import json
 import re
 from dataclasses import dataclass
+from functools import cached_property
 from pathlib import Path
 from typing import Any
 
@@ -43,6 +46,17 @@ class VeyraConfig:
     profile: Profile
     rules: Rules
     sources: Sources
+
+    @cached_property
+    def config_hash(self) -> str:
+        """Short content hash of the validated config, stored on every evaluation so scores computed under
+        older rules can be told apart after tuning. Key order and YAML formatting don't affect it."""
+        content = {
+            name: json.loads(model.model_dump_json())
+            for name, model in (("profile", self.profile), ("rules", self.rules), ("sources", self.sources))
+        }
+        canonical = json.dumps(content, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+        return hashlib.sha1(canonical.encode("utf-8")).hexdigest()[:12]
 
 
 def load_config(config_dir: Path | str) -> VeyraConfig:

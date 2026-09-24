@@ -8,7 +8,7 @@ import pytest
 
 from tests.unit.config.conftest import CONFIG_DIR
 from veyra.config import VeyraConfig, load_config
-from veyra.evaluate.explain import Fixture, explain, load_fixture
+from veyra.evaluate.explain import FIXTURE_NOW, Fixture, explain_breakdown, load_fixture, render_full
 from veyra.evaluate.pipeline import Breakdown, process
 
 FIXTURES = Path(__file__).resolve().parents[1] / "fixtures" / "jobs"
@@ -34,7 +34,7 @@ def test_golden_case(path: Path, cfg: VeyraConfig) -> None:
     fx = load_fixture(path)
     b = run(fx, cfg)
     ev, job, exp = b.evaluation, b.job, fx.expected
-    context = f"\n{explain(b)}"
+    context = f"\n{render_full(explain_breakdown(b, cfg, now=fx.now))}"
 
     assert ev.decision.value == exp["decision"], context
     if "band" in exp:
@@ -69,7 +69,7 @@ def test_salary_twins_share_a_band(cfg: VeyraConfig) -> None:
 def test_estimated_salary_is_never_shown(cfg: VeyraConfig) -> None:
     """Case 27: the explain output must not leak the predicted amount."""
     b = run(load_fixture(FIXTURES / "27_adzuna_predicted_salary.yaml"), cfg)
-    text = explain(b)
+    text = render_full(explain_breakdown(b, cfg, now=FIXTURE_NOW))
     assert "1,000,000" not in text and "1,400,000" not in text
     assert "estimated by source" in text
 

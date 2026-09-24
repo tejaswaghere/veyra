@@ -118,3 +118,23 @@ def normalize_salary(raw: SalaryRaw | None) -> Salary:
         annual_inr_max=hi * factor if factor and hi is not None else None,
         source_field=raw.source_field,
     )
+
+
+def _num(v: float) -> str:
+    return f"{round(v, 1):g}"
+
+
+def salary_display(s: Salary, *, internship: bool = False) -> str | None:
+    """Short display of a *stated* salary ('₹6–8 LPA', 'Stipend ₹25k/mo', 'USD 90,000–120,000/year').
+    None when undisclosed or estimated: estimates are never shown (§9)."""
+    if s.kind in (SalaryKind.UNDISCLOSED, SalaryKind.ESTIMATED):
+        return None
+    vals = [v for v in (s.min, s.max) if v is not None]
+    if (s.currency or "").upper() == "INR" and s.period == "year":
+        text = f"₹{'–'.join(_num(v / LAKH) for v in vals)} LPA"
+    elif (s.currency or "").upper() == "INR" and s.period == "month":
+        text = f"₹{'–'.join(_num(v / 1000) + 'k' for v in vals)}/mo"
+    else:
+        cur = "₹" if (s.currency or "").upper() == "INR" else f"{s.currency or '?'} "
+        text = f"{cur}{'–'.join(f'{v:,.0f}' for v in vals)}" + (f"/{s.period}" if s.period else "")
+    return f"Stipend {text}" if internship else text

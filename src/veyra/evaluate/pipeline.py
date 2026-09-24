@@ -4,15 +4,17 @@ from __future__ import annotations
 
 from collections.abc import Iterable
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import UTC, datetime
+from typing import Any
 
 from veyra.config import VeyraConfig
 from veyra.evaluate.fit import FitResult, fit
 from veyra.evaluate.gate import GateResult, gate
 from veyra.evaluate.preference import PreferenceResult, preference
 from veyra.evaluate.urgency import UrgencyResult, urgency
-from veyra.models import Band, Decision, Evaluation, NormalizedJob, RawPosting
+from veyra.models import Band, Decision, Evaluation, NormalizedJob, RawPosting, Remote
 from veyra.normalize.posting import normalize_posting
+from veyra.normalize.salary import salary_display
 
 BAND_ORDER = {Band.STRONG: 0, Band.GOOD: 1, Band.REVIEW: 2, Band.BELOW: 3}
 
@@ -90,6 +92,73 @@ def evaluate(
         flags=tuple(dict.fromkeys(flags)),
     )
     return Breakdown(job, g, f, p, u, ev)
+
+
+EVIDENCE_MAX_CHARS = 160
+
+
+def _clip(text: str | None, limit: int = EVIDENCE_MAX_CHARS) -> str | None:
+    if text is None or len(text) <= limit:
+        return text
+    return text[: limit - 1].rstrip() + "…"
+
+
+def job_remote(job: NormalizedJob) -> Remote:
+    """One remote value for the job: 'india' beats 'unclear' beats 'global'; 'no' when nothing is remote."""
+    kinds = {loc.remote for loc in job.locations}
+    for kind in ("india", "unclear", "global"):
+        if kind in kinds:
+            return kind  # type: ignore[return-value]
+    return "no"
+
+
+def to_last_eval(b: Breakdown, cfg: VeyraConfig, *, evaluated_at: datetime) -> dict[str, Any]:
+    """The compact, JSON-native evaluation stored on `JobRecord.last_eval` (HANDOFF §4).
+
+    It carries everything `explain()` needs, so a stored job can be explained without its JD."""
+    ev, job, f, p = b.evaluation, b.job, b.fit, b.preference
+    exp = job.experience
+    return {
+        "decision": ev.decision.value,
+        "band": ev.band.value,
+        "fit": ev.fit,
+        "rank": ev.rank,
+        "reasons": list(ev.reasons),
+        "flags": list(ev.flags),
+        "fit_parts": {
+            "role": f.role,
+            "role_basis": f.role_basis,
+            "experience": f.experience,
+            "experience_basis": f.experience_basis,
+            "skills": f.skills,
+            "skills_basis": f.skills_basis,
+        },
+        "pref_parts": {
+            "location": p.location,
+            "salary": p.salary,
+            "salary_basis": p.salary_basis,
+            "company": p.company,
+            "program": p.program,
+            "availability": p.availability,
+            "total": p.total,
+        },
+        "role_tier": job.role_tier.value,
+        "role_match": job.role_match,
+        "exp": {
+            "min": exp.min_years,
+            "max": exp.max_years,
+            "requirement": exp.requirement,
+            "evidence": _clip(exp.evidence),
+        },
+        "skills_matched": list(job.skills_matched),
+        "skills_gap": list(job.skills_gap),
+        "salary_display": salary_display(job.salary, internship=job.is_internship),
+        "urgency_basis": ev.urgency_basis,
+        "is_internship": job.is_internship,
+        "remote": job_remote(job),
+        "evaluated_at": evaluated_at.astimezone(UTC).isoformat(),
+        "config_hash": cfg.config_hash,
+    }
 
 
 def process(
