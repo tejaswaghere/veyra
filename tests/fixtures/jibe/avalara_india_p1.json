@@ -1,0 +1,1608 @@
+{
+ "jobs": [
+  {
+   "data": {
+    "slug": "17126",
+    "language": "en-us",
+    "languages": [
+     "en-us"
+    ],
+    "req_id": "17126",
+    "title": "Principal Software Engineer/ Architect- AI",
+    "description": "What You'll Do Avalara is modernizing its global registration, licensing, and compliance platforms to make complex tax and regulatory work faster, more scalable, and easier for customers to navigate. As Principal Engineer, you will lead the architecture for cloud-native, compliance-critical platforms that support automation, workflow orchestration, intelligent decisioning, and reusable shared services. You will work across product, engineering, operations, and design to turn business strategy into reliable platform capabilities with measurable customer and operational impact. You will report to the VP of Engineering. This is a fully remote role. #LI-Remote What Your Responsibilities Will Be Shape architecture for a cloud-native, jurisdiction-aware platform supporting global registration, licensing, and compliance services. Lead modernization work that consolidates shared capabilities, decouples user experiences, and improves platform scalability. Architect rules engines, decision systems, and workflow orchestration for long-running compliance operations. Design systems that use AI-assisted automation responsibly, with human oversight, explainability, auditability, privacy, and operational control. Establish scalable data models, governance strategies, and integration patterns for complex regulatory and licensing data. Partner with product, engineering, operations, and design teams to deliver platform capabilities that improve customer outcomes. Set standards for performance, ",
+    "location_name": "India",
+    "country": "India",
+    "country_code": "IN",
+    "location_type": "ANY",
+    "latitude": 20.593684,
+    "longitude": 78.96288,
+    "categories": [
+     {
+      "name": "Engineering"
+     }
+    ],
+    "tags1": [
+     "I6"
+    ],
+    "tags2": [
+     "INR ₨9,291,300.00/Yr."
+    ],
+    "tags3": [
+     "INR ₨16,724,300.00/Yr."
+    ],
+    "tags4": [
+     "Engineering"
+    ],
+    "tags5": [
+     "Yes"
+    ],
+    "tags6": [
+     "IN"
+    ],
+    "tags7": [
+     "All (default setting)"
+    ],
+    "promotion_value": 0,
+    "employment_type": "FULL_TIME",
+    "qualifications": "Bachelor's degree in Computer Science Engineering 15+ years of software engineering experience, including enterprise-scale platform architecture, modernization, and distributed cloud-native systems. Experience designing, scaling, and operating cloud-native software-as-a-service platforms, including hands-on experience with Amazon Web Services, continuous integration and delivery, infrastructure automation, and modern DevOps practices. Experience modernizing legacy or fragmented platforms into scalable shared-service architectures. Experience building rules-based, policy-driven, workflow, or compliance-oriented systems that require auditability, traceability, security, privacy, and regulatory control. Demonstrated applied AI experience, including responsible use of large language models, agents, intelligent decisioning, or workflow automation to improve engineering, operational, or customer outcomes.",
+    "hiring_organization": "Avalara",
+    "hiring_organization_logo": "https://avalara.icims.com/icims2/servlet/icims2?module=AppInert&action=download&id=51&hashed=-193715",
+    "responsibilities": "Shape architecture for a cloud-native, jurisdiction-aware platform supporting global registration, licensing, and compliance services. Lead modernization work that consolidates shared capabilities, decouples user experiences, and improves platform scalability. Architect rules engines, decision systems, and workflow orchestration for long-running compliance operations. Design systems that use AI-assisted automation responsibly, with human oversight, explainability, auditability, privacy, and operational control. Establish scalable data models, governance strategies, and integration patterns for complex regulatory and licensing data. Partner with product, engineering, operations, and design teams to deliver platform capabilities that improve customer outcomes. Set standards for performance, reliability, security, observability, resiliency, and operational excellence. Lead architectural reviews, technical strategy discussions, and design decisions across multiple engineering teams. Find and address scalability risks, technical debt, reliability concerns, and performance bottlenecks before they affect customers. Mentor engineers and promote high standards for ownership, simplification, AI-enabled engineering practices, and long-term platform sustainability.",
+    "posted_date": "2026-06-25T10:51:00+0000",
+    "posting_expiry_date": "2026-10-30T18:30:00+0000",
+    "apply_url": "https://careersind-avalara.icims.com/jobs/17126/login",
+    "internal": false,
+    "external": false,
+    "searchable": true,
+    "applyable": true,
+    "li_easy_applyable": true,
+    "ats_code": "icims",
+    "isFrontLineAIJob": false,
+    "isApplyFlowJob": false,
+    "meta_data": {
+     "client_code": "avalara",
+     "googlejobs": {
+      "jobName": "projects/helpful-passage-853/jobs/107891015733387974",
+      "companyName": "projects/helpful-passage-853/companies/d9bc559a-919b-4490-8bbb-106e5b6bdba0",
+      "jobHash": "d15fe7e2000d768cb05d58b52ab81d85",
+      "derivedInfo": {
+       "jobCategories": [
+        "COMPUTER_AND_IT"
+       ],
+       "locations": [
+        {
+         "latLng": {
+          "latitude": 20.593684,
+          "longitude": 78.96288
+         },
+         "locationType": "COUNTRY",
+         "postalAddress": {
+          "addressLines": [
+           "India"
+          ],
+          "administrativeArea": "",
+          "languageCode": "",
+          "locality": "",
+          "organization": "",
+          "postalCode": "",
+          "recipients": [],
+          "regionCode": "IN",
+          "revision": 0,
+          "sortingCode": "",
+          "sublocality": ""
+         },
+         "radiusInMiles": 0.9480640893709554
+        }
+       ]
+      },
+      "jobSummary": "Shape architecture for a cloud-native, jurisdiction-aware platform supporting global registration, licensing, and compliance services. Lead modernization work that consolidates shared capabilities, decouples user experiences, and improves platform scalability. Architect rules engines, decision systems, and workflow orchestration for long-running compliance operations. Design systems that use AI-assisted automation responsibly, with human oversight, explainability, auditability, privacy, and operational control. Establish scalable data models, governance strategies, and integration patterns for complex regulatory and licensing data. Partner with product, engineering, operations, and design teams to deliver platform capabilities that improve customer outcomes. Set standards for performance, reliability, security, observability, resiliency, and operational excellence. Lead architectural reviews, technical strategy discussions, and design decisions across multiple engineering teams. Find and address scalability risks, technical debt, reliability concerns, and performance bottlenecks before they affect customers. Mentor engineers and promote high standards for ownership, simplification, AI-enabled engineering practices, and long-term platform sustainability.",
+      "jobTitleSnippet": "",
+      "searchTextSnippet": ""
+     },
+     "icims": {
+      "config_keys": {
+       "ccc.attract.portal.url": "https://careers.avalara.com",
+       "icims.config.web.indeed.easy.apply": "0",
+       "icims.external.xml.feeds": "icims.indeed.xml.enabled,icims.resume-library.xml.enabled,icims.direct-employers.xml.enabled,icims.monster.xml.enabled,icims.adzuna.xml.enabled,icims.careerbuilder.xml.enabled,icims.ziprecruiter.xml.enabled,icims.craigslist.xml.enabled,icims.itjobscafe.xml.enabled,icims.recruitnet.xml.enabled,icims.upward.xml.enabled,icims.jobbio.xml.enabled,icims.propellum.xml.enabled,icims.snagajob.xml.enabled,icims.inhersight.xml.enabled,icims.pallet-labs.xml.enabled,icims.qkly.xml.enabled,icims.cv-library.xml.enabled,icims.linkedin.xml.enabled,icims.zippia.xml.enabled,icims.puck.xml.enabled,icims.offerup.xml.enabled,icims.jobted.xml.enabled,icims.edtech.xml.enabled,icims.jobgether.xml.enabled,icims.referio.xml.enabled,icims.careerjet.xml.enabled,icims.advantageai.xml.enabled,icims.unpostedjobs.xml.enabled,icims.allyenergy.xml.enabled,icims.stealthstartup.xml.enabled,icims.hiringcafe.xml.enabled,icims.retailappointment.xml.enabled,icims.jobget.xml.enabled,icims.hirebase.xml.enabled,icims.shaker.xml.enabled,icims.tariangroup.xml.enabled,icims.flatworld.xml.enabled,icims.nexxt.xml.enabled,icims.intelycare.xml.enabled,icims.calibersourcing.xml.enabled,icims.almazlabs.xml.enabled,icims.dentalpost.xml.enabled,icims.nejoflexco.xml.enabled,icims.skillsire.xml.enabled,icims.handshake.xml.enabled,icims.hackajob.xml.enabled,icims.jooobs.xml.enabled,icims.openai.xml.enabled",
+       "jobposting.external.company.name": "Avalara",
+       "portal.id": "159"
+      },
+      "date_updated": "2026-09-15T09:06:44Z",
+      "jps_is_public": true,
+      "primary_posted_site_object": {
+       "datePosted": "2026-06-25T10:51:00+0000",
+       "site": "careersind-avalara",
+       "siteId": "3b8d4bf9-07b5-4549-bfa3-a9a30053e934",
+       "validThrough": "2026-10-30T18:30:00+0000"
+      },
+      "revision_int": 6,
+      "uuid": "42b8b62a-85cb-472c-9acd-84161abd2e62"
+     },
+     "import_id": "2bb2f30c-1a9d-4c3d-b648-822d907b163c",
+     "import_source": "ImporterService",
+     "redirectOnApply": true,
+     "canonical_url": "https://careers.avalara.com/jobs/17126?lang=en-us",
+     "last_mod": "2026-09-15T09:07:43+0000",
+     "gdpr": false
+    },
+    "update_date": "2026-09-15T09:07:43+0000",
+    "create_date": "2026-09-03T10:30:44+0000",
+    "category": [
+     " Engineering"
+    ],
+    "full_location": "India",
+    "short_location": "India",
+    "multipleLocations": false
+   }
+  },
+  {
+   "data": {
+    "slug": "16932",
+    "language": "en-us",
+    "languages": [
+     "en-us"
+    ],
+    "req_id": "16932",
+    "title": "Business Systems Analyst",
+    "description": "What You'll Do Avalara is a global leader in tax compliance automation, and we are on a mission to simplify the business of tax. As an AI-first company, we are rapidly scaling our enterprise systems and automation footprint, making this an incredible environment to drive measurable business transformation. In this role, you will be at the forefront of this evolution, translating complex business workflows into well-defined, implementation-ready requirements for AI-enabled automation and agentic workflows. Operating at the intersection of business process design, AI strategy, and technical execution, you will work closely with AI Automation Engineers to shape an environment centered on tools like n8n, Boomi, APIs, and event-driven systems. By elevating our documentation standards and requirement clarity, you will directly improve delivery predictability and accelerate our AI-first execution. This is a full-time role with Avalara, offering a fully remote work arrangement across India. What Your Responsibilities Will Be Requirements & Process Analysis: You will partner with stakeholders and engineering teams to gather, analyze, and document AI automation requirements. You will be responsible to map current and future-state processes to identify areas where AI or workflow automation can enhance speed, quality, and scale. Solution Definition: You will be required to break down complex workflows into structured use cases, defining decision points, human-in-the-loop steps, system in",
+    "location_name": "India",
+    "country": "India",
+    "country_code": "IN",
+    "location_type": "ANY",
+    "latitude": 20.593684,
+    "longitude": 78.96288,
+    "categories": [
+     {
+      "name": "Information Technology"
+     }
+    ],
+    "tags1": [
+     "I5"
+    ],
+    "tags2": [
+     "INR ₨3,264,700.00/Yr."
+    ],
+    "tags3": [
+     "INR ₨5,876,500.00/Yr."
+    ],
+    "tags4": [
+     "Information Technology"
+    ],
+    "tags5": [
+     "Yes"
+    ],
+    "tags6": [
+     "IN"
+    ],
+    "tags7": [
+     "All (default setting)"
+    ],
+    "promotion_value": 0,
+    "employment_type": "FULL_TIME",
+    "qualifications": "Education: B.S. in Computer Science, Engineering, or a related technical field. Experience: 8+ years of experience as a Business Systems Analyst or Techno-Functional Analyst, with hands-on experience in AI automation, enterprise workflows, system integrations, and APIs (e.g., n8n, Boomi). Technical Acumen: Strong understanding of Agentic AI, REST APIs, webhooks, JSON, data mapping concepts, and workflow orchestration patterns. AI Integration: Proven ability to identify AI opportunities within workflows and apply AI responsibly with strict attention to data privacy, security, and operational risk. You should demonstrate applied AI impact, using AI tools to accelerate process analysis and requirement validation. Collaboration: Experience interpreting technical design documents and working seamlessly with AI Automation Engineers, architects, and cross-functional teams to translate business needs into technical realities. Analytical Rigor: High standards for clarity and structured problem-solving to reduce ambiguity and downstream rework.",
+    "hiring_organization": "Avalara",
+    "hiring_organization_logo": "https://avalara.icims.com/icims2/servlet/icims2?module=AppInert&action=download&id=51&hashed=-193715",
+    "responsibilities": "Requirements & Process Analysis: You will partner with stakeholders and engineering teams to gather, analyze, and document AI automation requirements. You will be responsible to map current and future-state processes to identify areas where AI or workflow automation can enhance speed, quality, and scale. Solution Definition: You will be required to break down complex workflows into structured use cases, defining decision points, human-in-the-loop steps, system interactions, event triggers, and API touchpoints. Creating detailed user stories and business rules that are ready for implementation. Data Analysis: You will have to analyze data flows and define field-level mappings, prompt requirements, exception scenarios, and reconciliation rules to ensure data. Quality & Governance: Challenge unclear requirements early to protect delivery timelines. Standardize requirement templates and documentation practices, ensuring processes and playbooks are left stronger and more scalable. Delivery Enablement: Participate in sprint planning and support UAT validation to ensure AI-enabled workflows behave as intended across normal and exception scenarios.",
+    "posted_date": "2026-07-22T15:00:00+0000",
+    "posting_expiry_date": "2026-09-29T18:30:00+0000",
+    "apply_url": "https://careersind-avalara.icims.com/jobs/16932/login",
+    "internal": false,
+    "external": false,
+    "searchable": true,
+    "applyable": true,
+    "li_easy_applyable": true,
+    "ats_code": "icims",
+    "isFrontLineAIJob": false,
+    "isApplyFlowJob": false,
+    "meta_data": {
+     "client_code": "avalara",
+     "googlejobs": {
+      "jobName": "projects/helpful-passage-853/jobs/91545538435916486",
+      "companyName": "projects/helpful-passage-853/companies/d9bc559a-919b-4490-8bbb-106e5b6bdba0",
+      "jobHash": "7e8aefbf6b771bfc46f7b5600316699c",
+      "derivedInfo": {
+       "jobCategories": [
+        "COMPUTER_AND_IT",
+        "BUSINESS_OPERATIONS"
+       ],
+       "locations": [
+        {
+         "latLng": {
+          "latitude": 20.593684,
+          "longitude": 78.96288
+         },
+         "locationType": "COUNTRY",
+         "postalAddress": {
+          "addressLines": [
+           "India"
+          ],
+          "administrativeArea": "",
+          "languageCode": "",
+          "locality": "",
+          "organization": "",
+          "postalCode": "",
+          "recipients": [],
+          "regionCode": "IN",
+          "revision": 0,
+          "sortingCode": "",
+          "sublocality": ""
+         },
+         "radiusInMiles": 0.9480640893709554
+        }
+       ]
+      },
+      "jobSummary": "Requirements & Process Analysis: You will partner with stakeholders and engineering teams to gather, analyze, and document AI automation requirements. You will be responsible to map current and future-state processes to identify areas where AI or workflow automation can enhance speed, quality, and scale. Solution Definition: You will be required to break down complex workflows into structured use cases, defining decision points, human-in-the-loop steps, system interactions, event triggers, and API touchpoints. Creating detailed user stories and business rules that are ready for implementation. Data Analysis: You will have to analyze data flows and define field-level mappings, prompt requirements, exception scenarios, and reconciliation rules to ensure data. Quality & Governance: Challenge unclear requirements early to protect delivery timelines. Standardize requirement templates and documentation practices, ensuring processes and playbooks are left stronger and more scalable. Delivery Enablement: Participate in sprint planning and support UAT validation to ensure AI-enabled workflows behave as intended across normal and exception scenarios.",
+      "jobTitleSnippet": "",
+      "searchTextSnippet": ""
+     },
+     "icims": {
+      "config_keys": {
+       "ccc.attract.portal.url": "https://careers.avalara.com",
+       "icims.config.web.indeed.easy.apply": "0",
+       "icims.external.xml.feeds": "icims.indeed.xml.enabled,icims.resume-library.xml.enabled,icims.direct-employers.xml.enabled,icims.monster.xml.enabled,icims.adzuna.xml.enabled,icims.careerbuilder.xml.enabled,icims.ziprecruiter.xml.enabled,icims.craigslist.xml.enabled,icims.itjobscafe.xml.enabled,icims.recruitnet.xml.enabled,icims.upward.xml.enabled,icims.jobbio.xml.enabled,icims.propellum.xml.enabled,icims.snagajob.xml.enabled,icims.inhersight.xml.enabled,icims.pallet-labs.xml.enabled,icims.qkly.xml.enabled,icims.cv-library.xml.enabled,icims.linkedin.xml.enabled,icims.zippia.xml.enabled,icims.puck.xml.enabled,icims.offerup.xml.enabled,icims.jobted.xml.enabled,icims.edtech.xml.enabled,icims.jobgether.xml.enabled,icims.referio.xml.enabled,icims.careerjet.xml.enabled,icims.advantageai.xml.enabled,icims.unpostedjobs.xml.enabled,icims.allyenergy.xml.enabled,icims.stealthstartup.xml.enabled,icims.hiringcafe.xml.enabled,icims.retailappointment.xml.enabled,icims.jobget.xml.enabled,icims.hirebase.xml.enabled,icims.shaker.xml.enabled,icims.tariangroup.xml.enabled,icims.flatworld.xml.enabled,icims.nexxt.xml.enabled,icims.intelycare.xml.enabled,icims.calibersourcing.xml.enabled,icims.almazlabs.xml.enabled,icims.dentalpost.xml.enabled,icims.nejoflexco.xml.enabled,icims.skillsire.xml.enabled,icims.handshake.xml.enabled,icims.hackajob.xml.enabled,icims.jooobs.xml.enabled,icims.openai.xml.enabled",
+       "jobposting.external.company.name": "Avalara",
+       "portal.id": "159"
+      },
+      "date_updated": "2026-09-23T10:59:50Z",
+      "jps_is_public": true,
+      "primary_posted_site_object": {
+       "datePosted": "2026-07-22T15:00:00+0000",
+       "site": "careersind-avalara",
+       "siteId": "3b8d4bf9-07b5-4549-bfa3-a9a30053e934",
+       "validThrough": "2026-09-29T18:30:00+0000"
+      },
+      "revision_int": 12,
+      "uuid": "56f35e29-1a92-4cb7-82c6-6048903e3cd1"
+     },
+     "import_id": "bb14de03-0fe2-4cd5-bd0d-410a50b0ae24",
+     "import_source": "ImporterService",
+     "redirectOnApply": true,
+     "canonical_url": "https://careers.avalara.com/jobs/16932?lang=en-us",
+     "last_mod": "2026-09-23T11:00:43+0000",
+     "gdpr": false
+    },
+    "update_date": "2026-09-23T11:00:43+0000",
+    "create_date": "2026-09-03T13:26:44+0000",
+    "category": [
+     " Information Technology"
+    ],
+    "full_location": "India",
+    "short_location": "India",
+    "multipleLocations": false
+   }
+  },
+  {
+   "data": {
+    "slug": "17299",
+    "language": "en-us",
+    "languages": [
+     "en-us"
+    ],
+    "req_id": "17299",
+    "title": "Senior Software Engineering Manager",
+    "description": "What You'll Do The Senior Manager will lead Avalara's 9–11 member Compliance India team in Pune, driving delivery, technical direction, and an AI-first, high-performance culture. The role will restore delivery velocity, strengthen team performance, translate strategy into execution, raise engineering standards, and accelerate AI-driven returns automation to improve filing accuracy, reduce errors, and support customer retention. You will report to Senior Director, Software Engineering. What Your Responsibilities Will Be Lead a team of 9–11 software engineers and SDETs across backend, frontend, and QA disciplines based in Pune, India. Oversee delivery execution for the Compliance India scrum team — including sprint planning, backlog grooming, release management, and cross-team dependency coordination. Drive delivery of AI-enabled and automation-first engineering capabilities including notice management automation, data retention, rejected filings workflows, and agentic compliance solutions. Establish and maintain consistent practices for code quality, test coverage, CI/CD discipline, and system observability. Partner with Product Management, TPOs, and cross-functional stakeholders to align roadmap priorities and deliver. Apply AI tooling (Claude Code, Glean, custom GPTs) to improve team velocity, reduce manual effort, and increase engineering leverage. Conduct regular 1:1s, performance reviews, and coaching conversations to grow individual contributors and retain top talent. Co",
+    "location_name": "India",
+    "country": "India",
+    "country_code": "IN",
+    "location_type": "ANY",
+    "latitude": 20.593684,
+    "longitude": 78.96288,
+    "categories": [
+     {
+      "name": "Engineering"
+     }
+    ],
+    "tags1": [
+     "M4"
+    ],
+    "tags2": [
+     "INR ₨5,459,300.00/Yr."
+    ],
+    "tags3": [
+     "INR ₨9,826,900.00/Yr."
+    ],
+    "tags4": [
+     "Engineering"
+    ],
+    "tags5": [
+     "Yes"
+    ],
+    "tags6": [
+     "IN"
+    ],
+    "tags7": [
+     "All (default setting)"
+    ],
+    "promotion_value": 0,
+    "employment_type": "FULL_TIME",
+    "qualifications": "Required: B.S. in Computer Science, Engineering, or related field. 10+ years of software development experience in product-focused engineering organisations (SaaS, enterprise software, or technology product companies); consult firm or staff-augmentation experience alone does not meet this requirement. 5+ years of engineering people leadership within a product engineering organisation, with direct ownership of team performance, delivery, and career development. Develop distributed engineering teams in an Agile/Scrum environment. Technical foundation in C#/.NET and TypeScript; ability to contribute to technical design discussions, code reviews, and architectural decisions. Experience with scalable, multi-tenant SaaS platform development. SQL knowledge (Postgres, Snowflake or equivalent). Delivery track record: shipping enterprise-grade software on time and within scope. Experience in regulated industries (finance, tax, healthcare, or similar). Familiarity with tax compliance, returns filing systems, or compliance automation. Experience with cloud platforms (AWS, GCP) and CI/CD pipelines (GitLab, Terraform). Experience managing teams across time zones in a global engineering organisation. Demonstrated AI tooling adoption and measurable productivity impact. #LI-Remote This is a remote position.",
+    "hiring_organization": "Avalara",
+    "hiring_organization_logo": "https://avalara.icims.com/icims2/servlet/icims2?module=AppInert&action=download&id=51&hashed=-193715",
+    "responsibilities": "Lead a team of 9–11 software engineers and SDETs across backend, frontend, and QA disciplines based in Pune, India. Oversee delivery execution for the Compliance India scrum team — including sprint planning, backlog grooming, release management, and cross-team dependency coordination. Drive delivery of AI-enabled and automation-first engineering capabilities including notice management automation, data retention, rejected filings workflows, and agentic compliance solutions. Establish and maintain consistent practices for code quality, test coverage, CI/CD discipline, and system observability. Partner with Product Management, TPOs, and cross-functional stakeholders to align roadmap priorities and deliver. Apply AI tooling (Claude Code, Glean, custom GPTs) to improve team velocity, reduce manual effort, and increase engineering leverage. Conduct regular 1:1s, performance reviews, and coaching conversations to grow individual contributors and retain top talent. Contribute to engineering strategy, headcount planning, and talent decisions within TCO Returns. Ensure adherence to Avalara's security, compliance, and data governance standards for a tax technology platform.",
+    "posted_date": "2026-08-19T10:17:00+0000",
+    "apply_url": "https://careersind-avalara.icims.com/jobs/17299/login",
+    "internal": false,
+    "external": false,
+    "searchable": true,
+    "applyable": true,
+    "li_easy_applyable": true,
+    "ats_code": "icims",
+    "isFrontLineAIJob": false,
+    "isApplyFlowJob": false,
+    "meta_data": {
+     "client_code": "avalara",
+     "googlejobs": {
+      "jobName": "projects/helpful-passage-853/jobs/113545522714682054",
+      "companyName": "projects/helpful-passage-853/companies/d9bc559a-919b-4490-8bbb-106e5b6bdba0",
+      "jobHash": "0e1c1cd241793ab465a7a6be54e34268",
+      "derivedInfo": {
+       "jobCategories": [
+        "COMPUTER_AND_IT",
+        "MANAGEMENT"
+       ],
+       "locations": [
+        {
+         "latLng": {
+          "latitude": 20.593684,
+          "longitude": 78.96288
+         },
+         "locationType": "COUNTRY",
+         "postalAddress": {
+          "addressLines": [
+           "India"
+          ],
+          "administrativeArea": "",
+          "languageCode": "",
+          "locality": "",
+          "organization": "",
+          "postalCode": "",
+          "recipients": [],
+          "regionCode": "IN",
+          "revision": 0,
+          "sortingCode": "",
+          "sublocality": ""
+         },
+         "radiusInMiles": 0.9480640893709554
+        }
+       ]
+      },
+      "jobSummary": "Lead a team of 9–11 software engineers and SDETs across backend, frontend, and QA disciplines based in Pune, India. Oversee delivery execution for the Compliance India scrum team — including sprint planning, backlog grooming, release management, and cross-team dependency coordination. Drive delivery of AI-enabled and automation-first engineering capabilities including notice management automation, data retention, rejected filings workflows, and agentic compliance solutions. Establish and maintain consistent practices for code quality, test coverage, CI/CD discipline, and system observability. Partner with Product Management, TPOs, and cross-functional stakeholders to align roadmap priorities and deliver. Apply AI tooling (Claude Code, Glean, custom GPTs) to improve team velocity, reduce manual effort, and increase engineering leverage. Conduct regular 1:1s, performance reviews, and coaching conversations to grow individual contributors and retain top talent. Contribute to engineering strategy, headcount planning, and talent decisions within TCO Returns. Ensure adherence to Avalara's security, compliance, and data governance standards for a tax technology platform.",
+      "jobTitleSnippet": "",
+      "searchTextSnippet": ""
+     },
+     "icims": {
+      "config_keys": {
+       "ccc.attract.portal.url": "https://careers.avalara.com",
+       "icims.config.web.indeed.easy.apply": "0",
+       "icims.external.xml.feeds": "icims.indeed.xml.enabled,icims.resume-library.xml.enabled,icims.direct-employers.xml.enabled,icims.monster.xml.enabled,icims.adzuna.xml.enabled,icims.careerbuilder.xml.enabled,icims.ziprecruiter.xml.enabled,icims.craigslist.xml.enabled,icims.itjobscafe.xml.enabled,icims.recruitnet.xml.enabled,icims.upward.xml.enabled,icims.jobbio.xml.enabled,icims.propellum.xml.enabled,icims.snagajob.xml.enabled,icims.inhersight.xml.enabled,icims.pallet-labs.xml.enabled,icims.qkly.xml.enabled,icims.cv-library.xml.enabled,icims.linkedin.xml.enabled,icims.zippia.xml.enabled,icims.puck.xml.enabled,icims.offerup.xml.enabled,icims.jobted.xml.enabled,icims.edtech.xml.enabled,icims.jobgether.xml.enabled,icims.referio.xml.enabled,icims.careerjet.xml.enabled,icims.advantageai.xml.enabled,icims.unpostedjobs.xml.enabled,icims.allyenergy.xml.enabled,icims.stealthstartup.xml.enabled,icims.hiringcafe.xml.enabled,icims.retailappointment.xml.enabled,icims.jobget.xml.enabled,icims.hirebase.xml.enabled,icims.shaker.xml.enabled,icims.tariangroup.xml.enabled,icims.flatworld.xml.enabled,icims.nexxt.xml.enabled,icims.intelycare.xml.enabled,icims.calibersourcing.xml.enabled,icims.almazlabs.xml.enabled,icims.dentalpost.xml.enabled,icims.nejoflexco.xml.enabled,icims.skillsire.xml.enabled,icims.handshake.xml.enabled,icims.hackajob.xml.enabled,icims.jooobs.xml.enabled,icims.openai.xml.enabled",
+       "jobposting.external.company.name": "Avalara",
+       "portal.id": "159"
+      },
+      "date_updated": "2026-09-22T11:33:02Z",
+      "jps_is_public": true,
+      "primary_posted_site_object": {
+       "datePosted": "2026-08-19T10:17:00+0000",
+       "site": "careersind-avalara",
+       "siteId": "3b8d4bf9-07b5-4549-bfa3-a9a30053e934"
+      },
+      "revision_int": 4,
+      "uuid": "354be3c7-8931-4fd9-b562-98c2625cd272"
+     },
+     "import_id": "2d098f11-5a3f-4a08-a6b6-d83d529e2eb0",
+     "import_source": "ImporterService",
+     "redirectOnApply": true,
+     "canonical_url": "https://careers.avalara.com/jobs/17299?lang=en-us",
+     "last_mod": "2026-09-22T11:33:46+0000",
+     "gdpr": false
+    },
+    "update_date": "2026-09-22T11:33:46+0000",
+    "create_date": "2026-08-19T10:17:59+0000",
+    "category": [
+     " Engineering"
+    ],
+    "full_location": "India",
+    "short_location": "India",
+    "multipleLocations": false
+   }
+  },
+  {
+   "data": {
+    "slug": "17152",
+    "language": "en-us",
+    "languages": [
+     "en-us"
+    ],
+    "req_id": "17152",
+    "title": "Machine Learning Engineer V",
+    "description": "What You'll Do Avalara is accelerating its AI-first transformation by building intelligent systems that automate complex compliance workflows, understand unstructured and structured data, and enable product teams to deliver AI-powered experiences at scale. As Avalara works toward its ambition of being part of every transaction in the world, we are investing in senior ML leadership to build the next generation of production AI capabilities. We are looking for a Machine Learning Engineer V to lead technically complex AI and ML initiatives across classification, document intelligence, GenAI platforms, retrieval, agentic workflows, and production ML systems. This role is for an engineer who can operate across architecture, applied ML, backend systems, evaluation, and production operations. The ideal candidate is not just a model builder. They can own systems end to end, make strong architectural decisions, mentor engineers, collaborate with product and domain experts, and turn emerging AI techniques into secure, reliable, scalable product capabilities. This role helps Avalara build high-leverage AI capabilities that can be reused across many teams, products, and workflows. Senior ML engineers in this space will shape how Avalara applies GenAI, ML classification, document intelligence, retrieval, and agentic systems to improve automation, quality, and scale. This engineer will help Avalara: Lead development of production AI systems that solve complex classification, extraction, re",
+    "location_name": "India",
+    "country": "India",
+    "country_code": "IN",
+    "location_type": "ANY",
+    "latitude": 20.593684,
+    "longitude": 78.96288,
+    "categories": [
+     {
+      "name": "Engineering"
+     }
+    ],
+    "tags1": [
+     "I5"
+    ],
+    "tags2": [
+     "INR ₨6,866,400.00/Yr."
+    ],
+    "tags3": [
+     "INR ₨12,359,600.00/Yr."
+    ],
+    "tags4": [
+     "Engineering"
+    ],
+    "tags5": [
+     "Yes"
+    ],
+    "tags6": [
+     "IN"
+    ],
+    "tags7": [
+     "All (default setting)"
+    ],
+    "promotion_value": 0,
+    "employment_type": "FULL_TIME",
+    "qualifications": "Qualifications B.S. in Computer Science, Engineering, or related technical field 8+ years of experience in machine learning engineering, applied ML, NLP, GenAI, information retrieval, or production AI systems Strong software engineering skills in Python and experience designing backend services, APIs, distributed systems, or cloud-native platforms Experience shipping production ML or LLM systems, not just experimentation or research prototypes Hands-on experience with modern AI techniques such as RAG, embeddings, prompt engineering, evaluation, classification, agent/tool-use patterns, SLMs, or LLM-powered workflows Experience with cloud-native systems, APIs, async or distributed workflows, observability, monitoring, and production operations Ability to design for security, access control, governance, compliance, reliability, and cost efficiency Strong system design skills and ability to lead technically complex initiatives across multiple stakeholders Ability to mentor engineers and raise technical standards across teams Preferred Qualifications Experience with multi-model gateways, model routing, model selection, or model cost optimization Experience with document AI, OCR, extraction, layout understanding, or validation workflows Experience with evaluation frameworks for LLMs, agents, classification systems, or retrieval systems Experience building internal AI platforms, developer tooling, SDKs, self-serve portals, or shared ML infrastructure Experience with Kubernetes, Dock",
+    "hiring_organization": "Avalara",
+    "hiring_organization_logo": "https://avalara.icims.com/icims2/servlet/icims2?module=AppInert&action=download&id=51&hashed=-193715",
+    "responsibilities": "Key Responsibilities Lead architecture and delivery of production-grade AI and ML systems across classification, document intelligence, retrieval, and GenAI platform capabilities Design and scale GenAI platform components such as RAG systems, agent workflows, prompt systems, evaluation pipelines, document ingestion services, and developer-facing APIs Build and optimize ML and LLM-powered services with strong reliability, latency, observability, security, and cost controls Work across model providers and model families to optimize model selection, routing, latency, quality, and spend Develop reusable SDKs, APIs, workflows, and platform components that enable teams to ship AI features faster Lead evaluation and governance mechanisms for AI quality, grounding, safety, explainability, compliance, and production risk management Drive improvements to classification, extraction, retrieval, and decisioning systems using ML, SLMs, LLMs, embeddings, and agent/tool-use patterns Partner with product, application teams, infrastructure, security, and domain experts to onboard new use cases and data sources Mentor engineers, lead design reviews, improve engineering standards, and raise the team’s execution quality 12-Month Success Signals Success in the first 12 months would include: Delivered production-grade AI platform or ML capabilities adopted by multiple product or engineering teams Improved quality, reliability, latency, cost efficiency, or observability of important ML or LLM worklo",
+    "posted_date": "2026-06-26T09:44:00+0000",
+    "apply_url": "https://careersind-avalara.icims.com/jobs/17152/login",
+    "internal": false,
+    "external": false,
+    "searchable": true,
+    "applyable": true,
+    "li_easy_applyable": true,
+    "ats_code": "icims",
+    "isFrontLineAIJob": false,
+    "isApplyFlowJob": false,
+    "meta_data": {
+     "client_code": "avalara",
+     "googlejobs": {
+      "jobName": "projects/helpful-passage-853/jobs/101305743705023174",
+      "companyName": "projects/helpful-passage-853/companies/d9bc559a-919b-4490-8bbb-106e5b6bdba0",
+      "jobHash": "f6c02e2e85ffcc0f78b997d3438e195a",
+      "derivedInfo": {
+       "jobCategories": [
+        "COMPUTER_AND_IT",
+        "SCIENCE_AND_ENGINEERING"
+       ],
+       "locations": [
+        {
+         "latLng": {
+          "latitude": 20.593684,
+          "longitude": 78.96288
+         },
+         "locationType": "COUNTRY",
+         "postalAddress": {
+          "addressLines": [
+           "India"
+          ],
+          "administrativeArea": "",
+          "languageCode": "",
+          "locality": "",
+          "organization": "",
+          "postalCode": "",
+          "recipients": [],
+          "regionCode": "IN",
+          "revision": 0,
+          "sortingCode": "",
+          "sublocality": ""
+         },
+         "radiusInMiles": 0.9480640893709554
+        }
+       ]
+      },
+      "jobSummary": "Key Responsibilities Lead architecture and delivery of production-grade AI and ML systems across classification, document intelligence, retrieval, and GenAI platform capabilities Design and scale GenAI platform components such as RAG systems, agent workflows, prompt systems, evaluation pipelines, document ingestion services, and developer-facing APIs Build and optimize ML and LLM-powered services with strong reliability, latency, observability, security, and cost controls Work across model providers and model families to optimize model selection, routing, latency, quality, and spend Develop reusable SDKs, APIs, workflows, and platform components that enable teams to ship AI features faster Lead evaluation and governance mechanisms for AI quality, grounding, safety, explainability, compliance, and production risk management Drive improvements to classification, extraction, retrieval, and decisioning systems using ML, SLMs, LLMs, embeddings, and agent/tool-use patterns Partner with product, application teams, infrastructure, security, and domain experts to onboard new use cases and data sources Mentor engineers, lead design reviews, improve engineering standards, and raise the team’s execution quality 12-Month Success Signals Success in the first 12 months would include: Delivered production-grade AI platform or ML capabilities adopted by multiple product or engineering teams Improved quality, reliability, latency, cost efficiency, or observability of important ML or LLM workloads Established reusable architecture patterns for GenAI, classification, document intelligence, evaluation, or model serving Enabled faster onboarding of new AI use cases, data sources, or product workflows Improved governance and evaluation standards for AI-powered systems Led at least one technically complex AI initiative from ambiguity through production delivery Demonstrated clear impact as a technical mentor and raised the quality of architecture, design reviews, implementation, and operational ownership AI Expectations This role must operate as an AI Bar Raiser. The engineer should: Apply advanced AI techniques such as LLMs, SLMs, RAG, embeddings, transformer models, agentic workflows, tool use, and document intelligence Use AI to materially improve speed, quality, automation, insight, scale, reliability, or cost efficiency Make strong architectural tradeoffs across accuracy, latency, reliability, security, governance, and spend Design production-grade evaluation systems for AI quality, grounding, regression testing, safety, and failure analysis Identify meaningful AI opportunities tied to product value, operational efficiency, customer experience, and risk reduction Share patterns, tools, and best practices that elevate AI capability across teams Apply AI responsibly, securely, and ethically in enterprise-grade production systems Bar Raiser Expectations We are looking for engineers who raise the technical quality and production maturity of AI and ML systems around them. In this role, that means demonstrating strong ownership, sound judgment, and measurable impact across model development, evaluation, deployment, and ongoing improvement. The ideal candidate uses data, experiments, and production signals to guide technical decisions; understands the tradeoffs between accuracy, latency, reliability, cost, and maintainability; and brings rigor to how models are evaluated, monitored, and improved over time. They help raise the team’s AI/ML capability by improving experimentation practices, model evaluation standards, code quality, documentation, observability, and operational readiness. They also contribute reusable patterns that make future AI systems easier to build, safer to operate, and more scalable in production.",
+      "jobTitleSnippet": "",
+      "searchTextSnippet": ""
+     },
+     "icims": {
+      "config_keys": {
+       "ccc.attract.portal.url": "https://careers.avalara.com",
+       "icims.config.web.indeed.easy.apply": "0",
+       "icims.external.xml.feeds": "icims.indeed.xml.enabled,icims.resume-library.xml.enabled,icims.direct-employers.xml.enabled,icims.monster.xml.enabled,icims.adzuna.xml.enabled,icims.careerbuilder.xml.enabled,icims.ziprecruiter.xml.enabled,icims.craigslist.xml.enabled,icims.itjobscafe.xml.enabled,icims.recruitnet.xml.enabled,icims.upward.xml.enabled,icims.jobbio.xml.enabled,icims.propellum.xml.enabled,icims.snagajob.xml.enabled,icims.inhersight.xml.enabled,icims.pallet-labs.xml.enabled,icims.qkly.xml.enabled,icims.cv-library.xml.enabled,icims.linkedin.xml.enabled,icims.zippia.xml.enabled,icims.puck.xml.enabled,icims.offerup.xml.enabled,icims.jobted.xml.enabled,icims.edtech.xml.enabled,icims.jobgether.xml.enabled,icims.referio.xml.enabled,icims.careerjet.xml.enabled,icims.advantageai.xml.enabled,icims.unpostedjobs.xml.enabled,icims.allyenergy.xml.enabled,icims.stealthstartup.xml.enabled,icims.hiringcafe.xml.enabled,icims.retailappointment.xml.enabled,icims.jobget.xml.enabled,icims.hirebase.xml.enabled,icims.shaker.xml.enabled,icims.tariangroup.xml.enabled,icims.flatworld.xml.enabled,icims.nexxt.xml.enabled,icims.intelycare.xml.enabled,icims.calibersourcing.xml.enabled,icims.almazlabs.xml.enabled,icims.dentalpost.xml.enabled,icims.nejoflexco.xml.enabled,icims.skillsire.xml.enabled,icims.handshake.xml.enabled,icims.hackajob.xml.enabled,icims.jooobs.xml.enabled,icims.openai.xml.enabled",
+       "jobposting.external.company.name": "Avalara",
+       "portal.id": "159"
+      },
+      "date_updated": "2026-09-16T10:09:52Z",
+      "jps_is_public": true,
+      "primary_posted_site_object": {
+       "datePosted": "2026-06-26T09:44:00+0000",
+       "site": "careersind-avalara",
+       "siteId": "3b8d4bf9-07b5-4549-bfa3-a9a30053e934"
+      },
+      "revision_int": 3,
+      "uuid": "23aa3c48-f732-4619-a47a-7b25887423d3"
+     },
+     "import_id": "94e648ef-d94f-4bd8-8c52-0e7c869d6aa3",
+     "import_source": "ImporterService",
+     "redirectOnApply": true,
+     "canonical_url": "https://careers.avalara.com/jobs/17152?lang=en-us",
+     "last_mod": "2026-09-16T10:10:44+0000",
+     "gdpr": false
+    },
+    "update_date": "2026-09-16T10:10:44+0000",
+    "create_date": "2026-06-26T09:45:53+0000",
+    "category": [
+     " Engineering"
+    ],
+    "full_location": "India",
+    "short_location": "India",
+    "multipleLocations": false
+   }
+  },
+  {
+   "data": {
+    "slug": "17244",
+    "language": "en-us",
+    "languages": [
+     "en-us"
+    ],
+    "req_id": "17244",
+    "title": "Staff AI Automation Engineer",
+    "description": "What You'll Do Role Summary As Avalara scales its AI-first enterprise systems, workflows, and automation footprint, we must reimagine how work is automated, orchestrated, and continuously improved across every function. This role exists to establish and engineer an enterprise-grade AI automation and transformation ecosystem, with n8n as a core platform, enabling faster process transformation, intelligent workflow execution, and measurable gains in productivity, quality, and operational scale. This is a high-impact individual contributor role responsible for elevating automation standards, reducing manual work and process friction, and enabling AI-powered transformation across the organization. How This Role Elevates Avalara This role strengthens Avalara's enterprise automation and transformation capability by establishing scalable, secure, and measurable AI orchestration standards across the organization. This AI Automation Engineer will: Improve operational efficiency and process quality by engineering resilient AI automation solutions and governed platform standards Accelerate business transformation and reduce cycle time through reusable automation patterns, CI/CD enablement, and standardized development frameworks Enhance employee and customer experience by removing manual bottlenecks, reducing process defects, and increasing AI workflow intelligence Advance Avalara's AI-first execution model by embedding agentic automation, intelligent decisioning, and data-driven observ",
+    "location_name": "India",
+    "country": "India",
+    "country_code": "IN",
+    "location_type": "ANY",
+    "latitude": 20.593684,
+    "longitude": 78.96288,
+    "categories": [
+     {
+      "name": "Information Technology"
+     }
+    ],
+    "tags1": [
+     "I5"
+    ],
+    "tags2": [
+     "INR ₨3,264,700.00/Yr."
+    ],
+    "tags3": [
+     "INR ₨5,876,500.00/Yr."
+    ],
+    "tags4": [
+     "Information Technology"
+    ],
+    "tags5": [
+     "Yes"
+    ],
+    "tags6": [
+     "IN"
+    ],
+    "tags7": [
+     "All (default setting)"
+    ],
+    "promotion_value": 0,
+    "employment_type": "FULL_TIME",
+    "qualifications": "AI Expectations As an AI-first company, Avalara expects this role to embed AI into how automation and transformation work is designed and executed. This role will: Design and implement AI-enabled workflows and transformation patterns that materially improve speed, automation, and scale Use AI tools to optimize development productivity, workflow diagnostics, process analysis, and root-cause investigation Identify high-value AI automation opportunities tied to efficiency, reliability, employee experience, or customer impact Apply AI responsibly with appropriate governance, security, and risk considerations Elevate AI capability across the automation team by sharing best practices and driving measurable adoption This role must demonstrate applied AI impact — not casual tool usage — and quantify improvements enabled by AI-driven automation and transformation. What You Bring B.S. in Computer Science, Engineering, or a related field (required) 10+ years of experience in enterprise automation, workflow engineering, integration engineering, or platform architecture Deep hands-on expertise in n8n or Boomi, including building and orchestrating AI-enabled workflows, agents, and cross-functional business automations Experience designing API-first and event-driven architectures, including integration of AI/ML services and agent-based systems Strong understanding of REST, webhooks, OAuth, JWT, and API security, along with secure integration of AI services and model endpoints Experience imp",
+    "hiring_organization": "Avalara",
+    "hiring_organization_logo": "https://avalara.icims.com/icims2/servlet/icims2?module=AppInert&action=download&id=51&hashed=-193715",
+    "responsibilities": "Enterprise AI Automation Leadership Own the enterprise-wide AI automation and transformation strategy with n8n as a core orchestration platform Architect scalable, secure, and resilient automation solutions that eliminate manual effort, improve process quality, and reduce operational friction Design hybrid patterns leveraging n8n/Boomi, APIs, event-driven systems, and AI agents to improve reuse, enable intelligent decisioning, and reduce time-to-value Define patterns for embedding AI-driven workflows (LLMs, agents, and decision engines) into business processes across functions Lead architecture reviews and drive best-in-class automation design standards, including AI-assisted design patterns and governance Platform Ownership (n8n) Serve as a technical owner for n8n and AI workflow automation initiatives Define environment strategy (dev/test/prod), CI/CD pipelines, and governance models to reduce deployment risk and increase release velocity Enable AI-powered workflow capabilities within n8n (e.g., agent orchestration, prompt management, model integrations, human-in-the-loop controls) Implement workflow standards, logging, monitoring, and reliability guardrails to improve MTTR, uptime, and automation trust Incorporate AI-assisted monitoring, anomaly detection, and intelligent alerting to proactively detect failures, drift, and degraded workflow performance Ensure platform scalability, fault tolerance, and high availability for both deterministic and AI-driven workflows Standar",
+    "posted_date": "2026-09-21T13:09:00+0000",
+    "apply_url": "https://careersind-avalara.icims.com/jobs/17244/login",
+    "internal": false,
+    "external": false,
+    "searchable": true,
+    "applyable": true,
+    "li_easy_applyable": true,
+    "ats_code": "icims",
+    "isFrontLineAIJob": false,
+    "isApplyFlowJob": false,
+    "meta_data": {
+     "client_code": "avalara",
+     "googlejobs": {
+      "jobName": "projects/helpful-passage-853/jobs/141837680252986054",
+      "companyName": "projects/helpful-passage-853/companies/d9bc559a-919b-4490-8bbb-106e5b6bdba0",
+      "jobHash": "1fa55f876352a7b094b00e7043f3b92a",
+      "derivedInfo": {
+       "jobCategories": [
+        "COMPUTER_AND_IT",
+        "SCIENCE_AND_ENGINEERING",
+        "MANUFACTURING_AND_WAREHOUSE"
+       ],
+       "locations": [
+        {
+         "latLng": {
+          "latitude": 20.593684,
+          "longitude": 78.96288
+         },
+         "locationType": "COUNTRY",
+         "postalAddress": {
+          "addressLines": [
+           "India"
+          ],
+          "administrativeArea": "",
+          "languageCode": "",
+          "locality": "",
+          "organization": "",
+          "postalCode": "",
+          "recipients": [],
+          "regionCode": "IN",
+          "revision": 0,
+          "sortingCode": "",
+          "sublocality": ""
+         },
+         "radiusInMiles": 0.9480640893709554
+        }
+       ]
+      },
+      "jobSummary": "Enterprise AI Automation Leadership Own the enterprise-wide AI automation and transformation strategy with n8n as a core orchestration platform Architect scalable, secure, and resilient automation solutions that eliminate manual effort, improve process quality, and reduce operational friction Design hybrid patterns leveraging n8n/Boomi, APIs, event-driven systems, and AI agents to improve reuse, enable intelligent decisioning, and reduce time-to-value Define patterns for embedding AI-driven workflows (LLMs, agents, and decision engines) into business processes across functions Lead architecture reviews and drive best-in-class automation design standards, including AI-assisted design patterns and governance Platform Ownership (n8n) Serve as a technical owner for n8n and AI workflow automation initiatives Define environment strategy (dev/test/prod), CI/CD pipelines, and governance models to reduce deployment risk and increase release velocity Enable AI-powered workflow capabilities within n8n (e.g., agent orchestration, prompt management, model integrations, human-in-the-loop controls) Implement workflow standards, logging, monitoring, and reliability guardrails to improve MTTR, uptime, and automation trust Incorporate AI-assisted monitoring, anomaly detection, and intelligent alerting to proactively detect failures, drift, and degraded workflow performance Ensure platform scalability, fault tolerance, and high availability for both deterministic and AI-driven workflows Standards & Governance Establish enterprise automation development standards and best practices Define exception-handling frameworks, retry strategies, naming conventions, security protocols, and approval patterns that reduce production defects Create reusable templates, accelerators, and automation design patterns, including AI agent templates and reusable prompt frameworks Define governance for AI usage (model selection, cost controls, prompt/version management, data privacy, and auditability) Introduce code review processes and quality gates that increase execution rigor, including AI workflow validation and evaluation standards Technical Mentorship & Delivery Excellence Operate as a player-coach — hands-on while mentoring engineers Guide contractor and external implementation teams to ensure quality and standards adherence Lead technical design sessions, workflow reviews, and post-incident reviews Mentor teams on designing, building, and operationalizing AI agents and autonomous workflows within business processes Promote best practices for prompt engineering, agent orchestration, human-in-the-loop workflows, and responsible AI automation Elevate automation engineering capability across the organization, including AI fluency and adoption 12-Month Success Signals Within the first 12 months, this role will have: Enabled AI-native automation capabilities, including production-grade AI agents integrated into core workflows Improved automation reliability and reduced workflow failure rates and/or MTTR Standardized automation patterns, including AI-enabled orchestration patterns, adopted across new transformation initiatives Implemented measurable observability, including AI performance, business impact, and cost metrics Delivered AI-driven automation use cases that reduce manual effort, improve decision-making, or shorten process cycle time across multiple functions Raised execution standards across the automation team through mentorship, technical leadership, and AI capability development",
+      "jobTitleSnippet": "",
+      "searchTextSnippet": ""
+     },
+     "icims": {
+      "config_keys": {
+       "ccc.attract.portal.url": "https://careers.avalara.com",
+       "icims.config.web.indeed.easy.apply": "0",
+       "icims.external.xml.feeds": "icims.indeed.xml.enabled,icims.resume-library.xml.enabled,icims.direct-employers.xml.enabled,icims.monster.xml.enabled,icims.adzuna.xml.enabled,icims.careerbuilder.xml.enabled,icims.ziprecruiter.xml.enabled,icims.craigslist.xml.enabled,icims.itjobscafe.xml.enabled,icims.recruitnet.xml.enabled,icims.upward.xml.enabled,icims.jobbio.xml.enabled,icims.propellum.xml.enabled,icims.snagajob.xml.enabled,icims.inhersight.xml.enabled,icims.pallet-labs.xml.enabled,icims.qkly.xml.enabled,icims.cv-library.xml.enabled,icims.linkedin.xml.enabled,icims.zippia.xml.enabled,icims.puck.xml.enabled,icims.offerup.xml.enabled,icims.jobted.xml.enabled,icims.edtech.xml.enabled,icims.jobgether.xml.enabled,icims.referio.xml.enabled,icims.careerjet.xml.enabled,icims.advantageai.xml.enabled,icims.unpostedjobs.xml.enabled,icims.allyenergy.xml.enabled,icims.stealthstartup.xml.enabled,icims.hiringcafe.xml.enabled,icims.retailappointment.xml.enabled,icims.jobget.xml.enabled,icims.hirebase.xml.enabled,icims.shaker.xml.enabled,icims.tariangroup.xml.enabled,icims.flatworld.xml.enabled,icims.nexxt.xml.enabled,icims.intelycare.xml.enabled,icims.calibersourcing.xml.enabled,icims.almazlabs.xml.enabled,icims.dentalpost.xml.enabled,icims.nejoflexco.xml.enabled,icims.skillsire.xml.enabled,icims.handshake.xml.enabled,icims.hackajob.xml.enabled,icims.jooobs.xml.enabled,icims.openai.xml.enabled",
+       "jobposting.external.company.name": "Avalara",
+       "portal.id": "159"
+      },
+      "date_updated": "2026-09-22T13:01:26Z",
+      "jps_is_public": true,
+      "primary_posted_site_object": {
+       "datePosted": "2026-09-21T13:09:00+0000",
+       "site": "careersind-avalara",
+       "siteId": "3b8d4bf9-07b5-4549-bfa3-a9a30053e934"
+      },
+      "revision_int": 2,
+      "uuid": "8ac7da73-5b51-484b-964e-cc2bb157091f"
+     },
+     "import_id": "3461f2ea-92f1-4298-b874-9ac1676bf83b",
+     "import_source": "ImporterService",
+     "redirectOnApply": true,
+     "canonical_url": "https://careers.avalara.com/jobs/17244?lang=en-us",
+     "last_mod": "2026-09-22T13:01:49+0000",
+     "gdpr": false
+    },
+    "update_date": "2026-09-22T13:01:49+0000",
+    "create_date": "2026-09-21T13:20:16+0000",
+    "category": [
+     " Information Technology"
+    ],
+    "full_location": "India",
+    "short_location": "India",
+    "multipleLocations": false
+   }
+  },
+  {
+   "data": {
+    "slug": "17278",
+    "language": "en-us",
+    "languages": [
+     "en-us"
+    ],
+    "req_id": "17278",
+    "title": "Software Engineer IV",
+    "description": "What You'll Do Avalara's Content Engineering platform powers compliance content that helps customers manage complex obligations across jurisdictions and products. You'll modernize the content lifecycle by building scalable, cloud-native systems and AI agents that automate content sourcing, understanding, and management at scale. You'll also build the orchestration layer powering Content Studio. This layer enables autonomous workflows across MCP servers, AI agents, APIs, microservices, and frontend applications. These workflows create a faster, more reliable, low-touch content ecosystem. You will report to the Sr. Manager, Software Engineering. What Your Responsibilities Will Be You'll build intelligent AI agents and orchestration layers to automate end-to-end compliance content workflows. You'll develop scalable, cloud-native platforms, distributed systems, APIs, and reusable services for new content types. You'll build React interfaces with generative AI capabilities for recommendations, updates, conflict resolution, and human-in-the-loop workflows. You'll improve architecture and engineering practices that improve scalability, reliability, observability, and operational efficiency. You'll establish CI/CD, testing, deployment, monitoring, and AI evaluation practices for production systems. You'll partner with engineering, infrastructure, product, and data teams to deliver measurable outcomes. You'll mentor engineers, provide technical leadership, and lead responsible AI adop",
+    "location_name": "India",
+    "country": "India",
+    "country_code": "IN",
+    "location_type": "ANY",
+    "latitude": 20.593684,
+    "longitude": 78.96288,
+    "categories": [
+     {
+      "name": "Engineering"
+     }
+    ],
+    "tags1": [
+     "I4"
+    ],
+    "tags2": [
+     "INR ₨3,740,700.00/Yr."
+    ],
+    "tags3": [
+     "INR ₨6,733,100.00/Yr."
+    ],
+    "tags4": [
+     "Engineering"
+    ],
+    "tags5": [
+     "Yes"
+    ],
+    "tags6": [
+     "IN"
+    ],
+    "tags7": [
+     "All (default setting)"
+    ],
+    "promotion_value": 0,
+    "employment_type": "FULL_TIME",
+    "qualifications": "Bachelor's degree in Computer Science, Engineering, or a related technical field. 6+ years of software engineering experience building scalable, production-grade full-stack systems, including backend services/APIs and modern frontend applications. Experience with distributed systems, system architecture, event-driven architectures, and cloud-native development. Proficiency in C#, Java, or Python and React, with experience building responsive, interactive UIs. Experience with generative AI features and agentic/autonomous workflows that detect, decide, and act with minimal human input. Hands-on experience with CI/CD, DevOps, AWS/cloud environments, and deploying, monitoring, and scaling services. Experience with Postgres and containerization technologies such as Docker and Kubernetes. Understanding of secure software development, including least privilege, data protection, and secure coding practices. #LI-Remote This is a remote position.",
+    "hiring_organization": "Avalara",
+    "hiring_organization_logo": "https://avalara.icims.com/icims2/servlet/icims2?module=AppInert&action=download&id=51&hashed=-193715",
+    "responsibilities": "You'll build intelligent AI agents and orchestration layers to automate end-to-end compliance content workflows. You'll develop scalable, cloud-native platforms, distributed systems, APIs, and reusable services for new content types. You'll build React interfaces with generative AI capabilities for recommendations, updates, conflict resolution, and human-in-the-loop workflows. You'll improve architecture and engineering practices that improve scalability, reliability, observability, and operational efficiency. You'll establish CI/CD, testing, deployment, monitoring, and AI evaluation practices for production systems. You'll partner with engineering, infrastructure, product, and data teams to deliver measurable outcomes. You'll mentor engineers, provide technical leadership, and lead responsible AI adoption. You'll create reusable engineering patterns and operating practices that improve delivery speed, quality, scalability, and growth.",
+    "posted_date": "2026-08-13T07:02:00+0000",
+    "apply_url": "https://careersind-avalara.icims.com/jobs/17278/login",
+    "internal": false,
+    "external": false,
+    "searchable": true,
+    "applyable": true,
+    "li_easy_applyable": true,
+    "ats_code": "icims",
+    "isFrontLineAIJob": false,
+    "isApplyFlowJob": false,
+    "meta_data": {
+     "client_code": "avalara",
+     "googlejobs": {
+      "jobName": "projects/helpful-passage-853/jobs/141399489435837126",
+      "companyName": "projects/helpful-passage-853/companies/d9bc559a-919b-4490-8bbb-106e5b6bdba0",
+      "jobHash": "b618a4df0dd563a158f7a3238e8aee49",
+      "derivedInfo": {
+       "jobCategories": [
+        "COMPUTER_AND_IT"
+       ],
+       "locations": [
+        {
+         "latLng": {
+          "latitude": 20.593684,
+          "longitude": 78.96288
+         },
+         "locationType": "COUNTRY",
+         "postalAddress": {
+          "addressLines": [
+           "India"
+          ],
+          "administrativeArea": "",
+          "languageCode": "",
+          "locality": "",
+          "organization": "",
+          "postalCode": "",
+          "recipients": [],
+          "regionCode": "IN",
+          "revision": 0,
+          "sortingCode": "",
+          "sublocality": ""
+         },
+         "radiusInMiles": 0.9480640893709554
+        }
+       ]
+      },
+      "jobSummary": "You'll build intelligent AI agents and orchestration layers to automate end-to-end compliance content workflows. You'll develop scalable, cloud-native platforms, distributed systems, APIs, and reusable services for new content types. You'll build React interfaces with generative AI capabilities for recommendations, updates, conflict resolution, and human-in-the-loop workflows. You'll improve architecture and engineering practices that improve scalability, reliability, observability, and operational efficiency. You'll establish CI/CD, testing, deployment, monitoring, and AI evaluation practices for production systems. You'll partner with engineering, infrastructure, product, and data teams to deliver measurable outcomes. You'll mentor engineers, provide technical leadership, and lead responsible AI adoption. You'll create reusable engineering patterns and operating practices that improve delivery speed, quality, scalability, and growth.",
+      "jobTitleSnippet": "",
+      "searchTextSnippet": ""
+     },
+     "icims": {
+      "config_keys": {
+       "ccc.attract.portal.url": "https://careers.avalara.com",
+       "icims.config.web.indeed.easy.apply": "0",
+       "icims.external.xml.feeds": "icims.indeed.xml.enabled,icims.resume-library.xml.enabled,icims.direct-employers.xml.enabled,icims.monster.xml.enabled,icims.adzuna.xml.enabled,icims.careerbuilder.xml.enabled,icims.ziprecruiter.xml.enabled,icims.craigslist.xml.enabled,icims.itjobscafe.xml.enabled,icims.recruitnet.xml.enabled,icims.upward.xml.enabled,icims.jobbio.xml.enabled,icims.propellum.xml.enabled,icims.snagajob.xml.enabled,icims.inhersight.xml.enabled,icims.pallet-labs.xml.enabled,icims.qkly.xml.enabled,icims.cv-library.xml.enabled,icims.linkedin.xml.enabled,icims.zippia.xml.enabled,icims.puck.xml.enabled,icims.offerup.xml.enabled,icims.jobted.xml.enabled,icims.edtech.xml.enabled,icims.jobgether.xml.enabled,icims.referio.xml.enabled,icims.careerjet.xml.enabled,icims.advantageai.xml.enabled,icims.unpostedjobs.xml.enabled,icims.allyenergy.xml.enabled,icims.stealthstartup.xml.enabled,icims.hiringcafe.xml.enabled,icims.retailappointment.xml.enabled,icims.jobget.xml.enabled,icims.hirebase.xml.enabled,icims.shaker.xml.enabled,icims.tariangroup.xml.enabled,icims.flatworld.xml.enabled,icims.nexxt.xml.enabled,icims.intelycare.xml.enabled,icims.calibersourcing.xml.enabled,icims.almazlabs.xml.enabled,icims.dentalpost.xml.enabled,icims.nejoflexco.xml.enabled,icims.skillsire.xml.enabled,icims.handshake.xml.enabled,icims.hackajob.xml.enabled,icims.jooobs.xml.enabled,icims.openai.xml.enabled",
+       "jobposting.external.company.name": "Avalara",
+       "portal.id": "159"
+      },
+      "date_updated": "2026-09-11T08:37:17Z",
+      "jps_is_public": true,
+      "primary_posted_site_object": {
+       "datePosted": "2026-08-13T07:02:00+0000",
+       "site": "careersind-avalara",
+       "siteId": "3b8d4bf9-07b5-4549-bfa3-a9a30053e934"
+      },
+      "revision_int": 5,
+      "uuid": "2500028b-1730-4c33-95a0-f7ac5b38eab7"
+     },
+     "import_id": "23f0269b-ffed-47e6-8462-eaefcd4d8265",
+     "import_source": "ImporterService",
+     "redirectOnApply": true,
+     "canonical_url": "https://careers.avalara.com/jobs/17278?lang=en-us",
+     "last_mod": "2026-09-11T08:37:43+0000",
+     "gdpr": false
+    },
+    "update_date": "2026-09-11T08:37:43+0000",
+    "create_date": "2026-08-13T07:02:59+0000",
+    "category": [
+     " Engineering"
+    ],
+    "full_location": "India",
+    "short_location": "India",
+    "multipleLocations": false
+   }
+  },
+  {
+   "data": {
+    "slug": "16795",
+    "language": "en-us",
+    "languages": [
+     "en-us"
+    ],
+    "req_id": "16795",
+    "title": "Principal Product Manager - E-invoicing",
+    "description": "What You’ll Do As Principal Product Manager - E-Invoicing, you will play an important role in Avalara's continued growth across EMEA and beyond. You'll be the mandate owner for Turkey, serving as the regulatory and technical authority for one of the most advanced e-invoicing markets globally. Additionally, you'll be a lead for regulatory monitoring and analysis across additional jurisdictions. Working with Avalara's Content Research, Engineering, and Business teams, you'll translate complex legislation into clear product requirements—turning regulatory change into customer value. This is a role that sits at the intersection of regulation, technology, and product strategy. This is a senior individual contributor and fully remote role. You will report to the VP of E-invoicing and Live Reporting. #LI-remote What Your Responsibilities Will Be You will own the Turkey e-invoicing mandate end-to-end, being the primary subject matter expert for regulatory, technical, and operational requirements. You will lead regulatory monitoring and analysis across additional e-invoicing markets, with a focus on mature and emerging regimes. You will partner with the Content Research team to raise requests for legislative monitoring and deep-dive research, review, analyze, and triage regulatory updates, and translate findings into clear business and technical requirements. You will research and document detailed product requirements, including User stories, business and technical mandate requiremen",
+    "location_name": "Izmir",
+    "street_address": "Kultur Mahallesi Ataturk Caddesi\nEkim Apartmani No: 174/1 K:4 D:7",
+    "city": "Kultur Mahallesi Ataturk Caddesi",
+    "state": "İzmir",
+    "country": "Turkey",
+    "country_code": "TR",
+    "postal_code": "35220",
+    "location_type": "ANY",
+    "latitude": 38.4333251,
+    "longitude": 27.137623,
+    "categories": [
+     {
+      "name": "Product Management"
+     }
+    ],
+    "tags4": [
+     "Product Management"
+    ],
+    "tags5": [
+     "Yes"
+    ],
+    "tags6": [
+     "TR"
+    ],
+    "tags7": [
+     "All (default setting)"
+    ],
+    "promotion_value": 0,
+    "employment_type": "FULL_TIME",
+    "qualifications": "8+ years' experience in the Big 4 or a similar environment, focused on indirect tax and tax technology. 3+ years' experience in e-invoicing, gained through professional services, product management, pre-sales engineering, or similar roles. Experience researching and analysing country-specific e-invoicing mandates in mature markets. Background working in SaaS environments, delivering scalable solutions. The ability to translate regulatory complexity into clear, relevant product requirements.",
+    "hiring_organization": "Avalara",
+    "hiring_organization_logo": "https://avalara.icims.com/icims2/servlet/icims2?module=AppInert&action=download&id=51&hashed=-193715",
+    "responsibilities": "You will own the Turkey e-invoicing mandate end-to-end, being the primary subject matter expert for regulatory, technical, and operational requirements. You will lead regulatory monitoring and analysis across additional e-invoicing markets, with a focus on mature and emerging regimes. You will partner with the Content Research team to raise requests for legislative monitoring and deep-dive research, review, analyze, and triage regulatory updates, and translate findings into clear business and technical requirements. You will research and document detailed product requirements, including User stories, business and technical mandate requirements, use cases and acceptance criteria for engineering execution. Perform gap analysis between regulatory requirements and existing product functionality. Support product ideation by defining and prioritizing enhancements to features, functionality, and country coverage. Be a business SME, engaging directly with customers, partners, and team members to validate requirements and solutions. Work iteratively with Engineering, Design/UX, and Product peers to deliver pragmatic, compliant solutions on committed timelines. Ensure delivery of product initiatives by coordinating across engineering and cross-functional teams. Define and track metrics to measure product success and regulatory readiness. Engage with trade associations, industry groups, and regulatory bodies Participate in (and speaking at) public, government, customer, and partner foru",
+    "posted_date": "2026-03-05T15:23:00+0000",
+    "apply_url": "https://careersemea-avalara.icims.com/jobs/16795/login",
+    "internal": false,
+    "external": false,
+    "searchable": true,
+    "applyable": true,
+    "li_easy_applyable": true,
+    "ats_code": "icims",
+    "isFrontLineAIJob": false,
+    "isApplyFlowJob": false,
+    "meta_data": {
+     "client_code": "avalara",
+     "googlejobs": {
+      "jobName": "projects/helpful-passage-853/jobs/141470419646325446",
+      "companyName": "projects/helpful-passage-853/companies/d9bc559a-919b-4490-8bbb-106e5b6bdba0",
+      "jobHash": "078ec252ac91be42f23e6aa3280602ee",
+      "derivedInfo": {
+       "jobCategories": [
+        "MANAGEMENT",
+        "COMPUTER_AND_IT",
+        "BUSINESS_OPERATIONS",
+        "ADVERTISING_AND_MARKETING"
+       ],
+       "locations": [
+        {
+         "latLng": {
+          "latitude": 38.4333251,
+          "longitude": 27.137623
+         },
+         "locationType": "STREET_ADDRESS",
+         "postalAddress": {
+          "addressLines": [
+           "Atatürk Cd., Konak/İzmir, Türkiye"
+          ],
+          "administrativeArea": "İzmir",
+          "languageCode": "",
+          "locality": "İzmir",
+          "organization": "",
+          "postalCode": "",
+          "recipients": [],
+          "regionCode": "TR",
+          "revision": 0,
+          "sortingCode": "",
+          "sublocality": ""
+         },
+         "radiusInMiles": 0.0005851814254179491
+        }
+       ]
+      },
+      "jobSummary": "You will own the Turkey e-invoicing mandate end-to-end, being the primary subject matter expert for regulatory, technical, and operational requirements. You will lead regulatory monitoring and analysis across additional e-invoicing markets, with a focus on mature and emerging regimes. You will partner with the Content Research team to raise requests for legislative monitoring and deep-dive research, review, analyze, and triage regulatory updates, and translate findings into clear business and technical requirements. You will research and document detailed product requirements, including User stories, business and technical mandate requirements, use cases and acceptance criteria for engineering execution. Perform gap analysis between regulatory requirements and existing product functionality. Support product ideation by defining and prioritizing enhancements to features, functionality, and country coverage. Be a business SME, engaging directly with customers, partners, and team members to validate requirements and solutions. Work iteratively with Engineering, Design/UX, and Product peers to deliver pragmatic, compliant solutions on committed timelines. Ensure delivery of product initiatives by coordinating across engineering and cross-functional teams. Define and track metrics to measure product success and regulatory readiness. Engage with trade associations, industry groups, and regulatory bodies Participate in (and speaking at) public, government, customer, and partner forums Help with certification and accreditation processes with relevant authorities and organizations (e.g., OpenPeppol, EESPA).",
+      "jobTitleSnippet": "",
+      "searchTextSnippet": ""
+     },
+     "icims": {
+      "config_keys": {
+       "ccc.attract.portal.url": "https://careers.avalara.com",
+       "icims.config.web.indeed.easy.apply": "0",
+       "icims.external.xml.feeds": "icims.indeed.xml.enabled,icims.resume-library.xml.enabled,icims.direct-employers.xml.enabled,icims.monster.xml.enabled,icims.adzuna.xml.enabled,icims.careerbuilder.xml.enabled,icims.ziprecruiter.xml.enabled,icims.craigslist.xml.enabled,icims.itjobscafe.xml.enabled,icims.recruitnet.xml.enabled,icims.upward.xml.enabled,icims.jobbio.xml.enabled,icims.propellum.xml.enabled,icims.snagajob.xml.enabled,icims.inhersight.xml.enabled,icims.pallet-labs.xml.enabled,icims.qkly.xml.enabled,icims.cv-library.xml.enabled,icims.linkedin.xml.enabled,icims.zippia.xml.enabled,icims.puck.xml.enabled,icims.offerup.xml.enabled,icims.jobted.xml.enabled,icims.edtech.xml.enabled,icims.jobgether.xml.enabled,icims.referio.xml.enabled,icims.careerjet.xml.enabled,icims.advantageai.xml.enabled,icims.unpostedjobs.xml.enabled,icims.allyenergy.xml.enabled,icims.stealthstartup.xml.enabled,icims.hiringcafe.xml.enabled,icims.retailappointment.xml.enabled,icims.jobget.xml.enabled,icims.hirebase.xml.enabled,icims.shaker.xml.enabled,icims.tariangroup.xml.enabled,icims.flatworld.xml.enabled,icims.nexxt.xml.enabled,icims.intelycare.xml.enabled,icims.calibersourcing.xml.enabled,icims.almazlabs.xml.enabled,icims.dentalpost.xml.enabled,icims.nejoflexco.xml.enabled,icims.skillsire.xml.enabled,icims.handshake.xml.enabled,icims.podiumx.xml.enabled,icims.hackajob.xml.enabled,icims.jooobs.xml.enabled",
+       "jobposting.external.company.name": "Avalara",
+       "portal.id": "160"
+      },
+      "date_updated": "2026-05-15T13:50:05Z",
+      "jps_is_public": true,
+      "primary_posted_site_object": {
+       "datePosted": "2026-03-05T15:23:00+0000",
+       "site": "careersemea-avalara",
+       "siteId": "108cce14-b7d1-4099-82e1-7aab70aa6bb6"
+      },
+      "revision_int": 5,
+      "uuid": "ca36a3de-693d-424d-bd38-901b7c7017b8"
+     },
+     "import_id": "b7ec3c7d-742c-42dd-97f0-d42fcc7d64f1",
+     "import_source": "ImporterService",
+     "redirectOnApply": true,
+     "canonical_url": "https://careers.avalara.com/jobs/16795?lang=en-us",
+     "last_mod": "2026-05-15T13:50:12+0000",
+     "gdpr": false
+    },
+    "update_date": "2026-05-15T13:50:12+0000",
+    "create_date": "2026-03-05T15:23:19+0000",
+    "category": [
+     " Product Management"
+    ],
+    "full_location": "Kultur Mahallesi Ataturk Caddesi, Turkey",
+    "short_location": "Kultur Mahallesi Ataturk Caddesi, Turkey",
+    "multipleLocations": false
+   }
+  },
+  {
+   "data": {
+    "slug": "17395",
+    "language": "en-us",
+    "languages": [
+     "en-us"
+    ],
+    "req_id": "17395",
+    "title": "Senior Security Engineer - Platform Security",
+    "description": "What You’ll Do As a Senior Security Engineer on the Platform Security team, reporting to the Senior Manager of Platform Security, you will play a critical role in securing Avalara's rapidly expanding global SaaS platform. At Avalara, we are building scalable security capabilities that are embedded directly into how software and infrastructure are built and operated. You'll help us accelerate engineering velocity by implementing secure-by-default guardrails and automating security controls across our cloud environments. Avalara is an exciting place to build your career because we are at the forefront of digital transformation and AI innovation. In this role, you will help advance our AI-first strategy by identifying opportunities to responsibly leverage AI to improve risk reduction, platform protection, and engineering effectiveness. #LI-Remote What Your Responsibilities Will Be Engineer and deliver secure-by-default platform components and shared security services, including authentication, secrets management, encryption, and access control. Drive adoption of zero-trust principles, least-privilege access models, and scalable security guardrails across infrastructure, CI/CD pipelines, and runtime environments. Identify and implement AI-enabled approaches that improve security operations, detection, analysis, remediation, and engineering productivity. Lead complex, cross-functional security initiatives with clear milestones and measurable risk reduction outcomes. Provide techni",
+    "location_name": "Romania",
+    "country": "Romania",
+    "country_code": "RO",
+    "location_type": "ANY",
+    "latitude": 45.943161,
+    "longitude": 24.96676,
+    "categories": [
+     {
+      "name": "Engineering"
+     }
+    ],
+    "tags1": [
+     "I4"
+    ],
+    "tags2": [
+     "RON lei334,400.00/Yr."
+    ],
+    "tags3": [
+     "RON lei551,800.00/Yr."
+    ],
+    "tags4": [
+     "Engineering"
+    ],
+    "tags5": [
+     "Yes"
+    ],
+    "tags6": [
+     "RO"
+    ],
+    "tags7": [
+     "All (default setting)"
+    ],
+    "promotion_value": 0,
+    "employment_type": "FULL_TIME",
+    "qualifications": "Bachelor’s degree in Computer Science, Computer Engineering, Electrical Engineering, Mathematics, or a related technical discipline. 8+ years of relevant professional experience, including at least 4 years focused on cloud, infrastructure, or platform security. Strong programming experience in one or more of Java, Go, Python, or .NET. Expertise in cloud platform security across AWS, Azure, Google Cloud, or OCI environments. Experience securing containerized and cloud-native environments, including Kubernetes and related technologies. Experience with Infrastructure as Code, cloud security posture management, and security automation. Strong understanding of identity and access management, network security, vulnerability management, encryption, and runtime security principles. Familiarity with AI-enabled security tooling and emerging AI security practices (Preferred). Security certifications such as CISSP, CCSP, GCSA, or equivalent (Preferred).",
+    "hiring_organization": "Avalara",
+    "hiring_organization_logo": "https://avalara.icims.com/icims2/servlet/icims2?module=AppInert&action=download&id=51&hashed=-193715",
+    "responsibilities": "Engineer and deliver secure-by-default platform components and shared security services, including authentication, secrets management, encryption, and access control. Drive adoption of zero-trust principles, least-privilege access models, and scalable security guardrails across infrastructure, CI/CD pipelines, and runtime environments. Identify and implement AI-enabled approaches that improve security operations, detection, analysis, remediation, and engineering productivity. Lead complex, cross-functional security initiatives with clear milestones and measurable risk reduction outcomes. Provide technical guidance to engineering teams on threat modeling, secure design practices, and lifecycle security controls. Improve platform-wide security posture through enhanced observability, threat detection, and security automation. Raise engineering and security standards through technical leadership, mentorship, and collaboration.",
+    "posted_date": "2026-08-13T16:18:00+0000",
+    "apply_url": "https://careersemea-avalara.icims.com/jobs/17395/login",
+    "internal": false,
+    "external": false,
+    "searchable": true,
+    "applyable": true,
+    "li_easy_applyable": true,
+    "ats_code": "icims",
+    "isFrontLineAIJob": false,
+    "isApplyFlowJob": false,
+    "meta_data": {
+     "client_code": "avalara",
+     "googlejobs": {
+      "jobName": "projects/helpful-passage-853/jobs/133637349660598982",
+      "companyName": "projects/helpful-passage-853/companies/d9bc559a-919b-4490-8bbb-106e5b6bdba0",
+      "jobHash": "b6495fcc7505709b1650ae1aaeb98d85",
+      "derivedInfo": {
+       "jobCategories": [
+        "COMPUTER_AND_IT"
+       ],
+       "locations": [
+        {
+         "latLng": {
+          "latitude": 45.943161,
+          "longitude": 24.96676
+         },
+         "locationType": "COUNTRY",
+         "postalAddress": {
+          "addressLines": [
+           "Romania"
+          ],
+          "administrativeArea": "",
+          "languageCode": "",
+          "locality": "",
+          "organization": "",
+          "postalCode": "",
+          "recipients": [],
+          "regionCode": "RO",
+          "revision": 0,
+          "sortingCode": "",
+          "sublocality": ""
+         },
+         "radiusInMiles": 0.1745124729928209
+        }
+       ]
+      },
+      "jobSummary": "Engineer and deliver secure-by-default platform components and shared security services, including authentication, secrets management, encryption, and access control. Drive adoption of zero-trust principles, least-privilege access models, and scalable security guardrails across infrastructure, CI/CD pipelines, and runtime environments. Identify and implement AI-enabled approaches that improve security operations, detection, analysis, remediation, and engineering productivity. Lead complex, cross-functional security initiatives with clear milestones and measurable risk reduction outcomes. Provide technical guidance to engineering teams on threat modeling, secure design practices, and lifecycle security controls. Improve platform-wide security posture through enhanced observability, threat detection, and security automation. Raise engineering and security standards through technical leadership, mentorship, and collaboration.",
+      "jobTitleSnippet": "",
+      "searchTextSnippet": ""
+     },
+     "icims": {
+      "config_keys": {
+       "ccc.attract.portal.url": "https://careers.avalara.com",
+       "icims.config.web.indeed.easy.apply": "0",
+       "icims.external.xml.feeds": "icims.indeed.xml.enabled,icims.resume-library.xml.enabled,icims.direct-employers.xml.enabled,icims.monster.xml.enabled,icims.adzuna.xml.enabled,icims.careerbuilder.xml.enabled,icims.ziprecruiter.xml.enabled,icims.craigslist.xml.enabled,icims.itjobscafe.xml.enabled,icims.recruitnet.xml.enabled,icims.upward.xml.enabled,icims.jobbio.xml.enabled,icims.propellum.xml.enabled,icims.snagajob.xml.enabled,icims.inhersight.xml.enabled,icims.pallet-labs.xml.enabled,icims.qkly.xml.enabled,icims.cv-library.xml.enabled,icims.linkedin.xml.enabled,icims.zippia.xml.enabled,icims.puck.xml.enabled,icims.offerup.xml.enabled,icims.jobted.xml.enabled,icims.edtech.xml.enabled,icims.jobgether.xml.enabled,icims.referio.xml.enabled,icims.careerjet.xml.enabled,icims.advantageai.xml.enabled,icims.unpostedjobs.xml.enabled,icims.allyenergy.xml.enabled,icims.stealthstartup.xml.enabled,icims.hiringcafe.xml.enabled,icims.retailappointment.xml.enabled,icims.jobget.xml.enabled,icims.hirebase.xml.enabled,icims.shaker.xml.enabled,icims.tariangroup.xml.enabled,icims.flatworld.xml.enabled,icims.nexxt.xml.enabled,icims.intelycare.xml.enabled,icims.calibersourcing.xml.enabled,icims.almazlabs.xml.enabled,icims.dentalpost.xml.enabled,icims.nejoflexco.xml.enabled,icims.skillsire.xml.enabled,icims.handshake.xml.enabled,icims.hackajob.xml.enabled,icims.jooobs.xml.enabled,icims.openai.xml.enabled",
+       "jobposting.external.company.name": "Avalara",
+       "portal.id": "160"
+      },
+      "date_updated": "2026-09-11T13:55:17Z",
+      "jps_is_public": true,
+      "primary_posted_site_object": {
+       "datePosted": "2026-08-13T16:18:00+0000",
+       "site": "careersemea-avalara",
+       "siteId": "108cce14-b7d1-4099-82e1-7aab70aa6bb6"
+      },
+      "revision_int": 6,
+      "uuid": "83963a3a-2d49-4596-9519-a4ddac623571"
+     },
+     "import_id": "d78e164f-e1ae-44f0-80df-9a02b759b2e2",
+     "import_source": "ImporterService",
+     "redirectOnApply": true,
+     "canonical_url": "https://careers.avalara.com/jobs/17395?lang=en-us",
+     "last_mod": "2026-09-11T13:55:44+0000",
+     "gdpr": true
+    },
+    "update_date": "2026-09-11T13:55:44+0000",
+    "create_date": "2026-08-13T16:20:58+0000",
+    "category": [
+     " Engineering"
+    ],
+    "full_location": "Romania",
+    "short_location": "Romania",
+    "multipleLocations": false
+   }
+  },
+  {
+   "data": {
+    "slug": "16988",
+    "language": "en-us",
+    "languages": [
+     "en-us"
+    ],
+    "req_id": "16988",
+    "title": "Lead Site Reliability Engineer",
+    "description": "What You’ll Do You will lead how reliability is engineered across Avalara's global SaaS platform as we scale and move toward an AI-first operating model. You will focus on building a modern, automation-first reliability ecosystem that improves system stability, reduces operational risk, and enables faster, safer product delivery. You will work across multi-cloud environments to design self-healing systems, advance observability, and modernise deployment practices. As a senior individual contributor, you will also raise the technical bar by shaping standards, mentoring engineers, and driving measurable improvements in reliability and performance. #LI-REMOTE What Your Responsibilities Will Be Own and evolve the reliability strategy for distributed SaaS systems across multi-cloud platforms Design and implement AI-driven operations, including predictive monitoring, anomaly detection, and automated root cause analysis Build and scale observability solutions using tools such as Prometheus, Grafana, and OpenTelemetry Create self-healing systems and automation frameworks that reduce manual operational work Improve deployment practices using feature flags, progressive delivery, and safe rollout strategies Ensure reliability and performance of CI/CD pipelines and infrastructure as code environments Strengthen system availability, scalability, and fault tolerance across Kubernetes-based platforms Lead incident response, improve recovery times, and implement lasting fixes through post-in",
+    "location_name": "Romania",
+    "country": "Romania",
+    "country_code": "RO",
+    "location_type": "ANY",
+    "latitude": 45.943161,
+    "longitude": 24.96676,
+    "categories": [
+     {
+      "name": "Engineering"
+     }
+    ],
+    "tags1": [
+     "I5"
+    ],
+    "tags2": [
+     "RON lei334,400.00/Yr."
+    ],
+    "tags3": [
+     "RON lei551,800.00/Yr."
+    ],
+    "tags4": [
+     "Engineering"
+    ],
+    "tags5": [
+     "Yes"
+    ],
+    "tags6": [
+     "RO"
+    ],
+    "tags7": [
+     "All (default setting)"
+    ],
+    "promotion_value": 0,
+    "employment_type": "FULL_TIME",
+    "qualifications": "10+ years of experience in SaaS, distributed systems, or site reliability engineering Programming skills in Go, Java, or Python Deep experience with observability tools such as Prometheus, Grafana, and OpenTelemetry Hands-on experience with Kubernetes, containerisation, and multi-cloud platforms (AWS, GCP, Azure, or OCI) Strong understanding of Linux systems, networking, and cloud-native architectures Proven ability to design automation, improve system reliability, and apply AI or machine learning to operational workflows",
+    "hiring_organization": "Avalara",
+    "hiring_organization_logo": "https://avalara.icims.com/icims2/servlet/icims2?module=AppInert&action=download&id=51&hashed=-193715",
+    "responsibilities": "Own and evolve the reliability strategy for distributed SaaS systems across multi-cloud platforms Design and implement AI-driven operations, including predictive monitoring, anomaly detection, and automated root cause analysis Build and scale observability solutions using tools such as Prometheus, Grafana, and OpenTelemetry Create self-healing systems and automation frameworks that reduce manual operational work Improve deployment practices using feature flags, progressive delivery, and safe rollout strategies Ensure reliability and performance of CI/CD pipelines and infrastructure as code environments Strengthen system availability, scalability, and fault tolerance across Kubernetes-based platforms Lead incident response, improve recovery times, and implement lasting fixes through post-incident reviews Integrate AI-driven workflows into incident detection, triage, and resolution to improve operational efficiency Mentor engineers and drive adoption of automation-first and AI-first reliability practices",
+    "posted_date": "2026-05-22T12:31:00+0000",
+    "apply_url": "https://careersemea-avalara.icims.com/jobs/16988/login",
+    "internal": false,
+    "external": false,
+    "searchable": true,
+    "applyable": true,
+    "li_easy_applyable": true,
+    "ats_code": "icims",
+    "isFrontLineAIJob": false,
+    "isApplyFlowJob": false,
+    "meta_data": {
+     "client_code": "avalara",
+     "googlejobs": {
+      "jobName": "projects/helpful-passage-853/jobs/137280140567552710",
+      "companyName": "projects/helpful-passage-853/companies/d9bc559a-919b-4490-8bbb-106e5b6bdba0",
+      "jobHash": "efa37bf6adf9389fa6bcecb9bf520cfb",
+      "derivedInfo": {
+       "jobCategories": [
+        "COMPUTER_AND_IT"
+       ],
+       "locations": [
+        {
+         "latLng": {
+          "latitude": 45.943161,
+          "longitude": 24.96676
+         },
+         "locationType": "COUNTRY",
+         "postalAddress": {
+          "addressLines": [
+           "Romania"
+          ],
+          "administrativeArea": "",
+          "languageCode": "",
+          "locality": "",
+          "organization": "",
+          "postalCode": "",
+          "recipients": [],
+          "regionCode": "RO",
+          "revision": 0,
+          "sortingCode": "",
+          "sublocality": ""
+         },
+         "radiusInMiles": 0.1745124729928209
+        }
+       ]
+      },
+      "jobSummary": "Own and evolve the reliability strategy for distributed SaaS systems across multi-cloud platforms Design and implement AI-driven operations, including predictive monitoring, anomaly detection, and automated root cause analysis Build and scale observability solutions using tools such as Prometheus, Grafana, and OpenTelemetry Create self-healing systems and automation frameworks that reduce manual operational work Improve deployment practices using feature flags, progressive delivery, and safe rollout strategies Ensure reliability and performance of CI/CD pipelines and infrastructure as code environments Strengthen system availability, scalability, and fault tolerance across Kubernetes-based platforms Lead incident response, improve recovery times, and implement lasting fixes through post-incident reviews Integrate AI-driven workflows into incident detection, triage, and resolution to improve operational efficiency Mentor engineers and drive adoption of automation-first and AI-first reliability practices",
+      "jobTitleSnippet": "",
+      "searchTextSnippet": ""
+     },
+     "icims": {
+      "config_keys": {
+       "ccc.attract.portal.url": "https://careers.avalara.com",
+       "icims.config.web.indeed.easy.apply": "0",
+       "icims.external.xml.feeds": "icims.indeed.xml.enabled,icims.resume-library.xml.enabled,icims.direct-employers.xml.enabled,icims.monster.xml.enabled,icims.adzuna.xml.enabled,icims.careerbuilder.xml.enabled,icims.ziprecruiter.xml.enabled,icims.craigslist.xml.enabled,icims.itjobscafe.xml.enabled,icims.recruitnet.xml.enabled,icims.upward.xml.enabled,icims.jobbio.xml.enabled,icims.propellum.xml.enabled,icims.snagajob.xml.enabled,icims.inhersight.xml.enabled,icims.pallet-labs.xml.enabled,icims.qkly.xml.enabled,icims.cv-library.xml.enabled,icims.linkedin.xml.enabled,icims.zippia.xml.enabled,icims.puck.xml.enabled,icims.offerup.xml.enabled,icims.jobted.xml.enabled,icims.edtech.xml.enabled,icims.jobgether.xml.enabled,icims.referio.xml.enabled,icims.careerjet.xml.enabled,icims.advantageai.xml.enabled,icims.unpostedjobs.xml.enabled,icims.allyenergy.xml.enabled,icims.stealthstartup.xml.enabled,icims.hiringcafe.xml.enabled,icims.retailappointment.xml.enabled,icims.jobget.xml.enabled,icims.hirebase.xml.enabled,icims.shaker.xml.enabled,icims.tariangroup.xml.enabled,icims.flatworld.xml.enabled,icims.nexxt.xml.enabled,icims.intelycare.xml.enabled,icims.calibersourcing.xml.enabled,icims.almazlabs.xml.enabled,icims.dentalpost.xml.enabled,icims.nejoflexco.xml.enabled,icims.skillsire.xml.enabled,icims.handshake.xml.enabled,icims.hackajob.xml.enabled,icims.jooobs.xml.enabled,icims.openai.xml.enabled",
+       "jobposting.external.company.name": "Avalara",
+       "portal.id": "160"
+      },
+      "date_updated": "2026-09-17T05:36:35Z",
+      "jps_is_public": true,
+      "primary_posted_site_object": {
+       "datePosted": "2026-05-22T12:31:00+0000",
+       "site": "careersemea-avalara",
+       "siteId": "108cce14-b7d1-4099-82e1-7aab70aa6bb6"
+      },
+      "revision_int": 11,
+      "uuid": "1c289b37-07e8-43ae-9a08-3c885d671337"
+     },
+     "import_id": "7346f746-e9c0-42af-a4cc-f9393644dee1",
+     "import_source": "ImporterService",
+     "redirectOnApply": true,
+     "canonical_url": "https://careers.avalara.com/jobs/16988?lang=en-us",
+     "last_mod": "2026-09-17T05:36:43+0000",
+     "gdpr": true
+    },
+    "update_date": "2026-09-17T05:36:43+0000",
+    "create_date": "2026-05-12T19:05:12+0000",
+    "category": [
+     " Engineering"
+    ],
+    "full_location": "Romania",
+    "short_location": "Romania",
+    "multipleLocations": false
+   }
+  }
+ ],
+ "locations": [
+  "India"
+ ],
+ "totalCount": 120,
+ "request_id": false,
+ "meta_data": {
+  "ResponseMetadata": {
+   "requestId": "56960ed9-af2a-4802-a2ff-c183903c8051:APAb7ISCtLxyx7wFhR3UBqXxJ0BW+SoqNA=="
+  }
+ },
+ "count": 113,
+ "languageCounts": {
+  "en-us": {
+   "displayName": "North America (English)",
+   "count": 113
+  },
+  "pt-br": {
+   "displayName": "Brasil (Português)",
+   "count": 7
+  }
+ },
+ "filter": {
+  "facetList": {
+   "tags5": [
+    {
+     "term": "No",
+     "count": 12
+    },
+    {
+     "term": "Yes",
+     "count": 98
+    }
+   ],
+   "tags6": [
+    {
+     "term": "BR",
+     "count": 7
+    },
+    {
+     "term": "DE",
+     "count": 1
+    },
+    {
+     "term": "GB",
+     "count": 5
+    },
+    {
+     "term": "IN",
+     "count": 37
+    },
+    {
+     "term": "RO",
+     "count": 3
+    },
+    {
+     "term": "TR",
+     "count": 1
+    },
+    {
+     "term": "US",
+     "count": 66
+    }
+   ],
+   "tags7": [
+    {
+     "term": "All (default setting)",
+     "count": 98
+    },
+    {
+     "term": "Customer Account Managers",
+     "count": 3
+    },
+    {
+     "term": "Customer Excellence",
+     "count": 1
+    },
+    {
+     "term": "Global Support",
+     "count": 1
+    },
+    {
+     "term": "Sales Development",
+     "count": 5
+    },
+    {
+     "term": "Sales Executives (Outside Sales)",
+     "count": 6
+    },
+    {
+     "term": "Software Engineering",
+     "count": 4
+    },
+    {
+     "term": "Tax Analysts",
+     "count": 1
+    },
+    {
+     "term": "Technical Program Management",
+     "count": 1
+    }
+   ]
+  },
+  "displayLimit": 10,
+  "brands": {
+   "all": [],
+   "shortlist": []
+  },
+  "categories": {
+   "all": [
+    {
+     "category": "Accounting / Finance",
+     "numJobs": 4
+    },
+    {
+     "category": "Business Development",
+     "numJobs": 1
+    },
+    {
+     "category": "Business Operations",
+     "numJobs": 1
+    },
+    {
+     "category": "Customer Account Management",
+     "numJobs": 1
+    },
+    {
+     "category": "Customer Experience",
+     "numJobs": 4
+    },
+    {
+     "category": "Customer Service and Support",
+     "numJobs": 2
+    },
+    {
+     "category": "Desenvolvimento de Software",
+     "numJobs": 5
+    },
+    {
+     "category": "Engineering",
+     "numJobs": 43
+    },
+    {
+     "category": "Gestão de Produtos",
+     "numJobs": 1
+    },
+    {
+     "category": "Information Technology",
+     "numJobs": 15
+    },
+    {
+     "category": "Marketing",
+     "numJobs": 4
+    },
+    {
+     "category": "People and Culture",
+     "numJobs": 3
+    },
+    {
+     "category": "Product Management",
+     "numJobs": 6
+    },
+    {
+     "category": "Professional Services",
+     "numJobs": 1
+    },
+    {
+     "category": "Sales",
+     "numJobs": 24
+    },
+    {
+     "category": "Tax Research and Technology",
+     "numJobs": 3
+    },
+    {
+     "category": "Vendas",
+     "numJobs": 1
+    },
+    {
+     "category": "Workplace Experience",
+     "numJobs": 1
+    }
+   ],
+   "shortlist": [
+    {
+     "category": "Accounting / Finance",
+     "numJobs": 4
+    },
+    {
+     "category": "Business Development",
+     "numJobs": 1
+    },
+    {
+     "category": "Business Operations",
+     "numJobs": 1
+    },
+    {
+     "category": "Customer Account Management",
+     "numJobs": 1
+    },
+    {
+     "category": "Customer Experience",
+     "numJobs": 4
+    },
+    {
+     "category": "Customer Service and Support",
+     "numJobs": 2
+    },
+    {
+     "category": "Desenvolvimento de Software",
+     "numJobs": 5
+    },
+    {
+     "category": "Engineering",
+     "numJobs": 43
+    },
+    {
+     "category": "Gestão de Produtos",
+     "numJobs": 1
+    },
+    {
+     "category": "Information Technology",
+     "numJobs": 15
+    },
+    {
+     "category": "Marketing",
+     "numJobs": 4
+    },
+    {
+     "category": "People and Culture",
+     "numJobs": 3
+    },
+    {
+     "category": "Product Management",
+     "numJobs": 6
+    },
+    {
+     "category": "Professional Services",
+     "numJobs": 1
+    },
+    {
+     "category": "Sales",
+     "numJobs": 24
+    },
+    {
+     "category": "Tax Research and Technology",
+     "numJobs": 3
+    },
+    {
+     "category": "Vendas",
+     "numJobs": 1
+    },
+    {
+     "category": "Workplace Experience",
+     "numJobs": 1
+    }
+   ]
+  },
+  "locations": {
+   "all": [
+    {
+     "city": "Brighton",
+     "state": "East Sussex",
+     "country": "United Kingdom",
+     "count": 1
+    },
+    {
+     "city": "Durham",
+     "state": "North Carolina",
+     "country": "United States",
+     "count": 3
+    },
+    {
+     "city": "Kultur Mahallesi Ataturk Caddesi",
+     "state": "İzmir",
+     "country": "Turkey",
+     "count": 1
+    },
+    {
+     "city": "London",
+     "state": null,
+     "country": "United Kingdom",
+     "count": 2
+    },
+    {
+     "city": "Pune",
+     "state": null,
+     "country": "India",
+     "count": 26
+    },
+    {
+     "city": null,
+     "state": null,
+     "country": "Brazil",
+     "count": 7
+    },
+    {
+     "city": null,
+     "state": null,
+     "country": "Germany",
+     "count": 1
+    },
+    {
+     "city": null,
+     "state": null,
+     "country": "India",
+     "count": 11
+    },
+    {
+     "city": null,
+     "state": null,
+     "country": "Romania",
+     "count": 3
+    },
+    {
+     "city": null,
+     "state": null,
+     "country": "United Kingdom",
+     "count": 2
+    },
+    {
+     "city": null,
+     "state": null,
+     "country": "United States",
+     "count": 63
+    }
+   ],
+   "shortlist": [
+    {
+     "city": "Brighton",
+     "state": "East Sussex",
+     "country": "United Kingdom",
+     "count": 1
+    },
+    {
+     "city": "Durham",
+     "state": "North Carolina",
+     "country": "United States",
+     "count": 3
+    },
+    {
+     "city": "Kultur Mahallesi Ataturk Caddesi",
+     "state": "İzmir",
+     "country": "Turkey",
+     "count": 1
+    },
+    {
+     "city": "London",
+     "state": null,
+     "country": "United Kingdom",
+     "count": 2
+    },
+    {
+     "city": "Pune",
+     "state": null,
+     "country": "India",
+     "count": 26
+    },
+    {
+     "city": null,
+     "state": null,
+     "country": "Brazil",
+     "count": 7
+    },
+    {
+     "city": null,
+     "state": null,
+     "country": "Germany",
+     "count": 1
+    },
+    {
+     "city": null,
+     "state": null,
+     "country": "India",
+     "count": 11
+    },
+    {
+     "city": null,
+     "state": null,
+     "country": "Romania",
+     "count": 3
+    },
+    {
+     "city": null,
+     "state": null,
+     "country": "United Kingdom",
+     "count": 2
+    },
+    {
+     "city": null,
+     "state": null,
+     "country": "United States",
+     "count": 63
+    }
+   ]
+  },
+  "experienceLevels": {
+   "all": [],
+   "shortlist": []
+  }
+ }
+}

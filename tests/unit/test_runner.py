@@ -1,0 +1,260 @@
+"""Broad filter, health bookkeeping, failure isolation and the dry-run CLI (HANDOFF §5, §6, §13)."""
+
+from __future__ import annotations
+
+from collections.abc import Iterator
+from datetime import UTC, datetime, timedelta
+from pathlib import Path
+from typing import ClassVar
+
+import httpx
+import pytest
+import respx
+
+from tests.adapters.conftest import recorded
+from tests.unit.config.conftest import CONFIG_DIR
+from veyra.cli import main
+from veyra.clock import FixedClock
+from veyra.config import VeyraConfig, load_config
+from veyra.dedupe import select_new
+from veyra.health import empty, finalize, load_health, save_health
+from veyra.http import HttpClient
+from veyra.models import Completeness, DatePrecision, RawPosting
+from veyra.runner import health_footer, preview, run_sources
+from veyra.sources import broad_filter
+from veyra.sources.base import ProbeRequest, SourceAdapter, SourceError
+from veyra.sources.registry import build_adapters
+from veyra.store.jsonl_store import JobStore
+
+NOW = datetime(2026, 9, 24, 1, 47, tzinfo=UTC)
+JD = "Freshers welcome. Python, SQL, machine learning, pandas, numpy."
+
+
+@pytest.fixture(scope="module")
+def cfg() -> VeyraConfig:
+    return load_config(CONFIG_DIR)
+
+
+@pytest.fixture
+def http(cfg: VeyraConfig):
+    with HttpClient(cfg.sources.http, sleep=lambda s: None) as c:
+        yield c
+
+
+def raw(n: int = 1, **kw) -> RawPosting:
+    base = dict(
+        source="fake:acme", source_job_id=str(n), title="Machine Learning Engineer", company_name="Acme",
+        company_id=None, locations_raw=("Pune",), url=f"https://acme.example/jobs/{n}", apply_url=None,
+        description_text=JD, description_is_partial=False, published_at=NOW - timedelta(hours=3),
+        published_precision=DatePrecision.EXACT, posted_relative_text=None, salary_raw=None,
+        employment_type=None, remote_hint=None, requisition_id=None, retrieved_at=NOW,
+    )  # fmt: skip
+    base.update(kw)
+    return RawPosting(**base)
+
+
+class FakeAdapter(SourceAdapter):
+    kind = "fake"
+    completeness: ClassVar[Completeness] = Completeness.FULL
+
+    def __init__(self, http, postings=(), *, name: str = "acme", fail: Exception | None = None, budget=None):
+        super().__init__(None, None, http, FixedClock(NOW))  # type: ignore[arg-type]
+        self._postings, self._name, self._fail = list(postings), name, fail
+        self.enrich_budget, self.enriched = budget, []  # type: ignore[misc]
+
+    @property
+    def name(self) -> str:
+        return f"fake:{self._name}"
+
+    def probe_requests(self) -> list[ProbeRequest]:
+        return []
+
+    def list_postings(self) -> Iterator[RawPosting]:
+        if self._fail:
+            raise self._fail
+        yield from self._postings
+
+    def enrich(self, p: RawPosting) -> RawPosting:
+        self.enriched.append(p.source_job_id)
+        if p.source_job_id == "boom":
+            raise RuntimeError("detail page 500")
+        return p
+
+
+# ── broad filter ──────────────────────────────────────────────────────────────
+
+
+@pytest.mark.parametrize(
+    ("locations", "title", "keep"),
+    [
+        (("Pune",), "Machine Learning Engineer", True),
+        (("Remote - India",), "Python Developer", True),
+        (("Remote",), "Data Analyst", True),  # unscoped remote
+        ((), "Software Engineer", True),  # unknown location
+        (("Sydney",), "Software Engineer", True),  # unrecognised place = unknown, not foreign
+        (("New York, United States",), "Machine Learning Engineer", False),
+        (("Austin, TX", "Pune, India"), "Machine Learning Engineer", True),
+        (("Pune",), "Account Executive", False),  # no role tier
+        (("Pune",), "Associate Engineer", True),  # ambiguous tier counts
+    ],
+)
+def test_broad_filter(cfg: VeyraConfig, locations, title, keep) -> None:
+    assert broad_filter.passes(raw(locations_raw=locations, title=title), cfg) is keep
+
+
+# ── health ────────────────────────────────────────────────────────────────────
+
+
+def test_health_history_and_warn_zero() -> None:
+    prev = None
+    for retrieved in (10, 12, 9):
+        h = empty("x")
+        h.retrieved = retrieved
+        prev = finalize(h, prev, now=NOW)
+    assert (prev.status, prev.recent_retrieved, prev.last_success_at) == ("ok", [10, 12, 9], NOW)
+
+    zero = finalize(empty("x"), prev, now=NOW)
+    assert zero.status == "warn_zero" and zero.recent_retrieved == [10, 12, 9, 0]
+
+    failed = empty("x")
+    failed.status = "failed"
+    f1 = finalize(failed, zero, now=NOW + timedelta(days=1))
+    f2 = finalize(failed, f1, now=NOW + timedelta(days=2))
+    assert (f2.consecutive_failures, f2.last_success_at, f2.recent_retrieved) == (2, NOW, [10, 12, 9, 0])
+    assert finalize(empty("x"), None, now=NOW).status == "ok"  # no history → no anomaly
+
+
+def test_recent_retrieved_keeps_last_7() -> None:
+    prev = None
+    for n in range(10):
+        h = empty("x")
+        h.retrieved = n
+        prev = finalize(h, prev, now=NOW)
+    assert prev.recent_retrieved == [3, 4, 5, 6, 7, 8, 9]
+
+
+def test_health_round_trip(tmp_path: Path) -> None:
+    h = finalize(empty("greenhouse:pubmatic"), None, now=NOW)
+    save_health(tmp_path, {h.source: h})
+    assert load_health(tmp_path) == {h.source: h}
+    assert load_health(tmp_path / "missing") == {}
+
+
+# ── runner: isolation, partial, budget, closures ──────────────────────────────
+
+
+def test_failing_adapter_does_not_stop_the_run(cfg: VeyraConfig, http) -> None:
+    good = FakeAdapter(http, [raw(1)], name="good")
+    bad = FakeAdapter(http, fail=SourceError("GET https://x.example/jobs: HTTP 503"), name="bad")
+    crash = FakeAdapter(http, fail=KeyError("jobs"), name="crash")
+    prev_bad = finalize(empty("fake:bad"), None, now=NOW - timedelta(days=1))
+    prev_bad.status, prev_bad.consecutive_failures = "failed", 1
+
+    store = JobStore()
+    report = run_sources(
+        [bad, good, crash], store, cfg, clock=FixedClock(NOW), previous_health={"fake:bad": prev_bad}
+    )
+    health = {h.source: h for h in report.health}
+    assert health["fake:good"].status == "ok" and health["fake:good"].new == 1
+    assert (health["fake:bad"].status, health["fake:bad"].consecutive_failures) == ("failed", 2)
+    assert health["fake:crash"].status == "failed" and "KeyError" in health["fake:crash"].last_error
+    assert len(store) == 1
+
+    text = preview(report, select_new(store), store, cfg, now=NOW)
+    assert "Machine Learning Engineer — Acme — Pune" in text
+    assert "⚠ fake:bad failed 2× (SourceError: GET https://x.example/jobs: HTTP 503)" in text
+    assert "Sources 1/3 OK" in text
+
+
+def test_counts_filter_enrich_budget_and_partial(cfg: VeyraConfig, http) -> None:
+    postings = [raw(1), raw(2, source_job_id="boom"), raw(3, title="Account Executive"),
+                raw(4, locations_raw=("London, United Kingdom",)), raw(5)]  # fmt: skip
+    adapter = FakeAdapter(http, postings, budget=2)
+    report = run_sources([adapter], JobStore(), cfg, clock=FixedClock(NOW))
+    (h,) = report.health
+    assert (h.retrieved, h.passed_broad_filter, h.enriched, h.eligible, h.new) == (5, 3, 2, 3, 3)
+    assert adapter.enriched == ["1", "boom"]  # budget 2; the failed detail fetch keeps the list posting
+    assert h.status == "partial" and report.notes["fake:acme"]
+    assert "⚠ fake:acme partial" in health_footer(report.health)
+
+
+def test_closures_only_from_full_ok_sources(cfg: VeyraConfig, http) -> None:
+    store = JobStore()
+    run_sources([FakeAdapter(http, [raw(1), raw(2)])], store, cfg, clock=FixedClock(NOW))
+    gone = next(r for r in store if r.sources[0].source_job_id == "2")
+
+    class SearchAdapter(FakeAdapter):
+        completeness = Completeness.SEARCH
+
+    for day in range(1, 4):  # a search-mode source never implies closure
+        run_sources([SearchAdapter(http, [raw(1)])], store, cfg, clock=FixedClock(NOW + timedelta(days=day)))
+    assert gone.missing_full_runs == 0
+
+    failing = FakeAdapter(http, fail=SourceError("down"))
+    run_sources([failing], store, cfg, clock=FixedClock(NOW + timedelta(days=4)))
+    assert gone.missing_full_runs == 0
+
+    for day in range(5, 8):
+        run_sources([FakeAdapter(http, [raw(1)])], store, cfg, clock=FixedClock(NOW + timedelta(days=day)))
+    assert gone.status == "closed_suspected"
+
+
+def test_registry_filters_and_rejects_unknown(cfg: VeyraConfig, http) -> None:
+    clock = FixedClock(NOW)
+    names = [a.name for a in build_adapters(cfg, http, clock, only=["greenhouse", "lever", "jibe"])]
+    assert names == [
+        "greenhouse:pubmatic",
+        "greenhouse:druva",
+        "jibe:zs",
+        "jibe:avalara",
+        "lever:mindtickle",
+    ] or sorted(names) == sorted(
+        ["greenhouse:pubmatic", "greenhouse:druva", "jibe:zs", "jibe:avalara", "lever:mindtickle"]
+    )
+    assert [a.name for a in build_adapters(cfg, http, clock, only=["jibe:zs"])] == ["jibe:zs"]
+    with pytest.raises(ValueError, match="workday"):
+        build_adapters(cfg, http, clock, only=["workday"])  # not implemented until M5
+
+
+# ── acceptance: veyra run --dry-run --sources greenhouse,lever,jibe ───────────
+
+
+def _mock_all_sources() -> None:
+    respx.get("https://boards-api.greenhouse.io/v1/boards/pubmatic/jobs").respond(
+        json=recorded("greenhouse", "pubmatic_jobs")
+    )
+    respx.get("https://boards-api.greenhouse.io/v1/boards/druva/jobs").respond(
+        json=recorded("greenhouse", "druva_jobs")
+    )
+    respx.get("https://api.lever.co/v0/postings/mindtickle").respond(
+        json=recorded("lever", "mindtickle_postings")
+    )
+    for host, stem in (("jobs.zs.com", "zs"), ("careers.avalara.com", "avalara")):
+        pages = {"Pune": recorded("jibe", f"{stem}_pune_p1"), "India": recorded("jibe", f"{stem}_india_p1")}
+
+        def handler(request: httpx.Request, pages=pages) -> httpx.Response:
+            body = dict(pages[request.url.params["location"]])
+            body["totalCount"] = len(body["jobs"])
+            return httpx.Response(200, json=body if request.url.params["page"] == "1" else {"jobs": []})
+
+        respx.get(f"https://{host}/api/jobs").mock(side_effect=handler)
+
+
+@respx.mock
+def test_cli_dry_run_prints_a_digest_and_writes_nothing(tmp_path: Path, capsys, monkeypatch) -> None:
+    monkeypatch.setattr("veyra.http.time.sleep", lambda s: None)
+    _mock_all_sources()
+    state = tmp_path / "state"
+    code = main(["--config-dir", str(CONFIG_DIR), "run", "--dry-run", "--sources", "greenhouse,lever,jibe",
+                 "--state-dir", str(state)])  # fmt: skip
+    out = capsys.readouterr().out
+    assert code == 0
+    assert out.startswith("Veyra · Morning Radar (dry run)")
+    assert "Sources 5/5 OK" in out
+    assert "Apply: https://" in out
+    assert not state.exists()  # a dry run never writes state
+
+
+def test_cli_run_without_dry_run_is_not_available_yet(capsys) -> None:
+    assert main(["--config-dir", str(CONFIG_DIR), "run"]) == 2
+    assert "--dry-run" in capsys.readouterr().err

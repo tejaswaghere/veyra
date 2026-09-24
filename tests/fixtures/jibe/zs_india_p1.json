@@ -1,0 +1,1326 @@
+{
+ "jobs": [
+  {
+   "data": {
+    "slug": "64800",
+    "language": "en-us",
+    "languages": [
+     "en-us"
+    ],
+    "req_id": "64800",
+    "title": "Business Technology Solutions Associate Consultant - AI Engineering",
+    "description": "ZS is a place where passion changes lives. As a management consulting and technology firm focused on improving life and how we live it, we transform ideas into impact by bringing together data, science, technology and human ingenuity to deliver better outcomes for all. Here you’ll work side-by-side with a powerful collective of thinkers and experts shaping life-changing solutions for patients, caregivers and consumers, worldwide. ZSers drive impact by bringing a client-first mentality to each and every engagement. We partner collaboratively with our clients to develop custom solutions and technology products that create value and deliver company results across critical areas of their business. Bring your curiosity for learning, bold ideas, courage and passion to drive life-changing impact to ZS. Technology Group ZS's Scaled AI practice is part of ZS's rich and advanced AI ecosystem, in the Associate Consultant role, focused on creating continuous business value for clients using a range of innovative machine learning, deep learning, and engineering capabilities. Being part of Scaled AI practice allows you to collaborate with data scientists to create state-of-the-art AI models, create and use cutting-edge ML platforms, create and deploy advanced ML pipelines and manage the complete ML lifecycle. What you’ll do: Collaborate with client facing teams to understand solution context and contribute in technical requirement gathering and analysis Design and implement technical featu",
+    "location_name": "Bengaluru",
+    "street_address": "2nd Floor, MFAR\nManyata Tech Park, 10th Cross Road",
+    "city": "Bengaluru",
+    "state": "Karnataka",
+    "country": "India",
+    "country_code": "IN",
+    "postal_code": "560045",
+    "location_type": "LAT_LNG",
+    "latitude": 13.0449161,
+    "longitude": 77.6217063,
+    "additional_locations": [
+     {
+      "location_name": "Gurugram",
+      "street_address": "Tower A4, DLF World Tech Park\nSector-30, NH-8",
+      "city": "Gurgaon",
+      "state": "Haryana",
+      "country": "India",
+      "country_code": "IN",
+      "postal_code": "122002",
+      "latitude": 28.4647167,
+      "longitude": 77.0554772
+     },
+     {
+      "location_name": "Pune",
+      "street_address": "World Trade Center,\nTower 3, Kharadi",
+      "city": "Pune",
+      "state": "Maharashtra",
+      "country": "India",
+      "country_code": "IN",
+      "postal_code": "411014",
+      "latitude": 18.551502,
+      "longitude": 73.9480024
+     }
+    ],
+    "categories": [
+     {
+      "name": "Business Technology Solutions"
+     }
+    ],
+    "tags": [
+     "Business Technology Solutions"
+    ],
+    "tags1": [
+     "Experienced"
+    ],
+    "tags2": [
+     "Technology"
+    ],
+    "tags3": [
+     "Business Technology Solutions"
+    ],
+    "tags4": [
+     "Technology"
+    ],
+    "tags7": [
+     "IN-KA-Bengaluru"
+    ],
+    "tags8": [
+     "560045"
+    ],
+    "promotion_value": 0,
+    "employment_type": "FULL_TIME",
+    "qualifications": "How you’ll grow: Cross-functional skills development & custom learning pathways Milestone training programs aligned to career progression opportunities Internal mobility paths that empower growth via s-curves, individual contribution and role expansions Perks & Benefits: At ZS, your growth matters. We offer a comprehensive total rewards package that supports your health and well‑being, financial future, time away, and professional development. With robust skills‑building programs, multiple career progression paths, internal mobility, and a deeply collaborative culture, you’ll have the opportunity to do meaningful work, expand your capabilities, and thrive as part of a global community. For details on total rewards in India, visit ZS India office locations | Where we work | ZS. Hybrid working model: We are committed to giving our employees a flexible and connected way of working. A flexible and connected ZS allows us to combine work from home and on-site presence at clients/ZS offices for the majority of our week. The magic of ZS culture and innovation thrives in both planned and spontaneous face-to-face connections. Travel: Travel is a requirement at ZS for client facing ZSers; business needs of your project and client are the priority. While some projects may be local, all client-facing ZSers should be prepared to travel as needed. Travel provides opportunities to strengthen client relationships, gain diverse experiences, and enhance professional growth by working in differe",
+    "hiring_organization": "ZS",
+    "hiring_organization_logo": "https://www.zs.com/content/dam/images/logos/ZS_Logo_RGB@4x.png",
+    "responsibilities": "Technology Group ZS's Scaled AI practice is part of ZS's rich and advanced AI ecosystem, in the Associate Consultant role, focused on creating continuous business value for clients using a range of innovative machine learning, deep learning, and engineering capabilities. Being part of Scaled AI practice allows you to collaborate with data scientists to create state-of-the-art AI models, create and use cutting-edge ML platforms, create and deploy advanced ML pipelines and manage the complete ML lifecycle. What you’ll do: Collaborate with client facing teams to understand solution context and contribute in technical requirement gathering and analysis Design and implement technical features leveraging best practices for technology stack being used Work with technical architects on the team to validate design and implementation approach Write production-ready code that is easily testable, understood by other developers and accounts for edge cases and errors Ensure highest quality of deliverables by following architecture/design guidelines, coding best practices, periodic design/code reviews Write unit tests as well as higher level tests to handle expected edge cases and errors gracefully, as well as happy paths Uses bug tracking, code review, version control and other tools to organize and deliver work Participate in scrum calls and agile ceremonies, and effectively communicate work progress, issues and dependencies Consistently contribute in researching & evaluating latest techn",
+    "posted_date": "2026-09-08T06:44:00+0000",
+    "apply_url": "https://incareers-zs.icims.com/jobs/64800/login",
+    "internal": false,
+    "external": false,
+    "searchable": true,
+    "applyable": true,
+    "li_easy_applyable": true,
+    "ats_code": "icims",
+    "isFrontLineAIJob": false,
+    "isApplyFlowJob": false,
+    "meta_data": {
+     "client_code": "zs",
+     "googlejobs": {
+      "jobName": "projects/helpful-passage-853/jobs/97486435983991494",
+      "companyName": "projects/helpful-passage-853/companies/743139b0-d89f-402d-a5d1-93a136074639",
+      "jobHash": "f52cdcb934c116c623099840de2e7a80",
+      "derivedInfo": {
+       "jobCategories": [
+        "COMPUTER_AND_IT",
+        "BUSINESS_OPERATIONS"
+       ],
+       "locations": [
+        {
+         "latLng": {
+          "latitude": 13.0449161,
+          "longitude": 77.6217063
+         },
+         "locationType": "SUB_LOCALITY_2",
+         "postalAddress": {
+          "addressLines": [
+           "Manyata Tech Park 1 Canteen, MS Ramaiah North City, Manayata Tech Park, Nagavara, Bengaluru, Karnataka 560045, India"
+          ],
+          "administrativeArea": "KA",
+          "languageCode": "",
+          "locality": "Bengaluru",
+          "organization": "",
+          "postalCode": "560045",
+          "recipients": [],
+          "regionCode": "IN",
+          "revision": 0,
+          "sortingCode": "",
+          "sublocality": "Nagavara"
+         },
+         "radiusInMiles": 9.887148853957084e-05
+        },
+        {
+         "latLng": {
+          "latitude": 28.4647167,
+          "longitude": 77.0554772
+         },
+         "locationType": "STREET_ADDRESS",
+         "postalAddress": {
+          "addressLines": [
+           "DLF, World Tech Park, near Boys PG, behind DLF Star Mall, IT Sez, Sector 30, Gurugram, Haryana 122001, India"
+          ],
+          "administrativeArea": "HR",
+          "languageCode": "",
+          "locality": "Gurugram",
+          "organization": "",
+          "postalCode": "122001",
+          "recipients": [],
+          "regionCode": "IN",
+          "revision": 0,
+          "sortingCode": "",
+          "sublocality": "Sector 30"
+         },
+         "radiusInMiles": 7.706794204379017e-05
+        },
+        {
+         "latLng": {
+          "latitude": 18.551502,
+          "longitude": 73.9480024
+         },
+         "locationType": "SUB_LOCALITY_2",
+         "postalAddress": {
+          "addressLines": [
+           "World Trade Center Tower-3, EON Free Zone, Kharadi, Pune, Maharashtra 411014, India"
+          ],
+          "administrativeArea": "MH",
+          "languageCode": "",
+          "locality": "Pune",
+          "organization": "",
+          "postalCode": "411014",
+          "recipients": [],
+          "regionCode": "IN",
+          "revision": 0,
+          "sortingCode": "",
+          "sublocality": "Kharadi"
+         },
+         "radiusInMiles": 9.372311884930955e-05
+        }
+       ]
+      },
+      "jobSummary": "Technology Group ZS's Scaled AI practice is part of ZS's rich and advanced AI ecosystem, in the Associate Consultant role, focused on creating continuous business value for clients using a range of innovative machine learning, deep learning, and engineering capabilities. Being part of Scaled AI practice allows you to collaborate with data scientists to create state-of-the-art AI models, create and use cutting-edge ML platforms, create and deploy advanced ML pipelines and manage the complete ML lifecycle. What you’ll do: Collaborate with client facing teams to understand solution context and contribute in technical requirement gathering and analysis Design and implement technical features leveraging best practices for technology stack being used Work with technical architects on the team to validate design and implementation approach Write production-ready code that is easily testable, understood by other developers and accounts for edge cases and errors Ensure highest quality of deliverables by following architecture/design guidelines, coding best practices, periodic design/code reviews Write unit tests as well as higher level tests to handle expected edge cases and errors gracefully, as well as happy paths Uses bug tracking, code review, version control and other tools to organize and deliver work Participate in scrum calls and agile ceremonies, and effectively communicate work progress, issues and dependencies Consistently contribute in researching & evaluating latest technologies through rapid learning, conducting proof-of-concepts and creating prototype solutions What you’ll bring 3+ years of relevant hands-on experience. CS foundation is must Strong command over distributed computing framework like Spark (preferred) or others. Strong analytical / problems solving Ability to quickly learn and become hands on new technology and be innovative in creating solutions Strong in at least one of the Programming languages - Python or Java, Scala, etc. and Programming basics - Data Structures Hands on experience in building modules for data management solutions such as data pipeline, orchestration, ingestion patterns (batch, real time) Experience in designing and implementation of solution on distributed computing and cloud services platform (but not limited to) - AWS, Azure, GCP Good understanding of RDBMS, with some exp on ETL is preferred Fluency in English Client-first mentality Intense work ethic Collaborative spirit and problem-solving approach Additional Skills: Understanding of DevOps, CI / CD, data security, experience in designing on cloud platform AWS Solutions Architect certification with understanding of broader AWS stack Knowledge of data modeling and data warehouse concepts Willingness to travel to other global offices as needed to work with client or other internal project teams",
+      "jobTitleSnippet": "",
+      "searchTextSnippet": ""
+     },
+     "icims": {
+      "config_keys": {
+       "ccc.attract.portal.url": "https://jobs.zs.com",
+       "icims.config.web.indeed.easy.apply": "0",
+       "icims.external.xml.feeds": "icims.appcast.xml.enabled,icims.careerbuilder.xml.enabled,icims.craigslist.xml.enabled,icims.direct-employers.xml.enabled,icims.indeed.xml.enabled,icims.inhersight.xml.enabled,icims.itjobscafe.xml.enabled,icims.jobbio.xml.enabled,icims.monster.xml.enabled,icims.powertofly.xml.enabled,icims.propellum.xml.enabled,icims.recruitnet.xml.enabled,icims.resume-library.xml.enabled,icims.snagajob.xml.enabled,icims.upward.xml.enabled,icims.ziprecruiter.xml.enabled,icims.nexxt.xml.enabled",
+       "jobposting.external.company.name": "ZS",
+       "portal.id": "178"
+      },
+      "date_updated": "2026-09-24T07:12:04Z",
+      "jps_is_public": true,
+      "primary_posted_site_object": {
+       "datePosted": "2026-09-08T06:44:00+0000",
+       "site": "incareers-zs",
+       "siteId": "d3fa363b-af39-4105-a9cd-78014198fbae",
+       "siteType": "ATTRACT",
+       "tenantId": "11541"
+      },
+      "revision_int": 8,
+      "uuid": "4f8278d2-b871-4ffa-9200-73c8d4a00e13"
+     },
+     "import_id": "d7809f7e-5ed5-4f82-b665-36a303f87a10",
+     "import_source": "ImporterService",
+     "redirectOnApply": true,
+     "canonical_url": "https://jobs.zs.com/jobs/64800?lang=en-us",
+     "last_mod": "2026-09-24T07:34:17+0000",
+     "gdpr": false
+    },
+    "update_date": "2026-09-24T07:34:17+0000",
+    "create_date": "2026-09-08T06:44:42+0000",
+    "category": [
+     " Business Technology Solutions"
+    ],
+    "full_location": "Bengaluru, India; Gurgaon, India; Pune, India",
+    "short_location": "Bengaluru, India",
+    "multipleLocations": true
+   }
+  },
+  {
+   "data": {
+    "slug": "63373",
+    "language": "en-us",
+    "languages": [
+     "en-us"
+    ],
+    "req_id": "63373",
+    "title": "Senior Information Protection Analyst",
+    "description": "ZS is a place where passion changes lives. As a management consulting and technology firm focused on improving life and how we live it, we transform ideas into impact by bringing together data, science, technology and human ingenuity to deliver better outcomes for all. Here you’ll work side-by-side with a powerful collective of thinkers and experts shaping life-changing solutions for patients, caregivers and consumers, worldwide. ZSers drive impact by bringing a client-first mentality to each and every engagement. We partner collaboratively with our clients to develop custom solutions and technology products that create value and deliver company results across critical areas of their business. Bring your curiosity for learning, bold ideas, courage and passion to drive life-changing impact to ZS. Associate Consultant – Information Protection (Endpoint Security) The Senior Information Protection Analyst will be part of the ZS IT Information Security team in Pune. As a Senior Information Protection Analyst, you will be responsible for enhancing the organization's Data Security and Endpoint Security capabilities by designing, implementing and optimizing security platforms and controls. The ideal candidate will have strong hands-on expertise in endpoint security technologies and a good understanding of Data security solutions. You will work closely with cross-functional stakeholders to implement and enhance security capabilities while ensuring minimal impact on the end-user experi",
+    "location_name": "Pune",
+    "street_address": "World Trade Center,\nTower 3, Kharadi",
+    "city": "Pune",
+    "state": "Maharashtra",
+    "country": "India",
+    "country_code": "IN",
+    "postal_code": "411014",
+    "location_type": "LAT_LNG",
+    "latitude": 18.551502,
+    "longitude": 73.9480024,
+    "categories": [
+     {
+      "name": "Information Technology"
+     }
+    ],
+    "tags1": [
+     "Experienced"
+    ],
+    "tags2": [
+     "IT"
+    ],
+    "tags3": [
+     "Information Security"
+    ],
+    "tags4": [
+     "IT"
+    ],
+    "tags7": [
+     "IN-MH-Pune"
+    ],
+    "tags8": [
+     "411014"
+    ],
+    "promotion_value": 0,
+    "employment_type": "FULL_TIME",
+    "qualifications": "How you’ll grow: Cross-functional skills development & custom learning pathways Milestone training programs aligned to career progression opportunities Internal mobility paths that empower growth via s-curves, individual contribution and role expansions Perks & Benefits: At ZS, your growth matters. We offer a comprehensive total rewards package that supports your health and well‑being, financial future, time away, and professional development. With robust skills‑building programs, multiple career progression paths, internal mobility, and a deeply collaborative culture, you’ll have the opportunity to do meaningful work, expand your capabilities, and thrive as part of a global community. For details on total rewards in India, visit ZS India office locations | Where we work | ZS. Hybrid working model: We are committed to giving our employees a flexible and connected way of working. A flexible and connected ZS allows us to combine work from home and on-site presence at clients/ZS offices for the majority of our week. The magic of ZS culture and innovation thrives in both planned and spontaneous face-to-face connections. Travel: Travel is a requirement at ZS for client facing ZSers; business needs of your project and client are the priority. While some projects may be local, all client-facing ZSers should be prepared to travel as needed. Travel provides opportunities to strengthen client relationships, gain diverse experiences, and enhance professional growth by working in differe",
+    "hiring_organization": "ZS",
+    "hiring_organization_logo": "https://www.zs.com/content/dam/images/logos/ZS_Logo_RGB@4x.png",
+    "responsibilities": "Associate Consultant – Information Protection (Endpoint Security) The Senior Information Protection Analyst will be part of the ZS IT Information Security team in Pune. As a Senior Information Protection Analyst, you will be responsible for enhancing the organization's Data Security and Endpoint Security capabilities by designing, implementing and optimizing security platforms and controls. The ideal candidate will have strong hands-on expertise in endpoint security technologies and a good understanding of Data security solutions. You will work closely with cross-functional stakeholders to implement and enhance security capabilities while ensuring minimal impact on the end-user experience. Additionally, you will stay up to date with emerging technologies, security trends, and vendor capabilities, and recommend improvements to strengthen the security posture of ZS infrastructure and applications. What you'll do: Senior Information Protection Analyst in the Enterprise will… Manage and enhance below suite of capabilities across different environments Endpoint Detection and Response (EDR) – CrowdStrike Falcon, Microsoft Defender for Endpoint – endpoint threat detection, investigation, and response. Network Proxy Solutions – Zscaler Internet Access (ZIA) – secure internet access and web traffic control. Endpoint Privilege Management (EPM) – BeyondTrust – privileged access and least-privilege management. Data Protection – Data Loss Prevention (DLP), Cloud Access Security Broker (CA",
+    "posted_date": "2026-08-11T09:16:00+0000",
+    "apply_url": "https://incareers-zs.icims.com/jobs/63373/login",
+    "internal": false,
+    "external": false,
+    "searchable": true,
+    "applyable": true,
+    "li_easy_applyable": true,
+    "ats_code": "icims",
+    "isFrontLineAIJob": false,
+    "isApplyFlowJob": false,
+    "meta_data": {
+     "client_code": "zs",
+     "googlejobs": {
+      "jobName": "projects/helpful-passage-853/jobs/79244492254651078",
+      "companyName": "projects/helpful-passage-853/companies/743139b0-d89f-402d-a5d1-93a136074639",
+      "jobHash": "08fbbfab95aa0524ca58b98eb933092b",
+      "derivedInfo": {
+       "jobCategories": [
+        "COMPUTER_AND_IT"
+       ],
+       "locations": [
+        {
+         "latLng": {
+          "latitude": 18.551502,
+          "longitude": 73.9480024
+         },
+         "locationType": "SUB_LOCALITY_2",
+         "postalAddress": {
+          "addressLines": [
+           "World Trade Center Tower-3, EON Free Zone, Kharadi, Pune, Maharashtra 411014, India"
+          ],
+          "administrativeArea": "MH",
+          "languageCode": "",
+          "locality": "Pune",
+          "organization": "",
+          "postalCode": "411014",
+          "recipients": [],
+          "regionCode": "IN",
+          "revision": 0,
+          "sortingCode": "",
+          "sublocality": "Kharadi"
+         },
+         "radiusInMiles": 9.372311884930955e-05
+        }
+       ]
+      },
+      "jobSummary": "Associate Consultant – Information Protection (Endpoint Security) The Senior Information Protection Analyst will be part of the ZS IT Information Security team in Pune. As a Senior Information Protection Analyst, you will be responsible for enhancing the organization's Data Security and Endpoint Security capabilities by designing, implementing and optimizing security platforms and controls. The ideal candidate will have strong hands-on expertise in endpoint security technologies and a good understanding of Data security solutions. You will work closely with cross-functional stakeholders to implement and enhance security capabilities while ensuring minimal impact on the end-user experience. Additionally, you will stay up to date with emerging technologies, security trends, and vendor capabilities, and recommend improvements to strengthen the security posture of ZS infrastructure and applications. What you'll do: Senior Information Protection Analyst in the Enterprise will… Manage and enhance below suite of capabilities across different environments Endpoint Detection and Response (EDR) – CrowdStrike Falcon, Microsoft Defender for Endpoint – endpoint threat detection, investigation, and response. Network Proxy Solutions – Zscaler Internet Access (ZIA) – secure internet access and web traffic control. Endpoint Privilege Management (EPM) – BeyondTrust – privileged access and least-privilege management. Data Protection – Data Loss Prevention (DLP), Cloud Access Security Broker (CASB), and Insider Threat Management – Zscaler / Microsoft Purview. Data Lifecycle Management – BigID, Microsoft (MS) Purview, etc. – data discovery, classification, retention, and deletion. Strong knowledge of AI/ML, AI-driven automation, AI risk assessment, and Agentic AI, with an understanding of applying AI to security use cases and process automation. Evaluate and implement new endpoint security capabilities to improve the organization's security posture Drive endpoint hardening, application control, privilege management, and secure web access. Improve DLP detection logic, policy effectiveness, and data classification controls to reduce false positives. Perform product evaluations, proof of concepts (POCs), and technology assessments for new security solutions. Review vendor roadmaps and recommend new features, best practices, and platform improvements. Develop technical documentation, standards, and implementation guides for security platforms. Stay current with emerging threats, security technologies and industry best practices to continuously improve the organization's security posture. Scripting or automation skills using PowerShell, Python, or similar languages are a plus. What you’ll bring: Bachelor's degree in Information Security, Information Technology, Computer Science, or a related field. 3+ years of experience in Endpoint Security and Data Security Strong knowledge of industry-leading endpoint security concepts (EDR, Proxy, Data Loss Prevention, Data Classification) Hands-on with tools such as CrowdStrike, Microsoft Defender for Endpoint, Zscaler, BeyondTrust and Microsoft Purview Demonstrated experience in investigating and responding to security incidents Demonstrated experience in building and supporting endpoint and data protection processes to drive compliance Fluency in English Client-first mentality Intense work ethic Collaborative spirit and problem-solving approach",
+      "jobTitleSnippet": "",
+      "searchTextSnippet": ""
+     },
+     "icims": {
+      "config_keys": {
+       "ccc.attract.portal.url": "https://jobs.zs.com",
+       "icims.config.web.indeed.easy.apply": "0",
+       "icims.external.xml.feeds": "icims.appcast.xml.enabled,icims.careerbuilder.xml.enabled,icims.craigslist.xml.enabled,icims.direct-employers.xml.enabled,icims.indeed.xml.enabled,icims.inhersight.xml.enabled,icims.itjobscafe.xml.enabled,icims.jobbio.xml.enabled,icims.monster.xml.enabled,icims.powertofly.xml.enabled,icims.propellum.xml.enabled,icims.recruitnet.xml.enabled,icims.resume-library.xml.enabled,icims.snagajob.xml.enabled,icims.upward.xml.enabled,icims.ziprecruiter.xml.enabled,icims.nexxt.xml.enabled",
+       "jobposting.external.company.name": "ZS",
+       "portal.id": "178"
+      },
+      "date_updated": "2026-08-13T07:23:50Z",
+      "jps_is_public": true,
+      "primary_posted_site_object": {
+       "datePosted": "2026-08-11T09:16:00+0000",
+       "site": "incareers-zs",
+       "siteId": "d3fa363b-af39-4105-a9cd-78014198fbae",
+       "siteType": "ATTRACT",
+       "tenantId": "11541"
+      },
+      "revision_int": 2,
+      "uuid": "a1363dd0-fb94-4d27-8866-93ad4d172cf4"
+     },
+     "import_id": "947ab782-16b7-4569-bf7c-91dde9f32319",
+     "import_source": "ImporterService",
+     "redirectOnApply": true,
+     "canonical_url": "https://jobs.zs.com/jobs/63373?lang=en-us",
+     "last_mod": "2026-08-13T08:51:29+0000",
+     "gdpr": false
+    },
+    "update_date": "2026-08-13T08:51:29+0000",
+    "create_date": "2026-08-11T09:16:08+0000",
+    "category": [
+     " Information Technology"
+    ],
+    "full_location": "Pune, India",
+    "short_location": "Pune, India",
+    "multipleLocations": false
+   }
+  },
+  {
+   "data": {
+    "slug": "63304",
+    "language": "en-us",
+    "languages": [
+     "en-us"
+    ],
+    "req_id": "63304",
+    "title": "Application Security Analyst",
+    "description": "What You'll Do: The Application Security Analyst in Enterprise will report to the Application Security Lead Typical daily work will consist of independently performing manual application penetration tests on web, mobile, APIs, and microservices across production and pre-production environments under defined testing scopes. Conduct secure code reviews and assist in design-level security assessments in collaboration with development and DevSecOps teams. Identify, validate, and document application security vulnerabilities related to OWASP Top 10, SANS Top 25, misconfigurations, and common insecure coding or design patterns. Provide technical guidance to junior AppSec testers, review assessment outputs, validate findings, and support skill development through peer reviews and knowledge sharing. Utilize industry-standard tools such as Burp Suite Pro, OWASP ZAP, Snyk, Checkmarx, Black Duck, Postman, and custom scripts to identify vulnerabilities at both runtime and source code levels. Ensure high-quality security testing by following established testing standards, performing peer validation of findings, and ensuring vulnerabilities are accurate, reproducible, and well-evidenced. Collaborate closely with developers, QA engineers, and architects to support remediation efforts and promote secure coding practices. Assist in providing security awareness and guidance to internal stakeholders to improve application security maturity. Support incident response activities by assisting in r",
+    "location_name": "Pune",
+    "street_address": "World Trade Center,\nTower 3, Kharadi",
+    "city": "Pune",
+    "state": "Maharashtra",
+    "country": "India",
+    "country_code": "IN",
+    "postal_code": "411014",
+    "location_type": "LAT_LNG",
+    "latitude": 18.551502,
+    "longitude": 73.9480024,
+    "categories": [
+     {
+      "name": "Information Technology"
+     }
+    ],
+    "tags1": [
+     "Experienced"
+    ],
+    "tags2": [
+     "IT"
+    ],
+    "tags3": [
+     "Information Security"
+    ],
+    "tags4": [
+     "IT"
+    ],
+    "tags7": [
+     "IN-MH-Pune"
+    ],
+    "tags8": [
+     "411014"
+    ],
+    "promotion_value": 0,
+    "hiring_organization": "ZS",
+    "hiring_organization_logo": "https://www.zs.com/content/dam/images/logos/ZS_Logo_RGB@4x.png",
+    "responsibilities": "What You'll Do: The Application Security Analyst in Enterprise will report to the Application Security Lead Typical daily work will consist of independently performing manual application penetration tests on web, mobile, APIs, and microservices across production and pre-production environments under defined testing scopes. Conduct secure code reviews and assist in design-level security assessments in collaboration with development and DevSecOps teams. Identify, validate, and document application security vulnerabilities related to OWASP Top 10, SANS Top 25, misconfigurations, and common insecure coding or design patterns. Provide technical guidance to junior AppSec testers, review assessment outputs, validate findings, and support skill development through peer reviews and knowledge sharing. Utilize industry-standard tools such as Burp Suite Pro, OWASP ZAP, Snyk, Checkmarx, Black Duck, Postman, and custom scripts to identify vulnerabilities at both runtime and source code levels. Ensure high-quality security testing by following established testing standards, performing peer validation of findings, and ensuring vulnerabilities are accurate, reproducible, and well-evidenced. Collaborate closely with developers, QA engineers, and architects to support remediation efforts and promote secure coding practices. Assist in providing security awareness and guidance to internal stakeholders to improve application security maturity. Support incident response activities by assisting in r",
+    "posted_date": "2026-09-11T10:28:00+0000",
+    "apply_url": "https://incareers-zs.icims.com/jobs/63304/login",
+    "internal": false,
+    "external": false,
+    "searchable": true,
+    "applyable": true,
+    "li_easy_applyable": true,
+    "ats_code": "icims",
+    "isFrontLineAIJob": false,
+    "isApplyFlowJob": false,
+    "meta_data": {
+     "client_code": "zs",
+     "googlejobs": {
+      "jobName": "projects/helpful-passage-853/jobs/131238204551373510",
+      "companyName": "projects/helpful-passage-853/companies/743139b0-d89f-402d-a5d1-93a136074639",
+      "jobHash": "5a2916515dd40fa26133a41f2e02e999",
+      "derivedInfo": {
+       "jobCategories": [
+        "COMPUTER_AND_IT",
+        "BUSINESS_OPERATIONS"
+       ],
+       "locations": [
+        {
+         "latLng": {
+          "latitude": 18.551502,
+          "longitude": 73.9480024
+         },
+         "locationType": "SUB_LOCALITY_2",
+         "postalAddress": {
+          "addressLines": [
+           "World Trade Center Tower-3, EON Free Zone, Kharadi, Pune, Maharashtra 411014, India"
+          ],
+          "administrativeArea": "MH",
+          "languageCode": "",
+          "locality": "Pune",
+          "organization": "",
+          "postalCode": "411014",
+          "recipients": [],
+          "regionCode": "IN",
+          "revision": 0,
+          "sortingCode": "",
+          "sublocality": "Kharadi"
+         },
+         "radiusInMiles": 9.372311884930955e-05
+        }
+       ]
+      },
+      "jobSummary": "What You'll Do: The Application Security Analyst in Enterprise will report to the Application Security Lead Typical daily work will consist of independently performing manual application penetration tests on web, mobile, APIs, and microservices across production and pre-production environments under defined testing scopes. Conduct secure code reviews and assist in design-level security assessments in collaboration with development and DevSecOps teams. Identify, validate, and document application security vulnerabilities related to OWASP Top 10, SANS Top 25, misconfigurations, and common insecure coding or design patterns. Provide technical guidance to junior AppSec testers, review assessment outputs, validate findings, and support skill development through peer reviews and knowledge sharing. Utilize industry-standard tools such as Burp Suite Pro, OWASP ZAP, Snyk, Checkmarx, Black Duck, Postman, and custom scripts to identify vulnerabilities at both runtime and source code levels. Ensure high-quality security testing by following established testing standards, performing peer validation of findings, and ensuring vulnerabilities are accurate, reproducible, and well-evidenced. Collaborate closely with developers, QA engineers, and architects to support remediation efforts and promote secure coding practices. Assist in providing security awareness and guidance to internal stakeholders to improve application security maturity. Support incident response activities by assisting in root cause analysis, vulnerability validation, and post-incident security assessments related to application security issues. What You'll Bring: Bachelor’s in computer science /management of computer information/information assurance or Cybersecurity 0-4 years of Penetration Testing / Application Security / Offensive Security Must have Security Certifications: OSCP/eWPTx and OSWA/OSWE/CWES/CWEE Preferred Security Certifications: CRTP/CARTP, CRTE, OSEP, GRTP Preferred Security Cloud Certifications: AWS CLP, AWS Security Specialty Must be a self-starter who can learn quickly and independently. Fluency in English Client-first mentality Intense work ethic Collaborative spirit and problem-solving approach",
+      "jobTitleSnippet": "",
+      "searchTextSnippet": ""
+     },
+     "icims": {
+      "config_keys": {
+       "ccc.attract.portal.url": "https://jobs.zs.com",
+       "icims.config.web.indeed.easy.apply": "0",
+       "icims.external.xml.feeds": "icims.appcast.xml.enabled,icims.careerbuilder.xml.enabled,icims.craigslist.xml.enabled,icims.direct-employers.xml.enabled,icims.indeed.xml.enabled,icims.inhersight.xml.enabled,icims.itjobscafe.xml.enabled,icims.jobbio.xml.enabled,icims.monster.xml.enabled,icims.powertofly.xml.enabled,icims.propellum.xml.enabled,icims.recruitnet.xml.enabled,icims.resume-library.xml.enabled,icims.snagajob.xml.enabled,icims.upward.xml.enabled,icims.ziprecruiter.xml.enabled,icims.nexxt.xml.enabled",
+       "jobposting.external.company.name": "ZS",
+       "portal.id": "178"
+      },
+      "date_updated": "2026-09-11T10:29:10Z",
+      "jps_is_public": true,
+      "primary_posted_site_object": {
+       "datePosted": "2026-09-11T10:28:00+0000",
+       "site": "incareers-zs",
+       "siteId": "d3fa363b-af39-4105-a9cd-78014198fbae",
+       "siteType": "ATTRACT",
+       "tenantId": "11541"
+      },
+      "revision_int": 1,
+      "uuid": "0fed1306-a7be-4e13-8fef-ca651e0a40ab"
+     },
+     "import_id": "cf7f0522-d70e-40e1-8634-f9650eaac724",
+     "import_source": "ImporterService",
+     "redirectOnApply": true,
+     "canonical_url": "https://jobs.zs.com/jobs/63304?lang=en-us",
+     "last_mod": "2026-09-11T11:54:36+0000",
+     "gdpr": false
+    },
+    "update_date": "2026-09-11T11:54:36+0000",
+    "create_date": "2026-09-11T10:29:47+0000",
+    "category": [
+     " Information Technology"
+    ],
+    "full_location": "Pune, India",
+    "short_location": "Pune, India",
+    "multipleLocations": false
+   }
+  },
+  {
+   "data": {
+    "slug": "63519",
+    "language": "en-us",
+    "languages": [
+     "en-us"
+    ],
+    "req_id": "63519",
+    "title": "Information Protection Analyst",
+    "description": "ZS is a place where passion changes lives. As a management consulting and technology firm focused on improving life and how we live it, we transform ideas into impact by bringing together data, science, technology and human ingenuity to deliver better outcomes for all. Here you’ll work side-by-side with a powerful collective of thinkers and experts shaping life-changing solutions for patients, caregivers and consumers, worldwide. ZSers drive impact by bringing a client-first mentality to each and every engagement. We partner collaboratively with our clients to develop custom solutions and technology products that create value and deliver company results across critical areas of their business. Bring your curiosity for learning, bold ideas, courage and passion to drive life-changing impact to ZS. What you'll do: Information Protection Analyst in the Enterprise will…  We are looking for a motivated and detail-oriented Information Protection Analyst (Data Governance team) to support the implementation and ongoing management of our data governance framework. This role focuses on operationalizing governance policies, maintaining data quality, supporting data classification and discovery efforts, and partnering with cross-functional teams to ensure data is well-managed, secure, and compliant.  The Data Governance Analyst plays a key role in data stewardship, monitoring data governance processes, and assisting with tool administration to promote trusted and governed data across the ",
+    "location_name": "Pune",
+    "street_address": "World Trade Center,\nTower 3, Kharadi",
+    "city": "Pune",
+    "state": "Maharashtra",
+    "country": "India",
+    "country_code": "IN",
+    "postal_code": "411014",
+    "location_type": "LAT_LNG",
+    "latitude": 18.551502,
+    "longitude": 73.9480024,
+    "categories": [
+     {
+      "name": "Information Technology"
+     }
+    ],
+    "tags": [
+     "IT"
+    ],
+    "tags1": [
+     "Experienced"
+    ],
+    "tags2": [
+     "IT"
+    ],
+    "tags3": [
+     "Information Security"
+    ],
+    "tags4": [
+     "Corporate Functions"
+    ],
+    "tags7": [
+     "IN-MH-Pune"
+    ],
+    "tags8": [
+     "411014"
+    ],
+    "promotion_value": 0,
+    "employment_type": "FULL_TIME",
+    "qualifications": "How you’ll grow: Cross-functional skills development & custom learning pathways Milestone training programs aligned to career progression opportunities Internal mobility paths that empower growth via s-curves, individual contribution and role expansions Perks & Benefits: At ZS, your growth matters. We offer a comprehensive total rewards package that supports your health and well‑being, financial future, time away, and professional development. With robust skills‑building programs, multiple career progression paths, internal mobility, and a deeply collaborative culture, you’ll have the opportunity to do meaningful work, expand your capabilities, and thrive as part of a global community. For details on total rewards in India, visit ZS India office locations | Where we work | ZS. Hybrid working model: We are committed to giving our employees a flexible and connected way of working. A flexible and connected ZS allows us to combine work from home and on-site presence at clients/ZS offices for the majority of our week. The magic of ZS culture and innovation thrives in both planned and spontaneous face-to-face connections. Travel: Travel is a requirement at ZS for client facing ZSers; business needs of your project and client are the priority. While some projects may be local, all client-facing ZSers should be prepared to travel as needed. Travel provides opportunities to strengthen client relationships, gain diverse experiences, and enhance professional growth by working in differe",
+    "hiring_organization": "ZS",
+    "hiring_organization_logo": "https://www.zs.com/content/dam/images/logos/ZS_Logo_RGB@4x.png",
+    "responsibilities": "What you'll do: Information Protection Analyst in the Enterprise will…  We are looking for a motivated and detail-oriented Information Protection Analyst (Data Governance team) to support the implementation and ongoing management of our data governance framework. This role focuses on operationalizing governance policies, maintaining data quality, supporting data classification and discovery efforts, and partnering with cross-functional teams to ensure data is well-managed, secure, and compliant.  The Data Governance Analyst plays a key role in data stewardship, monitoring data governance processes, and assisting with tool administration to promote trusted and governed data across the organization.  What You'll Do: Support the implementation and enforcement of data governance policies, standards, and procedures. Assist in data discovery, classification, and cataloging efforts using data governance and DSPM tools. Monitor and report on data quality metrics, compliance adherence, and data stewardship activities. Assist in maintaining and updating data inventories, metadata repositories, and lineage documentation. Collaborate with data owners, stewards, and IT teams to address data governance issues and remediation. Participate in data risk assessments, control testing, and regulatory compliance audits. Help manage governance tool configurations, user access, and workflow automation. Provide training and support to data steward teams and end-users on governance principles and too",
+    "posted_date": "2026-09-09T13:49:00+0000",
+    "apply_url": "https://incareers-zs.icims.com/jobs/63519/login",
+    "internal": false,
+    "external": false,
+    "searchable": true,
+    "applyable": true,
+    "li_easy_applyable": true,
+    "ats_code": "icims",
+    "isFrontLineAIJob": false,
+    "isApplyFlowJob": false,
+    "meta_data": {
+     "client_code": "zs",
+     "googlejobs": {
+      "jobName": "projects/helpful-passage-853/jobs/93553792129082054",
+      "companyName": "projects/helpful-passage-853/companies/743139b0-d89f-402d-a5d1-93a136074639",
+      "jobHash": "1258bb052436fb01dcad39cda3d64d23",
+      "derivedInfo": {
+       "jobCategories": [
+        "COMPUTER_AND_IT"
+       ],
+       "locations": [
+        {
+         "latLng": {
+          "latitude": 18.551502,
+          "longitude": 73.9480024
+         },
+         "locationType": "SUB_LOCALITY_2",
+         "postalAddress": {
+          "addressLines": [
+           "World Trade Center Tower-3, EON Free Zone, Kharadi, Pune, Maharashtra 411014, India"
+          ],
+          "administrativeArea": "MH",
+          "languageCode": "",
+          "locality": "Pune",
+          "organization": "",
+          "postalCode": "411014",
+          "recipients": [],
+          "regionCode": "IN",
+          "revision": 0,
+          "sortingCode": "",
+          "sublocality": "Kharadi"
+         },
+         "radiusInMiles": 9.372311884930955e-05
+        }
+       ]
+      },
+      "jobSummary": "What you'll do: Information Protection Analyst in the Enterprise will… We are looking for a motivated and detail-oriented Information Protection Analyst (Data Governance team)to support the implementation and ongoing management of our data governance framework. This role focuses on operationalizing governance policies, maintaining data quality, supporting data classification and discovery efforts, and partnering with cross-functional teams to ensure data is well-managed, secure, and compliant. The Data Governance Analyst plays a key role in data stewardship, monitoring data governance processes, and assisting with tool administration to promote trusted and governed data across the organization. What You'll Do: Support the implementation and enforcement of data governance policies, standards, and procedures. Assist in data discovery, classification, and cataloging efforts using data governance and DSPM tools. Monitor and report on data quality metrics, compliance adherence, and data stewardship activities. Assist in maintaining and updating data inventories, metadata repositories, and lineage documentation. Collaborate with data owners, stewards, and IT teams to address data governance issues and remediation. Participate in data risk assessments, control testing, and regulatory compliance audits. Help manage governance tool configurations, user access, and workflow automation. Provide training and support to data steward teams and end-users on governance principles and tool usage. Support the preparation of regular data governance status reports and dashboards for leadership. What You'll Bring: Bachelor’s degree in Data Management, Computer Science, Information Systems, Business, or related field. 2+ years of experience in data governance, data quality, data management, or related operational roles. Familiarity with data governance frameworks, data cataloging, or metadata management concepts. Hands-on experience with one or more data governance, catalog, or data quality tools (e.g., Collibra, Informatica, Alation, Talend, BigID). Understanding of data privacy regulations (such as GDPR, CCPA, HIPAA) and data security basics. Strong analytical skills with attention to detail and problem-solving capabilities. Excellent communication skills with the ability to work collaboratively across teams. Familiarity with cloud platforms (AWS, Azure, GCP) and data architecture is a plus.",
+      "jobTitleSnippet": "",
+      "searchTextSnippet": ""
+     },
+     "icims": {
+      "config_keys": {
+       "ccc.attract.portal.url": "https://jobs.zs.com",
+       "icims.config.web.indeed.easy.apply": "0",
+       "icims.external.xml.feeds": "icims.appcast.xml.enabled,icims.careerbuilder.xml.enabled,icims.craigslist.xml.enabled,icims.direct-employers.xml.enabled,icims.indeed.xml.enabled,icims.inhersight.xml.enabled,icims.itjobscafe.xml.enabled,icims.jobbio.xml.enabled,icims.monster.xml.enabled,icims.powertofly.xml.enabled,icims.propellum.xml.enabled,icims.recruitnet.xml.enabled,icims.resume-library.xml.enabled,icims.snagajob.xml.enabled,icims.upward.xml.enabled,icims.ziprecruiter.xml.enabled,icims.nexxt.xml.enabled",
+       "jobposting.external.company.name": "ZS",
+       "portal.id": "178"
+      },
+      "date_updated": "2026-09-18T08:20:12Z",
+      "jps_is_public": true,
+      "primary_posted_site_object": {
+       "datePosted": "2026-09-09T13:49:00+0000",
+       "site": "incareers-zs",
+       "siteId": "d3fa363b-af39-4105-a9cd-78014198fbae",
+       "siteType": "ATTRACT",
+       "tenantId": "11541"
+      },
+      "revision_int": 5,
+      "uuid": "8f1b1db0-000e-438c-be52-85c39d1cbf60"
+     },
+     "import_id": "030d67f1-adc9-4451-8c9b-f4fccd358a9e",
+     "import_source": "ImporterService",
+     "redirectOnApply": true,
+     "canonical_url": "https://jobs.zs.com/jobs/63519?lang=en-us",
+     "last_mod": "2026-09-18T08:54:27+0000",
+     "gdpr": false
+    },
+    "update_date": "2026-09-18T08:54:27+0000",
+    "create_date": "2026-09-09T13:51:43+0000",
+    "category": [
+     " Information Technology"
+    ],
+    "full_location": "Pune, India",
+    "short_location": "Pune, India",
+    "multipleLocations": false
+   }
+  },
+  {
+   "data": {
+    "slug": "23872",
+    "language": "en-us",
+    "languages": [
+     "en-us"
+    ],
+    "req_id": "23872",
+    "title": "Technology Leader - Life Sciences R&D",
+    "description": "ZS is a place where passion changes lives. As a management consulting and technology firm focused on improving life and how we live it, we transform ideas into impact by bringing together data, science, technology and human ingenuity to deliver better outcomes for all. Here you’ll work side-by-side with a powerful collective of thinkers and experts shaping life-changing solutions for patients, caregivers and consumers, worldwide. ZSers drive impact by bringing a client-first mentality to each and every engagement. We partner collaboratively with our clients to develop custom solutions and technology products that create value and deliver company results across critical areas of their business. Bring your curiosity for learning, bold ideas, courage and passion to drive life-changing impact to ZS. You will be part of ZS R&D space with focus on Integrated Evidence team. The team combines deep domain knowledge in evidence generation with advanced analytics, technology solutions, and strategic consulting to help organizations navigate the complex landscape of regulatory approval, market access, and value demonstration. Through decades of experience working with global life sciences companies, ZS has developed comprehensive capabilities that span from early-stage evidence planning through post-market evidence generation, positioning the organization as a trusted partner for companies seeking to optimize their evidence strategies and accelerate commercial success. Role & Responsibil",
+    "location_name": "Pune",
+    "street_address": "World Trade Center,\nTower 3, Kharadi",
+    "city": "Pune",
+    "state": "Maharashtra",
+    "country": "India",
+    "country_code": "IN",
+    "postal_code": "411014",
+    "location_type": "LAT_LNG",
+    "latitude": 18.551502,
+    "longitude": 73.9480024,
+    "additional_locations": [
+     {
+      "location_name": "Gurugram",
+      "street_address": "Tower A4, DLF World Tech Park\nSector-30, NH-8",
+      "city": "Gurgaon",
+      "state": "Haryana",
+      "country": "India",
+      "country_code": "IN",
+      "postal_code": "122002",
+      "latitude": 28.4647167,
+      "longitude": 77.0554772
+     },
+     {
+      "location_name": "Bengaluru",
+      "street_address": "2nd Floor, MFAR\nManyata Tech Park, 10th Cross Road",
+      "city": "Bengaluru",
+      "state": "Karnataka",
+      "country": "India",
+      "country_code": "IN",
+      "postal_code": "560045",
+      "latitude": 13.0449161,
+      "longitude": 77.6217063
+     }
+    ],
+    "categories": [
+     {
+      "name": "Business Technology Solutions"
+     }
+    ],
+    "tags": [
+     "Business Technology Solutions"
+    ],
+    "tags1": [
+     "Experienced"
+    ],
+    "tags2": [
+     "Technology"
+    ],
+    "tags3": [
+     "Business Technology Solutions"
+    ],
+    "tags4": [
+     "Consulting"
+    ],
+    "tags7": [
+     "IN-MH-Pune"
+    ],
+    "tags8": [
+     "411014"
+    ],
+    "promotion_value": 0,
+    "employment_type": "FULL_TIME",
+    "qualifications": "How you’ll grow: Cross-functional skills development & custom learning pathways Milestone training programs aligned to career progression opportunities Internal mobility paths that empower growth via s-curves, individual contribution and role expansions Perks & Benefits: At ZS, your growth matters. We offer a comprehensive total rewards package that supports your health and well‑being, financial future, time away, and professional development. With robust skills‑building programs, multiple career progression paths, internal mobility, and a deeply collaborative culture, you’ll have the opportunity to do meaningful work, expand your capabilities, and thrive as part of a global community. For details on total rewards in India, visit ZS India office locations | Where we work | ZS. Hybrid working model: We are committed to giving our employees a flexible and connected way of working. A flexible and connected ZS allows us to combine work from home and on-site presence at clients/ZS offices for the majority of our week. The magic of ZS culture and innovation thrives in both planned and spontaneous face-to-face connections. Travel: Travel is a requirement at ZS for client facing ZSers; business needs of your project and client are the priority. While some projects may be local, all client-facing ZSers should be prepared to travel as needed. Travel provides opportunities to strengthen client relationships, gain diverse experiences, and enhance professional growth by working in differe",
+    "hiring_organization": "ZS",
+    "hiring_organization_logo": "https://www.zs.com/content/dam/images/logos/ZS_Logo_RGB@4x.png",
+    "responsibilities": "You will be part of ZS R&D space with focus on Integrated Evidence team. The team combines deep domain knowledge in evidence generation with advanced analytics, technology solutions, and strategic consulting to help organizations navigate the complex landscape of regulatory approval, market access, and value demonstration. Through decades of experience working with global life sciences companies, ZS has developed comprehensive capabilities that span from early-stage evidence planning through post-market evidence generation, positioning the organization as a trusted partner for companies seeking to optimize their evidence strategies and accelerate commercial success. Role & Responsibilities: This role will have responsibility to take ownership of one or more client engagements at a cross office level encompassing the areas of business intelligence, analytics, Cloud Data management, reporting and mobility; provide thought leadership in developing the firm’s services and offerings in the Business Technology space and add leverage to the overall leadership span for the aforementioned group in India. The person in this role will be responsible for growing the capabilities in the Business Technology group by developing and managing the existing client relationships and also aid in generating new business engagements. This person will need to fully understand the company and its service lines and actively assess/present ways to serve clients by developing solutions and offerings rel",
+    "posted_date": "2025-11-12T08:30:00+0000",
+    "apply_url": "https://incareers-zs.icims.com/jobs/23872/login",
+    "internal": false,
+    "external": false,
+    "searchable": true,
+    "applyable": true,
+    "li_easy_applyable": true,
+    "ats_code": "icims",
+    "isFrontLineAIJob": false,
+    "isApplyFlowJob": false,
+    "meta_data": {
+     "client_code": "zs",
+     "googlejobs": {
+      "jobName": "projects/helpful-passage-853/jobs/100261269834998470",
+      "companyName": "projects/helpful-passage-853/companies/743139b0-d89f-402d-a5d1-93a136074639",
+      "jobHash": "68afd3fe2f0964a99b2695e4dc511136",
+      "derivedInfo": {
+       "jobCategories": [
+        "SCIENCE_AND_ENGINEERING",
+        "MANAGEMENT"
+       ],
+       "locations": [
+        {
+         "latLng": {
+          "latitude": 18.551502,
+          "longitude": 73.9480024
+         },
+         "locationType": "SUB_LOCALITY_2",
+         "postalAddress": {
+          "addressLines": [
+           "World Trade Center Tower-3, EON Free Zone, Kharadi, Pune, Maharashtra 411014, India"
+          ],
+          "administrativeArea": "MH",
+          "languageCode": "",
+          "locality": "Pune",
+          "organization": "",
+          "postalCode": "411014",
+          "recipients": [],
+          "regionCode": "IN",
+          "revision": 0,
+          "sortingCode": "",
+          "sublocality": "Kharadi"
+         },
+         "radiusInMiles": 9.372311884930955e-05
+        },
+        {
+         "latLng": {
+          "latitude": 28.4647167,
+          "longitude": 77.0554772
+         },
+         "locationType": "STREET_ADDRESS",
+         "postalAddress": {
+          "addressLines": [
+           "DLF, World Tech Park, near Boys PG, behind DLF Star Mall, IT Sez, Sector 30, Gurugram, Haryana 122001, India"
+          ],
+          "administrativeArea": "HR",
+          "languageCode": "",
+          "locality": "Gurugram",
+          "organization": "",
+          "postalCode": "122001",
+          "recipients": [],
+          "regionCode": "IN",
+          "revision": 0,
+          "sortingCode": "",
+          "sublocality": "Sector 30"
+         },
+         "radiusInMiles": 7.706794204379017e-05
+        },
+        {
+         "latLng": {
+          "latitude": 13.0449161,
+          "longitude": 77.6217063
+         },
+         "locationType": "SUB_LOCALITY_2",
+         "postalAddress": {
+          "addressLines": [
+           "Manyata Tech Park 1 Canteen, MS Ramaiah North City, Manayata Tech Park, Nagavara, Bengaluru, Karnataka 560045, India"
+          ],
+          "administrativeArea": "KA",
+          "languageCode": "",
+          "locality": "Bengaluru",
+          "organization": "",
+          "postalCode": "560045",
+          "recipients": [],
+          "regionCode": "IN",
+          "revision": 0,
+          "sortingCode": "",
+          "sublocality": "Nagavara"
+         },
+         "radiusInMiles": 9.887148853957084e-05
+        }
+       ]
+      },
+      "jobSummary": "You will be part of ZS R&D space with focus on Integrated Evidence team. The team combines deep domain knowledge in evidence generation with advanced analytics, technology solutions, and strategic consulting to help organizations navigate the complex landscape of regulatory approval, market access, and value demonstration. Through decades of experience working with global life sciences companies, ZS has developed comprehensive capabilities that span from early-stage evidence planning through post-market evidence generation, positioning the organization as a trusted partner for companies seeking to optimize their evidence strategies and accelerate commercial success. Role & Responsibilities: This role will have responsibility to take ownership of one or more client engagements at a cross office level encompassing the areas of business intelligence, analytics, Cloud Data management, reporting and mobility; provide thought leadership in developing the firm’s services and offerings in the Business Technology space and add leverage to the overall leadership span for the aforementioned group in India. The person in this role will be responsible for growing the capabilities in the Business Technology group by developing and managing the existing client relationships and also aid in generating new business engagements. This person will need to fully understand the company and its service lines and actively assess/present ways to serve clients by developing solutions and offerings relevant to that client base. The successful candidate will work closely with ZS leadership; grow the practice by expanding client and customer relationships and building trusted advisory relationships with executives at the company’s various accounts. Responsibilities: Lead large scale client business development and delivery engagements in the Life Sciences Industry - Pharmaceutical and/or Medical Devices sector; Consistently deliver quality client services and drive high-quality work products within expected timeframes and on budget; Monitor progress, manage risk and ensure key stakeholders are kept informed about progress and expected outcomes; Stay abreast of current business and industry trends relevant to the pharma Clinical & Integrated evidence planning; Effectively lead and motivate teams with diverse skills and backgrounds; Provide constructive on-the-job feedback/coaching to team members; Foster an innovative and inclusive team-oriented work environment; Play an active role in counseling and mentoring junior consultants within the organization; Demonstrate deep life sciences industry sector knowledge with a functional expertise across operations; Demonstrate ability to quickly assimilate new knowledge; Possess in depth business acumen; Remain current on new developments in advisory services capabilities and industry knowledge. Qualifications: Bachelor's degree with an emphasis in Business or Life Sciences; MBA or Advanced Degree is highly desirable; 12+ years’ experience in life science industry management consulting; 5+ years’ experience in a leadership role within a professional services firm; Demonstrated experience with driving revenue within existing clients and in developing new prospects at the \"C\" level of Pharmaceutical and Medical Device companies; Prior experience in Analytics, Big Data, Cloud, Digital Asset Management, Master Data Management and Data Warehousing as it related to patient data or clinical or Real world evidence; Strong credentials and demonstrated success in IT strategy and Enterprise Architecture; Deep knowledge and understanding of BI/DW technologies and solutions; Characteristics of a forward thinker and self-starter that thrives on new challenges and adapts quickly to learning new knowledge; Ability to lead a virtual team of consulting professionals across multiple projects; A high level of motivation and self-starting attitude; Strong analytical and problem-solving skills; Excellent oral and written communication skills; A strong work ethic; A willingness to travel to meet client needs; Executive-level presence and communication. ZS is a global consulting firm; fluency in English is required, additional fluency in at least one European or Asian language is desirable. Candidates must possess work authorization for their intended country of employment. An on-line application, including a cover letter expressing interest and a full set of transcripts (official or unofficial), is required to be considered.",
+      "jobTitleSnippet": "",
+      "searchTextSnippet": ""
+     },
+     "icims": {
+      "config_keys": {
+       "ccc.attract.portal.url": "https://jobs.zs.com",
+       "icims.config.web.indeed.easy.apply": "0",
+       "icims.external.xml.feeds": "icims.appcast.xml.enabled,icims.careerbuilder.xml.enabled,icims.craigslist.xml.enabled,icims.direct-employers.xml.enabled,icims.indeed.xml.enabled,icims.inhersight.xml.enabled,icims.itjobscafe.xml.enabled,icims.jobbio.xml.enabled,icims.monster.xml.enabled,icims.powertofly.xml.enabled,icims.propellum.xml.enabled,icims.recruitnet.xml.enabled,icims.resume-library.xml.enabled,icims.snagajob.xml.enabled,icims.upward.xml.enabled,icims.ziprecruiter.xml.enabled,icims.nexxt.xml.enabled",
+       "jobposting.external.company.name": "ZS",
+       "portal.id": "178"
+      },
+      "date_updated": "2026-06-18T18:57:38Z",
+      "jps_is_public": true,
+      "primary_posted_site_object": {
+       "datePosted": "2025-11-12T08:30:00+0000",
+       "site": "incareers-zs",
+       "siteId": "d3fa363b-af39-4105-a9cd-78014198fbae",
+       "siteType": "ATTRACT",
+       "tenantId": "11541"
+      },
+      "revision_int": 4,
+      "uuid": "d1536f3f-1bf0-4bdc-94ad-2dc4b904802b"
+     },
+     "import_id": "dae01ff6-8285-4d14-a96c-f0096563eb44",
+     "import_source": "ImporterService",
+     "redirectOnApply": true,
+     "canonical_url": "https://jobs.zs.com/jobs/23872?lang=en-us",
+     "last_mod": "2026-06-25T07:14:10+0000",
+     "gdpr": false
+    },
+    "update_date": "2026-06-25T07:14:10+0000",
+    "create_date": "2026-05-28T15:41:17+0000",
+    "category": [
+     " Business Technology Solutions"
+    ],
+    "full_location": "Pune, India; Gurgaon, India; Bengaluru, India",
+    "short_location": "Pune, India",
+    "multipleLocations": true
+   }
+  },
+  {
+   "data": {
+    "slug": "21983",
+    "language": "en-us",
+    "languages": [
+     "en-us"
+    ],
+    "req_id": "21983",
+    "title": "Business Technology Solutions Consultant - Data Engineer",
+    "description": "ZS is a place where passion changes lives. As a management consulting and technology firm focused on improving life and how we live it, we transform ideas into impact by bringing together data, science, technology and human ingenuity to deliver better outcomes for all. Here you’ll work side-by-side with a powerful collective of thinkers and experts shaping life-changing solutions for patients, caregivers and consumers, worldwide. ZSers drive impact by bringing a client-first mentality to each and every engagement. We partner collaboratively with our clients to develop custom solutions and technology products that create value and deliver company results across critical areas of their business. Bring your curiosity for learning, bold ideas, courage and passion to drive life-changing impact to ZS. What you’ll do: Lead end to end projects using cloud technologies to solve complex business problems Provide technology expertise to maximize value for clients and project teams Drive strong delivery methodology to ensure projects are delivered on time, within budget and to client’s satisfaction Ensure technology solutions are scalable, resilient, and optimized for performance and cost Guide coach and mentor project team members for continuous learning and professional growth Demonstrate expertise, facilitation, and strong interpersonal skills in internal and client interactions Collaborate with ZS experts to drive innovation and minimize project risks Work globally with team members ",
+    "location_name": "Pune",
+    "street_address": "World Trade Center,\nTower 3, Kharadi",
+    "city": "Pune",
+    "state": "Maharashtra",
+    "country": "India",
+    "country_code": "IN",
+    "postal_code": "411014",
+    "location_type": "LAT_LNG",
+    "latitude": 18.551502,
+    "longitude": 73.9480024,
+    "additional_locations": [
+     {
+      "location_name": "Pune",
+      "street_address": "World Trade Center,\nTower 3, Kharadi",
+      "city": "Pune",
+      "state": "Maharashtra",
+      "country": "India",
+      "country_code": "IN",
+      "postal_code": "411014",
+      "latitude": 18.551502,
+      "longitude": 73.9480024
+     },
+     {
+      "location_name": "Gurugram",
+      "street_address": "Tower A4, DLF World Tech Park\nSector-30, NH-8",
+      "city": "Gurgaon",
+      "state": "Haryana",
+      "country": "India",
+      "country_code": "IN",
+      "postal_code": "122002",
+      "latitude": 28.4647167,
+      "longitude": 77.0554772
+     }
+    ],
+    "categories": [
+     {
+      "name": "Business Technology Solutions"
+     }
+    ],
+    "tags": [
+     "Business Technology Solutions"
+    ],
+    "tags1": [
+     "Experienced"
+    ],
+    "tags2": [
+     "Technology"
+    ],
+    "tags3": [
+     "Business Technology Solutions"
+    ],
+    "tags4": [
+     "Technology"
+    ],
+    "tags7": [
+     "IN-MH-Pune"
+    ],
+    "tags8": [
+     "411014"
+    ],
+    "promotion_value": 0,
+    "employment_type": "FULL_TIME",
+    "qualifications": "How you’ll grow: Cross-functional skills development & custom learning pathways Milestone training programs aligned to career progression opportunities Internal mobility paths that empower growth via s-curves, individual contribution and role expansions Perks & Benefits: At ZS, your growth matters. We offer a comprehensive total rewards package that supports your health and well‑being, financial future, time away, and professional development. With robust skills‑building programs, multiple career progression paths, internal mobility, and a deeply collaborative culture, you’ll have the opportunity to do meaningful work, expand your capabilities, and thrive as part of a global community. For details on total rewards in India, visit ZS India office locations | Where we work | ZS. Hybrid working model: We are committed to giving our employees a flexible and connected way of working. A flexible and connected ZS allows us to combine work from home and on-site presence at clients/ZS offices for the majority of our week. The magic of ZS culture and innovation thrives in both planned and spontaneous face-to-face connections. Travel: Travel is a requirement at ZS for client facing ZSers; business needs of your project and client are the priority. While some projects may be local, all client-facing ZSers should be prepared to travel as needed. Travel provides opportunities to strengthen client relationships, gain diverse experiences, and enhance professional growth by working in differe",
+    "hiring_organization": "ZS",
+    "hiring_organization_logo": "https://www.zs.com/content/dam/images/logos/ZS_Logo_RGB@4x.png",
+    "responsibilities": "What you’ll do: Lead end to end projects using cloud technologies to solve complex business problems Provide technology expertise to maximize value for clients and project teams Drive strong delivery methodology to ensure projects are delivered on time, within budget and to client’s satisfaction Ensure technology solutions are scalable, resilient, and optimized for performance and cost Guide coach and mentor project team members for continuous learning and professional growth Demonstrate expertise, facilitation, and strong interpersonal skills in internal and client interactions Collaborate with ZS experts to drive innovation and minimize project risks Work globally with team members to ensure a smooth project delivery Bring structure to unstructured work for developing business cases with clients Assist ZS Leadership with business case development, innovation, thought leadership and team initiatives What you’ll bring: Candidates must either be in their junior year of a Bachelor's degree or in their first year of a Master's degree specializing in Business Analytics, Computer Science, MIS, MBA, or a related field with academic excellence 5+ years of consulting experience in leading large-scale technology implementations Strong communication skills to convey technical concepts to diverse audiences Significant supervisory, coaching, and hands on project management skills Extensive experience with major cloud platforms like AWS, Azure and GCP Deep knowledge of enterprise data man",
+    "posted_date": "2026-09-24T11:26:00+0000",
+    "apply_url": "https://incareers-zs.icims.com/jobs/21983/login",
+    "internal": false,
+    "external": false,
+    "searchable": true,
+    "applyable": true,
+    "li_easy_applyable": true,
+    "ats_code": "icims",
+    "isFrontLineAIJob": false,
+    "isApplyFlowJob": false,
+    "meta_data": {
+     "client_code": "zs",
+     "icims": {
+      "config_keys": {
+       "ccc.attract.portal.url": "https://jobs.zs.com",
+       "icims.config.web.indeed.easy.apply": "0",
+       "icims.external.xml.feeds": "icims.appcast.xml.enabled,icims.careerbuilder.xml.enabled,icims.craigslist.xml.enabled,icims.direct-employers.xml.enabled,icims.indeed.xml.enabled,icims.inhersight.xml.enabled,icims.itjobscafe.xml.enabled,icims.jobbio.xml.enabled,icims.monster.xml.enabled,icims.powertofly.xml.enabled,icims.propellum.xml.enabled,icims.recruitnet.xml.enabled,icims.resume-library.xml.enabled,icims.snagajob.xml.enabled,icims.upward.xml.enabled,icims.ziprecruiter.xml.enabled,icims.nexxt.xml.enabled",
+       "jobposting.external.company.name": "ZS",
+       "portal.id": "178"
+      },
+      "date_updated": "2026-09-24T11:26:46Z",
+      "jps_is_public": true,
+      "primary_posted_site_object": {
+       "datePosted": "2026-09-24T11:26:00+0000",
+       "site": "incareers-zs",
+       "siteId": "d3fa363b-af39-4105-a9cd-78014198fbae"
+      },
+      "revision_int": 1,
+      "uuid": "acc8e9fe-7100-42c3-8b9b-8831fdc7944b"
+     },
+     "import_id": "e7752800-7b45-4388-abf7-ff20cefa3ca2",
+     "import_source": "ImporterService",
+     "redirectOnApply": true,
+     "googlejobs": {
+      "companyName": "projects/helpful-passage-853/companies/743139b0-d89f-402d-a5d1-93a136074639",
+      "jobName": "projects/helpful-passage-853/jobs/132183534369415878",
+      "jobHash": "2a450de4c5ab57340c8b90fb3ce37bf4",
+      "derivedInfo": {
+       "jobCategories": [
+        "COMPUTER_AND_IT",
+        "BUSINESS_OPERATIONS"
+       ],
+       "locations": [
+        {
+         "latLng": {
+          "latitude": 18.551502,
+          "longitude": 73.9480024
+         },
+         "locationType": "SUB_LOCALITY_2",
+         "postalAddress": {
+          "addressLines": [
+           "World Trade Center Tower-3, EON Free Zone, Kharadi, Pune, Maharashtra 411014, India"
+          ],
+          "administrativeArea": "MH",
+          "languageCode": "",
+          "locality": "Pune",
+          "organization": "",
+          "postalCode": "411014",
+          "recipients": [],
+          "regionCode": "IN",
+          "revision": 0,
+          "sortingCode": "",
+          "sublocality": "Kharadi"
+         },
+         "radiusInMiles": 9.372311884930955e-05
+        },
+        {
+         "latLng": {
+          "latitude": 18.551502,
+          "longitude": 73.9480024
+         },
+         "locationType": "SUB_LOCALITY_2",
+         "postalAddress": {
+          "addressLines": [
+           "World Trade Center Tower-3, EON Free Zone, Kharadi, Pune, Maharashtra 411014, India"
+          ],
+          "administrativeArea": "MH",
+          "languageCode": "",
+          "locality": "Pune",
+          "organization": "",
+          "postalCode": "411014",
+          "recipients": [],
+          "regionCode": "IN",
+          "revision": 0,
+          "sortingCode": "",
+          "sublocality": "Kharadi"
+         },
+         "radiusInMiles": 9.372311884930955e-05
+        },
+        {
+         "latLng": {
+          "latitude": 28.4647167,
+          "longitude": 77.0554772
+         },
+         "locationType": "STREET_ADDRESS",
+         "postalAddress": {
+          "addressLines": [
+           "DLF, World Tech Park, near Boys PG, behind DLF Star Mall, IT Sez, Sector 30, Gurugram, Haryana 122001, India"
+          ],
+          "administrativeArea": "HR",
+          "languageCode": "",
+          "locality": "Gurugram",
+          "organization": "",
+          "postalCode": "122001",
+          "recipients": [],
+          "regionCode": "IN",
+          "revision": 0,
+          "sortingCode": "",
+          "sublocality": "Sector 30"
+         },
+         "radiusInMiles": 7.706794204379017e-05
+        }
+       ]
+      },
+      "jobSummary": "What you’ll do: Lead end to end projects using cloud technologies to solve complex business problems Provide technology expertise to maximize value for clients and project teams Drive strong delivery methodology to ensure projects are delivered on time, within budget and to client’s satisfaction Ensure technology solutions are scalable, resilient, and optimized for performance and cost Guide coach and mentor project team members for continuous learning and professional growth Demonstrate expertise, facilitation, and strong interpersonal skills in internal and client interactions Collaborate with ZS experts to drive innovation and minimize project risks Work globally with team members to ensure a smooth project delivery Bring structure to unstructured work for developing business cases with clients Assist ZS Leadership with business case development, innovation, thought leadership and team initiatives What you’ll bring: Candidates must either be in their junior year of a Bachelor's degree or in their first year of a Master's degree specializing in Business Analytics, Computer Science, MIS, MBA, or a related field with academic excellence 5+ years of consulting experience in leading large-scale technology implementations Strong communication skills to convey technical concepts to diverse audiences Significant supervisory, coaching, and hands on project management skills Extensive experience with major cloud platforms like AWS, Azure and GCP Deep knowledge of enterprise data management, advanced analytics, process automation, and application development Familiarity with industry- standard products and platforms such as Snowflake, Databricks, Redshift, Salesforce, Power BI, Cloud. Experience in delivering projects using agile methodologies Additional skills: Capable of managing a virtual global team for the timely delivery of multiple projects Experienced in analyzing and troubleshooting interactions between databases, operating systems, and applications Travel to global offices as required to collaborate with clients and internal project teams",
+      "jobTitleSnippet": "",
+      "searchTextSnippet": ""
+     },
+     "canonical_url": "https://jobs.zs.com/jobs/21983?lang=en-us",
+     "last_mod": "2026-09-24T11:27:12+0000",
+     "gdpr": false
+    },
+    "update_date": "2026-09-24T11:27:12+0000",
+    "create_date": "2026-09-24T11:27:12+0000",
+    "category": [
+     " Business Technology Solutions"
+    ],
+    "full_location": "Pune, India; Pune, India; Gurgaon, India",
+    "short_location": "Pune, India",
+    "multipleLocations": true
+   }
+  }
+ ],
+ "locations": [
+  "India"
+ ],
+ "totalCount": 49,
+ "request_id": false,
+ "meta_data": {
+  "ResponseMetadata": {
+   "requestId": "20662f68-adb2-432f-ad04-0cc0589e999d:APAb7IQdeU6qs07h8CaiS7s5aMVNbp3mVQ=="
+  }
+ },
+ "count": 49,
+ "languageCounts": {
+  "en-us": {
+   "displayName": "English",
+   "count": 49
+  }
+ },
+ "filter": {
+  "facetList": {
+   "country": [
+    {
+     "term": "India",
+     "count": 49
+    }
+   ],
+   "tags": [
+    {
+     "term": "Advanced Data Science",
+     "count": 2
+    },
+    {
+     "term": "Architecture & Engineering",
+     "count": 5
+    },
+    {
+     "term": "Business Technology Solutions",
+     "count": 12
+    },
+    {
+     "term": "Decision Analytics",
+     "count": 3
+    },
+    {
+     "term": "Engineering",
+     "count": 1
+    },
+    {
+     "term": "IT",
+     "count": 5
+    },
+    {
+     "term": "Operations Support",
+     "count": 1
+    },
+    {
+     "term": "Platform Professional Services",
+     "count": 1
+    },
+    {
+     "term": "Product Management",
+     "count": 1
+    },
+    {
+     "term": "Specialized ECs",
+     "count": 1
+    }
+   ],
+   "tags4": [
+    {
+     "term": "Consulting",
+     "count": 13
+    },
+    {
+     "term": "Corporate Functions",
+     "count": 5
+    },
+    {
+     "term": "Enterprise",
+     "count": 1
+    },
+    {
+     "term": "Finance",
+     "count": 2
+    },
+    {
+     "term": "Human Resources",
+     "count": 1
+    },
+    {
+     "term": "Insights & Analytics",
+     "count": 1
+    },
+    {
+     "term": "IT",
+     "count": 10
+    },
+    {
+     "term": "Platform & Product",
+     "count": 3
+    },
+    {
+     "term": "Specialized Group",
+     "count": 1
+    },
+    {
+     "term": "Support Services",
+     "count": 1
+    },
+    {
+     "term": "Technology",
+     "count": 11
+    }
+   ]
+  },
+  "displayLimit": 10,
+  "brands": {
+   "all": [],
+   "shortlist": []
+  },
+  "categories": {
+   "all": [
+    {
+     "category": "Administrative",
+     "numJobs": 1
+    },
+    {
+     "category": "Business Technology Solutions",
+     "numJobs": 11
+    },
+    {
+     "category": "Consulting",
+     "numJobs": 12
+    },
+    {
+     "category": "Design",
+     "numJobs": 1
+    },
+    {
+     "category": "Finance",
+     "numJobs": 2
+    },
+    {
+     "category": "Human Resources",
+     "numJobs": 1
+    },
+    {
+     "category": "Information Technology",
+     "numJobs": 16
+    },
+    {
+     "category": "Operation",
+     "numJobs": 1
+    },
+    {
+     "category": "Platform Services",
+     "numJobs": 1
+    },
+    {
+     "category": "Project Management",
+     "numJobs": 1
+    },
+    {
+     "category": "Software Development",
+     "numJobs": 2
+    }
+   ],
+   "shortlist": [
+    {
+     "category": "Administrative",
+     "numJobs": 1
+    },
+    {
+     "category": "Business Technology Solutions",
+     "numJobs": 11
+    },
+    {
+     "category": "Consulting",
+     "numJobs": 12
+    },
+    {
+     "category": "Design",
+     "numJobs": 1
+    },
+    {
+     "category": "Finance",
+     "numJobs": 2
+    },
+    {
+     "category": "Human Resources",
+     "numJobs": 1
+    },
+    {
+     "category": "Information Technology",
+     "numJobs": 16
+    },
+    {
+     "category": "Operation",
+     "numJobs": 1
+    },
+    {
+     "category": "Platform Services",
+     "numJobs": 1
+    },
+    {
+     "category": "Project Management",
+     "numJobs": 1
+    },
+    {
+     "category": "Software Development",
+     "numJobs": 2
+    }
+   ]
+  },
+  "locations": {
+   "all": [
+    {
+     "city": "Bengaluru",
+     "state": "Karnataka",
+     "country": "India",
+     "count": 16
+    },
+    {
+     "city": "Chennai",
+     "state": "Tamil Nadu",
+     "country": "India",
+     "count": 1
+    },
+    {
+     "city": "Gurgaon",
+     "state": "Haryana",
+     "country": "India",
+     "count": 25
+    },
+    {
+     "city": "Noida",
+     "state": "Uttar Pradesh",
+     "country": "India",
+     "count": 3
+    },
+    {
+     "city": "Pune",
+     "state": "Maharashtra",
+     "country": "India",
+     "count": 45
+    }
+   ],
+   "shortlist": [
+    {
+     "city": "Bengaluru",
+     "state": "Karnataka",
+     "country": "India",
+     "count": 16
+    },
+    {
+     "city": "Chennai",
+     "state": "Tamil Nadu",
+     "country": "India",
+     "count": 1
+    },
+    {
+     "city": "Gurgaon",
+     "state": "Haryana",
+     "country": "India",
+     "count": 25
+    },
+    {
+     "city": "Noida",
+     "state": "Uttar Pradesh",
+     "country": "India",
+     "count": 3
+    },
+    {
+     "city": "Pune",
+     "state": "Maharashtra",
+     "country": "India",
+     "count": 45
+    }
+   ]
+  },
+  "experienceLevels": {
+   "all": [],
+   "shortlist": []
+  }
+ }
+}

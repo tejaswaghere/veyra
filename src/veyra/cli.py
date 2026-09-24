@@ -1,4 +1,4 @@
-"""Command-line entry point. So far: `validate-config` (M0), `explain <fixture|veyra_id|url>` (M2/M3)."""
+"""Command-line entry point: validate-config (M0), explain (M2/M3), probe + run --dry-run (M4)."""
 
 from __future__ import annotations
 
@@ -67,6 +67,113 @@ def _cmd_explain(args: argparse.Namespace) -> int:
     return 0
 
 
+def _load_or_report(config_dir: Path):
+    try:
+        return load_config(config_dir)
+    except ConfigError as e:
+        print(f"Config invalid ({len(e.errors)} error(s)):", file=sys.stderr)
+        for err in e.errors:
+            print(f"  - {err}", file=sys.stderr)
+        return None
+
+
+def _cmd_probe(args: argparse.Namespace) -> int:
+    """Hit one source live. --record saves the raw responses as fixtures before any parser exists (§6)."""
+    import json
+
+    from veyra.clock import SystemClock
+    from veyra.http import HttpClient, HttpError, redact
+    from veyra.sources.base import SourceError
+    from veyra.sources.registry import build_adapters
+
+    cfg = _load_or_report(args.config_dir)
+    if cfg is None:
+        return 1
+    with HttpClient(cfg.sources.http) as http:
+        try:
+            adapters = build_adapters(cfg, http, SystemClock(), only=[args.source])
+        except ValueError as e:
+            print(f"probe: {e}", file=sys.stderr)
+            return 2
+        for adapter in adapters:
+            if args.record:
+                out_dir = args.fixtures_dir / adapter.kind
+                out_dir.mkdir(parents=True, exist_ok=True)
+                for req in adapter.probe_requests():
+                    try:
+                        resp = http.request(req.method, req.url, params=req.params or None, json=req.json)
+                    except HttpError as e:
+                        print(f"{adapter.name}: {e}")
+                        continue
+                    try:
+                        body = json.dumps(resp.json(), indent=1, ensure_ascii=False) + "\n"
+                        suffix = ".json"
+                    except ValueError:
+                        body, suffix = resp.text, ".txt"
+                    path = (
+                        out_dir / f"{req.name}.{resp.status_code}{suffix}"
+                        if resp.status_code >= 400
+                        else (out_dir / f"{req.name}{suffix}")
+                    )
+                    path.write_text(body, encoding="utf-8")
+                    print(
+                        f"{adapter.name}: {req.method} {redact(req.url)} → HTTP {resp.status_code}, "
+                        f"{len(body):,} chars → {path}"
+                    )
+                continue
+            try:
+                postings = list(adapter.list_postings())
+            except (SourceError, NotImplementedError) as e:
+                print(f"{adapter.name}: {type(e).__name__}: {e}")
+                continue
+            print(f"{adapter.name}: {len(postings)} postings, {adapter.errors} skipped")
+            for p in postings[: args.show]:
+                when = p.published_at or p.posted_relative_text
+                print(f"  - {p.title} | {'; '.join(p.locations_raw)} | {when}")
+    return 0
+
+
+def _cmd_run(args: argparse.Namespace) -> int:
+    """Fetch → filter → enrich → dedupe/evaluate → select new. M4 supports --dry-run only: it prints the
+    digest to stdout and writes nothing (the Telegram sender and state commits arrive in M6/M7)."""
+    from veyra.clock import SystemClock
+    from veyra.dedupe import select_new
+    from veyra.health import load_health
+    from veyra.http import HttpClient
+    from veyra.runner import preview, run_sources
+    from veyra.sources.registry import build_adapters
+    from veyra.store.jsonl_store import JobStore
+
+    if not args.dry_run:
+        print(
+            "run: only --dry-run is available until the Telegram sender (M6) and state workflow (M7) exist",
+            file=sys.stderr,
+        )
+        return 2
+    cfg = _load_or_report(args.config_dir)
+    if cfg is None:
+        return 1
+    clock = SystemClock()
+    only = [s for s in (args.sources or "").split(",") if s.strip()] or None
+    store = JobStore.load(args.state_dir)  # read-only in a dry run: never saved
+    with HttpClient(cfg.sources.http) as http:
+        try:
+            adapters = build_adapters(cfg, http, clock, only=only)
+        except ValueError as e:
+            print(f"run: {e}", file=sys.stderr)
+            return 2
+        report = run_sources(
+            adapters,
+            store,
+            cfg,
+            clock=clock,
+            previous_health=load_health(args.state_dir),
+            baseline=args.baseline,
+        )
+    print(preview(report, select_new(store), store, cfg, now=report.started_at))
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="veyra", description="Find it early. Apply with intent.")
     parser.add_argument("--config-dir", type=Path, default=Path("config"), help="default: ./config")
@@ -77,6 +184,18 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("target", help="fixture.yaml, a veyra_id (vy_…) or a posting URL")
     p.add_argument("--state-dir", type=Path, default=Path(".state/state"), help="default: ./.state/state")
     p.set_defaults(func=_cmd_explain)
+    p = sub.add_parser("probe", help="fetch one source live (kind or kind:company); --record saves fixtures")
+    p.add_argument("source", help="e.g. greenhouse, greenhouse:pubmatic, jibe:zs")
+    p.add_argument("--record", action="store_true", help="save raw responses under --fixtures-dir/<kind>/")
+    p.add_argument("--fixtures-dir", type=Path, default=Path("tests/fixtures"))
+    p.add_argument("--show", type=int, default=10, help="postings to print (default 10)")
+    p.set_defaults(func=_cmd_probe)
+    p = sub.add_parser("run", help="run the pipeline (M4: --dry-run prints the digest, writes nothing)")
+    p.add_argument("--dry-run", action="store_true", help="print the digest to stdout; send and save nothing")
+    p.add_argument("--baseline", action="store_true", help="first run: the backlog instead of the digest")
+    p.add_argument("--sources", help="comma-separated kinds or names, e.g. greenhouse,lever,jibe:zs")
+    p.add_argument("--state-dir", type=Path, default=Path(".state/state"), help="default: ./.state/state")
+    p.set_defaults(func=_cmd_run)
     return parser
 
 

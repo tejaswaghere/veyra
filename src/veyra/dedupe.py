@@ -243,8 +243,24 @@ def select_new(store: JobStore) -> Selection:
     return Selection(shown, suppressed)
 
 
+def digest_order(records: list[JobRecord], cfg: VeyraConfig) -> list[JobRecord]:
+    """§8: (band, −rank, −fit, company, title) for `band_then_rank`; −rank alone for `rank`."""
+    if cfg.rules.ordering == "rank":
+        return sorted(records, key=lambda r: -r.last_eval["rank"])
+    return sorted(
+        records,
+        key=lambda r: (
+            BAND_ORDER[Band(r.last_eval["band"])],
+            -r.last_eval["rank"],
+            -r.last_eval["fit"],
+            r.company_display.lower(),
+            r.title.lower(),
+        ),
+    )
+
+
 def backlog(store: JobStore, limit: int = 10) -> list[JobRecord]:
-    """Baseline run's one-time "Backlog": the top open STRONG/GOOD jobs, in digest order."""
+    """Baseline run's one-time "Backlog": the top open STRONG/GOOD jobs, best first."""
     top = [
         r
         for r in store
