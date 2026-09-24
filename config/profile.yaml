@@ -1,0 +1,63 @@
+version: 1
+candidate:
+  batch_year: 2027
+  graduation: "2027-08"
+  available_fulltime_from: "2027-07"
+  open_to_internships: true
+  internship_available_from: "2027-01"
+
+roles:                      # matched against normalised title (lowercase, word-boundary regex allowed)
+  primary:   ["machine learning", "\\bml\\b", "\\bai\\b", "artificial intelligence", "deep learning",
+              "computer vision", "\\bnlp\\b", "natural language", "\\bllm", "generative", "gen ?ai",
+              "data scien", "applied scientist"]
+  adjacent:  ["python", "back ?-?end", "software engineer", "software developer", "software development engineer",
+              "\\bsde\\b", "data engineer", "data science engineer", "automation engineer", "ai applications"]
+  backup:    ["data analy", "\\bbi\\b", "business intelligence", "analytics engineer", "reporting analyst"]
+  ambiguous: ["associate engineer", "graduate engineer", "engineer trainee", "technology analyst",
+              "programmer analyst", "member of technical staff", "associate consultant", "full ?-?stack",
+              "\\banalyst\\b", "\\bengineer\\b", "\\bdeveloper\\b"]
+  include_backup_roles: true
+
+skills:
+  core:  [python, sql, machine learning]                      # weight 2
+  other: [pandas, numpy, scikit-learn, tensorflow, xgboost, aws, docker, flask, django,
+          rest api, git, mongodb, opencv, computer vision, generative ai, data analysis]   # weight 1
+  watch: [pytorch, kubernetes, spark, langchain, rag, llm, java, go, c++, azure, gcp,
+          airflow, kafka, power bi, tableau, fastapi]          # only used to show "Gap"
+  aliases:
+    machine learning: ["\\bml\\b", "machine-learning"]
+    scikit-learn: [sklearn, "scikit learn"]
+    rest api: ["rest apis?", restful]
+    generative ai: ["gen ?ai", "generative"]
+    computer vision: ["\\bcv\\b(?! ?/ ?resume)"]
+    aws: ["amazon web services"]
+
+experience:
+  target_max_years: 2        # 0–2 ideal
+  hard_reject_required_min_years: 3
+
+locations:
+  tiers:
+    1: {label: Pune,      bonus: 8, match: [pune, pimpri, chinchwad, pcmc, hinjewadi, hinjawadi, kharadi, magarpatta,
+                                            hadapsar, baner, balewadi, "viman nagar", yerwada, aundh, wakad, talawade]}
+    2: {label: Mumbai,    bonus: 5, match: [mumbai, "navi mumbai", thane, airoli, powai, vikhroli, belapur, goregaon]}
+    3: {label: Bangalore, bonus: 3, match: [bangalore, bengaluru, whitefield, "electronic city"]}
+    4: {label: Other India / Remote India, bonus: 1,
+        match: [hyderabad, chennai, noida, gurugram, gurgaon, delhi, kolkata, ahmedabad, kochi,
+                trivandrum, indore, coimbatore, jaipur, chandigarh, india]}
+  remote_india_tier: 4
+  remote_unscoped_tier: 4      # "Remote" with no country → tier 4 + flag remote_unclear
+  reject_outside_india: true
+
+salary:
+  enabled: true
+  mode: preference             # the only valid value in V1 (validator rejects anything else)
+  currency: INR
+  minimum_preference: 600000   # annual
+  strong_preference: 1000000
+  bonus_at_minimum: 2
+  bonus_at_strong: 4
+  below_minimum_penalty: 0
+  undisclosed_bonus: 0
+  use_estimated: false         # V1: must be false (validator enforces)
+  score_internship_stipends: false

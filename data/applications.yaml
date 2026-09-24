@@ -1,0 +1,4 @@
+# Applications log (HANDOFF §4). One entry per job:
+# - {job: vy_xxxxxxxxxx, status: saved|applied|oa|interview|rejected|offer|ignored, date: YYYY-MM-DD,
+#    ignored_reason: not_relevant|location|seniority|company|other, note: "..."}
+[]

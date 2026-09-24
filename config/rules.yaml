@@ -1,0 +1,61 @@
+version: 1
+gates:
+  seniority_reject: ["\\bsenior\\b", "\\bsr\\.?\\b", "\\blead\\b", "\\bprincipal\\b", "\\bstaff\\b", "\\bmanager\\b",
+                     "\\bdirector\\b", "\\bhead\\b", "\\barchitect\\b", "\\bvp\\b", "vice president", "\\bavp\\b", "\\bchief\\b"]
+  seniority_exceptions: ["member of technical staff"]   # handled by the mts_style ladder instead
+  multi_level_titles_review: true      # "Senior/Software Engineer" → review, not reject
+  entry_level_title_tokens: ["associate software engineer", "associate engineer", "\\bgraduate\\b", trainee,
+                             "\\bjunior\\b", "\\bjr\\.?\\b", "new grad", "university grad", "early career"]
+                                       # bank ladder takes precedence for bank companies (Associate ≠ entry there)
+  non_technical_reject: [sales, "account executive", "account manager", recruiter, "talent acquisition", "\\bhr\\b",
+                         payroll, accountant, "customer support", "customer success", marketing, legal, "business development",
+                         "instructional designer", treasury]
+  off_target_technical_reject: [asic, "\\brtl\\b", "physical design", "formal verification", analog, "layout design",
+                                "memory circuit", pcie, mechanical, civil, electrical, hvac, "network engineer"]
+  technical_override_tokens: [engineer, developer, scientist, "data", "\\bml\\b", "\\bai\\b", software]
+  level_ladders:
+    roman:      {"i": entry, "1": entry, "ii": review, "2": review, "iii": reject, "iv": reject, "v": reject}
+    mts_style:  {amts: entry, mts: review, "member of technical staff": review, smts: reject, lmts: reject, pmts: reject}
+    bank:
+      companies: [barclays, deutsche-bank, citi, ubs, hsbc, bny]
+      titles: {"graduate analyst": entry, analyst: entry, "\\bas\\b": review, associate: review,
+               avp: reject, "assistant vice president": reject, "\\bvp\\b": reject, director: reject}
+  experience:
+    preferred_markers: [preferred, "nice to have", ideally, "a plus", "is a plus", bonus, desirable, advantageous]
+    required_markers: [must, minimum, "at least", required, mandatory, "should have", need]
+    fresher_markers: [fresher, freshers, "new grad", "new college grad", "recent graduate", "graduate engineer",
+                      "graduate trainee", "entry level", "entry-level", "early career", campus, trainee, apprentice,
+                      apprenticeship, internship, intern]
+  batch:
+    enabled: true
+    immediate_joiner_markers: ["immediate joiner", "immediate joining", "join immediately", "immediately available"]
+
+fit:
+  role_points: {primary: 50, adjacent: 35, backup: 20, ambiguous: 25, ambiguous_with_skill_evidence: 35}
+  ambiguous_skill_evidence_min_core: 2
+  experience_points: {explicit_fresher: 25, zero_to_two: 22, entry_level_title_unstated: 20,
+                      unstated: 14, stretch: 10, preferred_3plus: 6}
+  skills: {max_points: 25, core_weight: 2, other_weight: 1, saturation: 8, no_description_points: 12,
+           partial_description_floor: 12}   # e.g. Adzuna snippets: max(floor, computed)
+
+preference:
+  cap_min: -10
+  cap_max: 15
+  internship_ppo_bonus: 2
+  immediate_joiner_penalty: -5
+
+urgency:
+  hours: {high: 24, medium: 72, low: 168}
+  adjust: {high: 3, medium: 1, low: 0, stale: -8, unknown: 0}
+
+bands: {strong: 80, good: 65, review: 55}
+ordering: band_then_rank          # or: rank
+
+digest:
+  top_n: 8                        # detailed entries (strong first, then good)
+  compact_good_max: 5
+  review_max: 5
+  attach_csv: true
+  send_when_empty: true           # heartbeat
+  timezone: Asia/Kolkata
+  show_gaps: true

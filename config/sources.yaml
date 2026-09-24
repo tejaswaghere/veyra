@@ -1,0 +1,414 @@
+version: 1
+http:
+  user_agent: "Veyra/0.1 (personal job alerts; low volume)"
+  timeout_seconds: 20
+  per_host_min_interval_seconds: 1.0
+  max_retries: 2
+sources:
+  greenhouse: {enabled: true, fetch_pay_transparency: false}
+  lever:      {enabled: true}
+  jibe:       {enabled: true, page_limit: 100, max_pages: 5}
+  workday:    {enabled: true, page_size: 20, max_pages_full: 15, max_pages_per_query: 3,
+               max_detail_fetches_per_company: 25, global_backoff_seconds: 60}
+  adzuna:
+    enabled: true
+    country: in
+    max_days_old: 2
+    results_per_page: 50
+    budget: {per_day: 40, per_week: 900, per_month: 2300}   # below Adzuna defaults 250/1000/2500
+    what: ["machine learning engineer", "ai engineer", "data scientist", "python developer",
+           "software engineer fresher", "data engineer", "computer vision", "nlp engineer"]
+    where: [Pune, Mumbai, Bangalore]
+  email_alerts:
+    enabled: false                  # turned on in M9
+    imap_host: imap.gmail.com
+    mailbox: INBOX
+    lookback_days: 2
+    parsers:
+      linkedin: {enabled: true, senders: ["jobalerts-noreply@linkedin.com"]}   # verify against your own alert headers
+
+companies:            # generated in M0 from docs/companies_validated.csv, then hand-maintained
+  # P1 · keep · V1
+  - id: nvidia
+    name: NVIDIA
+    aliases: [nvidia]
+    category: product
+    boost: 2
+    enabled: true
+    source: {type: workday, host: nvidia.wd5.myworkdayjobs.com, tenant: nvidia, site: NVIDIAExternalCareerSite, mode: full}
+  # P3 · keep – reclassify to Bangalore-centric · none (alerts + Adzuna)
+  - id: cisco
+    name: Cisco
+    aliases: [cisco]
+    category: product
+    boost: 0
+    enabled: true
+    source: {type: none}
+  # P1 · keep · V1
+  - id: redhat
+    name: Red Hat
+    aliases: [red hat, redhat, red hat india]
+    category: product
+    boost: 1
+    enabled: true
+    source: {type: workday, host: redhat.wd5.myworkdayjobs.com, tenant: redhat, site: jobs, mode: full}
+  # P2 · keep · V1
+  - id: broadcom
+    name: "Broadcom (VMware)"
+    aliases: [broadcom, vmware]
+    category: product
+    boost: 0
+    enabled: true
+    source: {type: workday, host: broadcom.wd1.myworkdayjobs.com, tenant: broadcom, site: External_Career, mode: full}
+  # P1 · replace (Veritas data-protection business merged into Cohesity, Dec 2024) · V1 (confirm Workday site name first)
+  - id: cohesity
+    name: Cohesity
+    aliases: [cohesity]
+    category: product
+    boost: 1
+    enabled: false
+    source: {type: workday, host: cohesity.wd5.myworkdayjobs.com, tenant: cohesity, site: TBD, mode: full}
+  # P2 · replace (spin-off from the Veritas–Cohesity deal) · V1
+  - id: arctera
+    name: Arctera
+    aliases: [arctera]
+    category: product
+    boost: 0
+    enabled: true
+    source: {type: workday, host: veritas.wd1.myworkdayjobs.com, tenant: veritas, site: Arctera, mode: full}
+  # P3 · investigate · none
+  - id: bmc
+    name: BMC Software / BMC Helix
+    aliases: [bmc software, bmc helix]
+    category: product
+    boost: 0
+    enabled: true
+    source: {type: none}
+  # P1 · keep · V1
+  - id: pubmatic
+    name: PubMatic
+    aliases: [pubmatic]
+    category: product
+    boost: 1
+    enabled: true
+    source: {type: greenhouse, board: pubmatic}
+  # P2 · keep · V1
+  - id: druva
+    name: Druva
+    aliases: [druva]
+    category: product
+    boost: 0
+    enabled: true
+    source: {type: greenhouse, board: druva}
+  # P3 · investigate · none (alerts + Adzuna)
+  - id: persistent-systems
+    name: Persistent Systems
+    aliases: [persistent systems, persistentsystems, persistent]
+    category: product_engineering
+    boost: 0
+    enabled: true
+    source: {type: none}
+  # P3 · investigate · V1.5 candidate (SuccessFactors sitemap)
+  - id: amdocs
+    name: Amdocs
+    aliases: [amdocs]
+    category: product
+    boost: 0
+    enabled: true
+    source: {type: none}
+  # P3 · demote (watchlist name only) · none
+  - id: cybage
+    name: Cybage
+    aliases: [cybage, cybage software]
+    category: product_engineering
+    boost: 0
+    enabled: true
+    source: {type: none}
+  # P3 · keep (watchlist name only) · none
+  - id: xoriant
+    name: Xoriant
+    aliases: [xoriant]
+    category: product_engineering
+    boost: 0
+    enabled: true
+    source: {type: none}
+  # P3 · demote · V1.5 candidate (generic RSS)
+  - id: creliohealth
+    name: CrelioHealth
+    aliases: [creliohealth]
+    category: product
+    boost: 0
+    enabled: true
+    source: {type: none}
+  # P3 · demote (watchlist name only) · none
+  - id: talentica-software
+    name: Talentica Software
+    aliases: [talentica software, talenticasoftware]
+    category: product_engineering
+    boost: 0
+    enabled: true
+    source: {type: none}
+  # P1 · keep · V1 (Jibe adapter)
+  - id: zs
+    name: ZS
+    aliases: [zs, zs associates]
+    category: analytics_consulting
+    boost: 1
+    enabled: true
+    source: {type: jibe, base: "https://jobs.zs.com"}
+  # P1 · keep · V1
+  - id: crowdstrike
+    name: CrowdStrike
+    aliases: [crowdstrike]
+    category: product
+    boost: 2
+    enabled: true
+    source: {type: workday, host: crowdstrike.wd5.myworkdayjobs.com, tenant: crowdstrike, site: crowdstrikecareers, mode: full}
+  # P1 · keep · V1
+  - id: mastercard
+    name: Mastercard
+    aliases: [mastercard]
+    category: fintech_gcc
+    boost: 2
+    enabled: true
+    source: {type: workday, host: mastercard.wd1.myworkdayjobs.com, tenant: mastercard, site: CorporateCareers, mode: full}
+  # P2 · keep · V1.5 (SuccessFactors sitemap)
+  - id: john-deere
+    name: John Deere
+    aliases: [john deere, johndeere]
+    category: gcc_industrial
+    boost: 0
+    enabled: true
+    source: {type: none}
+  # P2 · keep · V1.5 (Eightfold spike)
+  - id: siemens
+    name: Siemens
+    aliases: [siemens]
+    category: gcc_industrial
+    boost: 0
+    enabled: true
+    source: {type: none}
+  # P2 · keep · V1.5 (Eightfold spike)
+  - id: eaton
+    name: Eaton
+    aliases: [eaton]
+    category: gcc_industrial
+    boost: 0
+    enabled: true
+    source: {type: none}
+  # P2 · keep · V1 (Jibe adapter, same code as ZS)
+  - id: avalara
+    name: Avalara
+    aliases: [avalara]
+    category: fintech
+    boost: 0
+    enabled: true
+    source: {type: jibe, base: "https://careers.avalara.com"}
+  # P1 · keep · V1
+  - id: fiserv
+    name: Fiserv
+    aliases: [fiserv]
+    category: fintech_gcc
+    boost: 1
+    enabled: true
+    source: {type: workday, host: fiserv.wd5.myworkdayjobs.com, tenant: fiserv, site: EXT, mode: search, search_texts: [machine learning, data scientist, python, software engineer, analyst]}
+  # P1 · keep · V1 (via Workday, not the Radancy site)
+  - id: barclays
+    name: Barclays
+    aliases: [barclays]
+    category: bfsi_gcc
+    boost: 2
+    enabled: true
+    source: {type: workday, host: barclays.wd3.myworkdayjobs.com, tenant: barclays, site: External_Career_Site_Barclays, mode: search, search_texts: [machine learning, data scientist, python, software engineer, analyst]}
+  # P1 · keep · V1
+  - id: deutsche-bank
+    name: Deutsche Bank
+    aliases: [deutsche bank, deutschebank, deutsche india]
+    category: bfsi_gcc
+    boost: 2
+    enabled: true
+    source: {type: workday, host: db.wd3.myworkdayjobs.com, tenant: db, site: DBWebsite, mode: search, search_texts: [machine learning, data scientist, python, software engineer, analyst]}
+  # P3 · keep (watchlist name only) · none
+  - id: ubs
+    name: UBS
+    aliases: [ubs]
+    category: bfsi_gcc
+    boost: 0
+    enabled: true
+    source: {type: none}
+  # P2 · keep · V1.5 (Eightfold spike)
+  - id: bny
+    name: BNY
+    aliases: [bny, bny mellon, bank of new york mellon]
+    category: bfsi_gcc
+    boost: 0
+    enabled: true
+    source: {type: none}
+  # P2 · keep · V1.5 (Eightfold spike)
+  - id: hsbc
+    name: HSBC
+    aliases: [hsbc]
+    category: bfsi_gcc
+    boost: 0
+    enabled: true
+    source: {type: none}
+  # P1 · keep · V1 (via Workday, not the Radancy site)
+  - id: citi
+    name: Citi
+    aliases: [citi, citibank, citigroup, citicorp services india]
+    category: bfsi_gcc
+    boost: 2
+    enabled: true
+    source: {type: workday, host: citi.wd5.myworkdayjobs.com, tenant: citi, site: "2", mode: search, search_texts: [machine learning, data scientist, python, software engineer, analyst]}
+  # P3 · investigate · none
+  - id: nice
+    name: NICE
+    aliases: [nice]
+    category: product
+    boost: 0
+    enabled: true
+    source: {type: none}
+  # P2 · keep · V1
+  - id: fis
+    name: FIS
+    aliases: [fis, fis global, fidelity national information services]
+    category: fintech
+    boost: 0
+    enabled: true
+    source: {type: workday, host: fis.wd5.myworkdayjobs.com, tenant: fis, site: SearchJobs, mode: full}
+  # P2 · keep – reclassify to Bangalore-centric · V1.5 (SuccessFactors sitemap)
+  - id: sap
+    name: SAP
+    aliases: [sap, sap labs]
+    category: product
+    boost: 0
+    enabled: true
+    source: {type: none}
+  # P3 · investigate · none
+  - id: dassault-systemes
+    name: "Dassault Systèmes"
+    aliases: ["dassault systèmes", "dassaultsystèmes", dassault systemes, dassault]
+    category: product
+    boost: 0
+    enabled: true
+    source: {type: none}
+  # P3 · investigate · V1.5 (Oracle Recruiting Cloud spike)
+  - id: oracle
+    name: Oracle
+    aliases: [oracle]
+    category: product
+    boost: 0
+    enabled: true
+    source: {type: none}
+  # P3 · keep – reclassify (not a Pune company) · V1.5 (Eightfold spike)
+  - id: microsoft
+    name: Microsoft
+    aliases: [microsoft]
+    category: product
+    boost: 0
+    enabled: true
+    source: {type: none}
+  # P2 · keep – reclassify (Noida/Bengaluru) · V1
+  - id: adobe
+    name: Adobe
+    aliases: [adobe]
+    category: product
+    boost: 0
+    enabled: true
+    source: {type: workday, host: adobe.wd5.myworkdayjobs.com, tenant: adobe, site: external_experienced, mode: search, search_texts: [machine learning, data scientist, python, software engineer, analyst]}
+  # P2 · keep – reclassify (Bengaluru/Hyderabad) · V1
+  - id: salesforce
+    name: Salesforce
+    aliases: [salesforce]
+    category: product
+    boost: 0
+    enabled: true
+    source: {type: workday, host: salesforce.wd12.myworkdayjobs.com, tenant: salesforce, site: External_Career_Site, mode: search, search_texts: [machine learning, data scientist, python, software engineer, analyst]}
+  # P3 · investigate · none until the India source is found
+  - id: thoughtworks
+    name: Thoughtworks
+    aliases: [thoughtworks]
+    category: consulting
+    boost: 0
+    enabled: true
+    source: {type: none}
+  # P2 · keep · V1 (Workday with search_texts)
+  - id: accenture
+    name: Accenture
+    aliases: [accenture]
+    category: it_services
+    boost: 0
+    enabled: true
+    source: {type: workday, host: accenture.wd103.myworkdayjobs.com, tenant: accenture, site: AccentureCareers, mode: search, search_texts: [machine learning, data scientist, python, software engineer, analyst]}
+  # P3 · keep (watchlist + drives) · none
+  - id: cognizant
+    name: Cognizant
+    aliases: [cognizant]
+    category: it_services
+    boost: 0
+    enabled: true
+    source: {type: none}
+  # P3 · keep (watchlist + drives) · V1.5 candidate (SuccessFactors)
+  - id: capgemini
+    name: Capgemini
+    aliases: [capgemini]
+    category: it_services
+    boost: 0
+    enabled: true
+    source: {type: none}
+  # P3 · keep (drive watch, not postings) · V1.5 (page-change watcher)
+  - id: tcs
+    name: TCS
+    aliases: [tcs, tata consultancy services]
+    category: it_services
+    boost: 0
+    enabled: true
+    source: {type: none}
+  # P3 · keep (drive watch) · V1.5 (page-change watcher)
+  - id: infosys
+    name: Infosys
+    aliases: [infosys]
+    category: it_services
+    boost: 0
+    enabled: true
+    source: {type: none}
+  # P3 · keep (drive watch) · V1.5 (page-change watcher)
+  - id: wipro
+    name: Wipro
+    aliases: [wipro]
+    category: it_services
+    boost: 0
+    enabled: true
+    source: {type: none}
+  # P1 · add · V1
+  - id: qualys
+    name: Qualys
+    aliases: [qualys]
+    category: product
+    boost: 1
+    enabled: true
+    source: {type: workday, host: qualys.wd5.myworkdayjobs.com, tenant: qualys, site: Careers, mode: full}
+  # P2 · add · V1
+  - id: mindtickle
+    name: Mindtickle
+    aliases: [mindtickle]
+    category: product
+    boost: 0
+    enabled: true
+    source: {type: lever, site: mindtickle}
+  # P2 · add · V1.5 (Oracle Recruiting Cloud spike)
+  - id: icertis
+    name: Icertis
+    aliases: [icertis]
+    category: product
+    boost: 0
+    enabled: true
+    source: {type: none}
+  # P1 · add · V1.5 (SuccessFactors sitemap)
+  - id: vois
+    name: "VOIS (Vodafone Intelligent Solutions)"
+    aliases: [vois, vodafone intelligent solutions]
+    category: gcc
+    boost: 2
+    enabled: true
+    source: {type: none}
