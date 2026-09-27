@@ -17,10 +17,11 @@ from veyra.cli import main
 from veyra.clock import FixedClock
 from veyra.config import VeyraConfig, load_config
 from veyra.dedupe import select_new
+from veyra.digest.render import health_line, render_digest
 from veyra.health import empty, finalize, load_health, save_health
 from veyra.http import HttpClient
 from veyra.models import Completeness, DatePrecision, RawPosting
-from veyra.runner import health_footer, preview, run_sources
+from veyra.runner import run_sources
 from veyra.sources import broad_filter
 from veyra.sources.base import ProbeRequest, SourceAdapter, SourceError
 from veyra.sources.registry import build_adapters
@@ -162,9 +163,9 @@ def test_failing_adapter_does_not_stop_the_run(cfg: VeyraConfig, http) -> None:
     assert health["fake:crash"].status == "failed" and "KeyError" in health["fake:crash"].last_error
     assert len(store) == 1
 
-    text = preview(report, select_new(store), store, cfg, now=NOW)
-    assert "Machine Learning Engineer — Acme — Pune" in text
-    assert "⚠ fake:bad failed 2× (SourceError: GET https://x.example/jobs: HTTP 503)" in text
+    (text,) = render_digest(select_new(store).shown, report.health, cfg, now=NOW, eligible=1, attached=False)
+    assert "<b>Machine Learning Engineer</b> — Acme — Pune" in text
+    assert "⚠ fake:bad failed 2× (HTTP 503)" in text and "⚠ fake:crash failed (KeyError)" in text
     assert "Sources 1/3 OK" in text
 
 
@@ -177,7 +178,7 @@ def test_counts_filter_enrich_budget_and_partial(cfg: VeyraConfig, http) -> None
     assert (h.retrieved, h.passed_broad_filter, h.enriched, h.eligible, h.new) == (5, 3, 2, 3, 3)
     assert adapter.enriched == ["1", "boom"]  # budget 2; the failed detail fetch keeps the list posting
     assert h.status == "partial" and report.notes["fake:acme"]
-    assert "⚠ fake:acme partial" in health_footer(report.health)
+    assert "⚠ fake:acme partial" in health_line(report.health)
 
 
 def test_enrich_budget_goes_to_newest_and_skips_stored_jds(cfg: VeyraConfig, http) -> None:
@@ -267,12 +268,18 @@ def test_cli_dry_run_prints_a_digest_and_writes_nothing(tmp_path: Path, capsys, 
                  "--state-dir", str(state)])  # fmt: skip
     out = capsys.readouterr().out
     assert code == 0
-    assert out.startswith("Veyra · Morning Radar (dry run)")
+    assert out.startswith("----- message 1/")
+    assert "<b>Veyra · Morning Radar</b>" in out
     assert "Sources 5/5 OK" in out
-    assert "Apply: https://" in out
+    assert '<a href="https://' in out and "attachment veyra.csv" in out
+    assert "Source health" in out
     assert not state.exists()  # a dry run never writes state
 
 
-def test_cli_run_without_dry_run_is_not_available_yet(capsys) -> None:
+def test_cli_run_needs_telegram_credentials(capsys, monkeypatch, tmp_path: Path) -> None:
+    monkeypatch.chdir(tmp_path)  # no .env here
+    monkeypatch.delenv("TELEGRAM_BOT_TOKEN", raising=False)
+    monkeypatch.delenv("TELEGRAM_CHAT_ID", raising=False)
     assert main(["--config-dir", str(CONFIG_DIR), "run"]) == 2
-    assert "--dry-run" in capsys.readouterr().err
+    err = capsys.readouterr().err
+    assert "TELEGRAM_BOT_TOKEN" in err and "--dry-run" in err

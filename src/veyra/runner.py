@@ -8,7 +8,8 @@ has a JD is not fetched again. Phase 1 only *reads* the store.
 Phase 2 – ingest, serially and in adapter order (deterministic): dedupe + evaluation into the store.
 Closures are then inferred only from FULL sources whose run was `ok`.
 
-`preview()` is a plain-text digest for `veyra run --dry-run`; the Telegram renderer arrives in M6.
+Then `compose()` builds what to send (digest or baseline Backlog, CSV, Sunday weekly) and `finish()` persists
+the run whether or not Telegram worked (§11).
 """
 
 from __future__ import annotations
@@ -18,17 +19,21 @@ from collections.abc import Sequence
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from datetime import datetime
+from pathlib import Path
+from zoneinfo import ZoneInfo
 
 from veyra.clock import Clock
 from veyra.config import VeyraConfig
-from veyra.dedupe import Ingested, Selection, backlog, digest_order, ingest
-from veyra.evaluate.explain import explain_record, render_line
-from veyra.health import empty, finalize
-from veyra.models import Band, Completeness, JobRecord, RawPosting, SourceHealth
+from veyra.dedupe import Ingested, backlog, ingest, select_new
+from veyra.digest.csv_export import rows_for, to_csv
+from veyra.digest.render import render_backlog, render_digest
+from veyra.health import empty, finalize, load_health, save_health
+from veyra.models import Completeness, JobRecord, RawPosting, SourceHealth
 from veyra.normalize.dates import parse_workday_posted
+from veyra.reports.weekly import is_weekly_day, render_weekly
 from veyra.sources import broad_filter
 from veyra.sources.base import SourceAdapter
-from veyra.store.jsonl_store import JobStore, infer_closures
+from veyra.store.jsonl_store import JobStore, append_run, archive_stale, infer_closures, write_jd_day
 
 ERROR_MAX_CHARS = 300
 MAX_PARALLEL_SOURCES = 4  # different hosts; per-host spacing is still enforced by HttpClient
@@ -148,23 +153,6 @@ def run_sources(
     return report
 
 
-# ── dry-run preview (plain text; the Telegram HTML digest is M6) ──────────────────────────────────────────
-
-
-def health_footer(health: Sequence[SourceHealth]) -> str:
-    ok = sum(1 for h in health if h.status == "ok")
-    parts = [f"Sources {ok}/{len(health)} OK"]
-    for h in health:
-        if h.status == "failed":
-            times = f" {h.consecutive_failures}×" if h.consecutive_failures > 1 else ""
-            parts.append(f"⚠ {h.source} failed{times} ({h.last_error})")
-        elif h.status == "warn_zero":
-            parts.append(f"⚠ {h.source} 0 retrieved (usually {max(h.recent_retrieved[:-1] or [0])}+)")
-        elif h.status == "partial":
-            parts.append(f"⚠ {h.source} partial")
-    return " · ".join(parts)
-
-
 def health_table(health: Sequence[SourceHealth], notes: dict[str, list[str]] | None = None) -> str:
     """One row per source: what it retrieved, what survived each stage, time and errors."""
     head = ("source", "status", "retr", "filt", "enr", "elig", "new", "secs", "errs")
@@ -190,61 +178,80 @@ def health_table(health: Sequence[SourceHealth], notes: dict[str, list[str]] | N
     return "\n".join(lines)
 
 
-def _entry(n: int, rec: JobRecord, now: datetime) -> list[str]:
-    e = explain_record(rec, now=now)
-    salary = rec.last_eval.get("salary_display") or "₹ Not disclosed"
-    where = ", ".join(rec.locations[:3]) or "location unknown"
-    apply = rec.sources[0].url if rec.sources else rec.canonical_url
-    lines = [f"{n}. {rec.title} — {rec.company_display} — {where}",
-             f"   Fit {e.fit} · {salary} · {e.freshness.split(' (')[0]} · {rec.veyra_id}"]  # fmt: skip
-    if line := render_line(e):
-        lines.append(f"   {line}")
-    lines.append(f"   Apply: {apply}")
-    return lines
+# ── compose what to send, and persist the run ─────────────────────────────────────────────────────────────
 
 
-def preview(
-    report: RunReport, selection: Selection, store: JobStore, cfg: VeyraConfig, *, now: datetime
-) -> str:
-    if report.baseline:
-        top = backlog(store)
-        lines = [f"Veyra · Backlog (baseline, dry run) — top {len(top)} open strong/good jobs", ""]
-        for n, rec in enumerate(top, 1):
-            lines += _entry(n, rec, now)
-        return "\n".join([*lines, "", "📊 " + health_footer(report.health)])
+@dataclass
+class Outgoing:
+    messages: list[str]  # the digest (or the baseline Backlog), already split for Telegram
+    csv: bytes | None  # the attachment, when enabled and non-empty
+    csv_rows: int
+    weekly: str | None  # Sundays only
+    to_mark: list[JobRecord]  # set notified_at on these once the messages were sent
 
-    shown = digest_order(selection.shown, cfg)
-    by_band = {
-        b: [r for r in shown if r.last_eval["band"] == b] for b in (Band.STRONG, Band.GOOD, Band.REVIEW)
+    @property
+    def csv_name(self) -> str:
+        return "veyra.csv"
+
+
+def eligible_records(report: RunReport, *, include_rejected: bool = False) -> list[JobRecord]:
+    return rows_for([i.record for i in report.ingested], include_rejected=include_rejected)
+
+
+def compose(
+    report: RunReport, store: JobStore, cfg: VeyraConfig, *, now: datetime, include_rejected: bool = False
+) -> Outgoing:
+    weekly = render_weekly(report.health, cfg, now=now) if is_weekly_day(now, cfg) else None
+    if report.baseline:  # ingest already marked every job notified; send the one-time Backlog instead
+        return Outgoing(render_backlog(backlog(store), report.health, cfg, now=now), None, 0, weekly, [])
+
+    selection = select_new(store)
+    rows = eligible_records(report, include_rejected=include_rejected)
+    eligible = sum(1 for r in rows if r.last_eval.get("decision") != "reject")
+    attach = cfg.rules.digest.attach_csv and bool(rows)
+    messages = render_digest(selection.shown, report.health, cfg, now=now, eligible=eligible, attached=attach)
+    if not selection.shown and not cfg.rules.digest.send_when_empty:
+        messages = []
+    return Outgoing(
+        messages, to_csv(rows, cfg, now=now) if attach else None, len(rows), weekly, selection.to_mark
+    )
+
+
+def finish(
+    report: RunReport,
+    store: JobStore,
+    cfg: VeyraConfig,
+    state_dir: Path,
+    *,
+    now: datetime,
+    sent: bool,
+    shown: int,
+    duration_s: float,
+) -> dict:
+    """Persist everything, whether or not Telegram worked (§11): archive, jobs, JD archive, health, runs."""
+    archived = archive_stale(store, state_dir, now=now)
+    store.save(state_dir)
+    day = now.astimezone(ZoneInfo(cfg.rules.digest.timezone)).date()
+    jd_written = write_jd_day(state_dir, day, report.jd_entries)
+    save_health(state_dir, {**load_health(state_dir), **{h.source: h for h in report.health}})
+    bands: dict[str, int] = {}
+    for i in report.ingested:
+        band = i.record.last_eval.get("band", "below")
+        bands[band] = bands.get(band, 0) + 1
+    summary = {
+        "run_at": now.astimezone(ZoneInfo("UTC")).isoformat(),
+        "baseline": report.baseline,
+        "sent": sent,
+        "shown": shown,
+        "sources": {
+            h.source: {"status": h.status, "retrieved": h.retrieved, "new": h.new} for h in report.health
+        },
+        "bands": dict(sorted(bands.items())),
+        "duplicates_linked": sum(1 for i in report.ingested if i.created and i.record.probable_duplicate_of),
+        "closed_suspected": len(report.closed),
+        "archived": len(archived),
+        "jd_archived": len(report.jd_entries) if jd_written else 0,
+        "duration_s": round(duration_s, 1),
     }
-    d = cfg.rules.digest
-    lines = [f"Veyra · Morning Radar (dry run) — {now:%a %d %b}"]
-    if not shown:
-        lines.append("0 new relevant jobs today")
-    else:
-        strong, good, review = (len(by_band[b]) for b in (Band.STRONG, Band.GOOD, Band.REVIEW))
-        lines.append(f"{len(shown)} new · {strong} strong · {good} good · {review} to review")
-        detailed = [*by_band[Band.STRONG], *by_band[Band.GOOD]][: d.top_n]
-        n = 0
-        for band, header in ((Band.STRONG, "🔥 Strong matches"), (Band.GOOD, "👍 Good matches")):
-            recs = [r for r in detailed if r.last_eval["band"] == band]
-            if recs:
-                lines += ["", header]
-                for rec in recs:
-                    n += 1
-                    lines += _entry(n, rec, now)
-        rest = [r for r in by_band[Band.GOOD] if r not in detailed][: d.compact_good_max]
-        for rec in rest:
-            n += 1
-            lines.append(f"{n}. {rec.title} — {rec.company_display} · Fit {rec.last_eval['fit']}")
-        review = by_band[Band.REVIEW][: d.review_max]
-        if review:
-            lines += ["", f"🔎 Review ({len(by_band[Band.REVIEW])}): "
-                      + " · ".join(f"{r.title} — {r.company_display}" for r in review)]  # fmt: skip
-    eligible = sum(1 for i in report.ingested if i.record.last_eval["decision"] != "reject")
-    lines += [
-        "",
-        "📊 " + health_footer(report.health),
-        f"📎 {eligible} eligible this run (CSV attachment arrives in M6)",
-    ]
-    return "\n".join(lines)
+    append_run(state_dir, summary)
+    return summary

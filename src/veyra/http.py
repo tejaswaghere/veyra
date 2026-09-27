@@ -13,6 +13,7 @@ also kept per thread, so each source's health reports only its own errors.
 from __future__ import annotations
 
 import email.utils
+import re
 import ssl
 import threading
 import time
@@ -36,11 +37,15 @@ def _ssl_context() -> ssl.SSLContext:
     return httpx.create_ssl_context()
 
 
+_BOT_TOKEN_PATH = re.compile(r"/bot[^/]+")
+
+
 def redact(url: str) -> str:
-    """scheme://host/path – no query string, no fragment, no userinfo."""
+    """scheme://host/path – no query string, no fragment, no userinfo, and a Telegram `/bot<token>` path
+    segment masked."""
     parts = urlsplit(url)
     host = parts.hostname or ""
-    return f"{parts.scheme}://{host}{parts.path}"
+    return f"{parts.scheme}://{host}{_BOT_TOKEN_PATH.sub('/bot***', parts.path)}"
 
 
 class HttpError(Exception):
@@ -150,6 +155,8 @@ class HttpClient:
         *,
         params: Mapping[str, Any] | None = None,
         json: Any = None,
+        data: Mapping[str, Any] | None = None,
+        files: Mapping[str, Any] | None = None,
         headers: Mapping[str, str] | None = None,
         retry_429: bool = True,
     ) -> httpx.Response:
@@ -164,7 +171,9 @@ class HttpClient:
             with self._lock:
                 self.requests += 1
             try:
-                resp = self._client.request(method, url, params=params, json=json, headers=headers)
+                resp = self._client.request(
+                    method, url, params=params, json=json, data=data, files=files, headers=headers
+                )
             except httpx.TransportError as e:
                 self._count_error()
                 if attempt + 1 < attempts:

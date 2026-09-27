@@ -1,4 +1,4 @@
-"""Command-line entry point: validate-config (M0), explain (M2/M3), probe + run --dry-run (M4)."""
+"""Command-line entry point: validate-config (M0), explain (M2/M3), probe (M4), run + telegram-test (M6)."""
 
 from __future__ import annotations
 
@@ -135,28 +135,34 @@ def _cmd_probe(args: argparse.Namespace) -> int:
 
 
 def _cmd_run(args: argparse.Namespace) -> int:
-    """Fetch → filter → enrich → dedupe/evaluate → select new. M4 supports --dry-run only: it prints the
-    digest to stdout and writes nothing (the Telegram sender and state commits arrive in M6/M7)."""
+    """fetch → filter → enrich → dedupe/evaluate → select → render → send → mark notified → save (§1, §11).
+
+    --dry-run prints the messages that would be sent and writes nothing. Otherwise Telegram credentials come
+    from the environment or a local .env; `notified_at` is set only after the send succeeded, and the state is
+    saved either way (a failed send exits 1 so the scheduled workflow shows the failure)."""
     from veyra.clock import SystemClock
-    from veyra.dedupe import select_new
+    from veyra.digest.telegram import TelegramSender
     from veyra.health import load_health
     from veyra.http import HttpClient
-    from veyra.runner import health_table, preview, run_sources
+    from veyra.runner import compose, finish, health_table, run_sources
+    from veyra.secrets import MissingSecret, load_dotenv, telegram_credentials
     from veyra.sources.registry import build_adapters
-    from veyra.store.jsonl_store import JobStore
+    from veyra.store.jsonl_store import JobStore, deliver
 
-    if not args.dry_run:
-        print(
-            "run: only --dry-run is available until the Telegram sender (M6) and state workflow (M7) exist",
-            file=sys.stderr,
-        )
-        return 2
     cfg = _load_or_report(args.config_dir)
     if cfg is None:
         return 1
+    creds = None
+    if not args.dry_run:
+        load_dotenv()
+        try:
+            creds = telegram_credentials()
+        except MissingSecret as e:
+            print(f"run: {e}. Use --dry-run to preview without sending.", file=sys.stderr)
+            return 2
     clock, started = SystemClock(), time.perf_counter()
     only = [s for s in (args.sources or "").split(",") if s.strip()] or None
-    store = JobStore.load(args.state_dir)  # read-only in a dry run: never saved
+    store = JobStore.load(args.state_dir)
     with HttpClient(cfg.sources.http) as http:
         try:
             adapters = build_adapters(cfg, http, clock, only=only)
@@ -171,9 +177,101 @@ def _cmd_run(args: argparse.Namespace) -> int:
             previous_health=load_health(args.state_dir),
             baseline=args.baseline,
         )
-    print(preview(report, select_new(store), store, cfg, now=report.started_at))
-    print(f"\nSource health ({time.perf_counter() - started:.0f}s total)")
+        now = report.started_at
+        out = compose(report, store, cfg, now=now, include_rejected=args.csv_include_rejected)
+
+        if args.dry_run:  # nothing is sent or written
+            for i, message in enumerate(out.messages, 1):
+                print(f"----- message {i}/{len(out.messages)} ({len(message)} chars) -----")
+                print(message)
+            if out.csv is not None:
+                print(f"----- attachment {out.csv_name}: {out.csv_rows} rows -----")
+            if out.weekly:
+                print("----- weekly -----")
+                print(out.weekly)
+            print(f"\nSource health ({time.perf_counter() - started:.0f}s total)")
+            print(health_table(report.health, report.notes))
+            return 0
+
+        sender = TelegramSender(creds, http)  # type: ignore[arg-type]
+        errors: list[Exception] = []
+
+        def send_digest() -> None:
+            try:
+                sender.send_messages(out.messages)
+            except Exception as e:
+                errors.append(e)
+                raise
+
+        sent = deliver(out.to_mark, send_digest, now=now)
+        if sent:
+            try:  # extras: a failure here doesn't un-notify the jobs that were already sent
+                if out.csv is not None:
+                    sender.send_document(out.csv_name, out.csv, caption=f"{out.csv_rows} jobs from this run")
+                if out.weekly:
+                    sender.send_message(out.weekly)
+            except Exception as e:
+                print(f"run: digest sent, but an extra failed: {e}", file=sys.stderr)
+    summary = finish(report, store, cfg, args.state_dir, now=now, sent=sent, shown=len(out.to_mark),
+                     duration_s=time.perf_counter() - started)  # fmt: skip
     print(health_table(report.health, report.notes))
+    if not sent:
+        why = errors[0] if errors else "unknown error"
+        print(f"run: Telegram send failed ({why}); jobs stay un-notified "
+              "and are retried next run. State saved.", file=sys.stderr)  # fmt: skip
+        return 1
+    print(
+        f"Sent {len(out.messages)} message(s); {summary['shown']} jobs marked notified. "
+        f"State saved to {args.state_dir}."
+    )
+    return 0
+
+
+def _cmd_telegram_test(args: argparse.Namespace) -> int:
+    """Send one message to check the bot token and chat id (M6 acceptance). With --find-chat, list the chats
+    that recently messaged the bot instead (only TELEGRAM_BOT_TOKEN is needed for that)."""
+    import os
+
+    from veyra.clock import SystemClock
+    from veyra.digest.telegram import TelegramCredentials, TelegramError, TelegramSender
+    from veyra.http import HttpClient
+    from veyra.secrets import MissingSecret, load_dotenv, telegram_credentials
+
+    cfg = _load_or_report(args.config_dir)
+    if cfg is None:
+        return 1
+    load_dotenv()
+    if args.find_chat:
+        token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+        if not token:
+            print("telegram-test: missing TELEGRAM_BOT_TOKEN (environment or .env)", file=sys.stderr)
+            return 2
+        with HttpClient(cfg.sources.http) as http:
+            try:
+                chats = TelegramSender(TelegramCredentials(token, ""), http).recent_chats()
+            except TelegramError as e:
+                print(f"telegram-test: {e}", file=sys.stderr)
+                return 1
+        if not chats:
+            print("No messages yet: send any message to your bot in Telegram, then run this again.")
+            return 1
+        for chat_id, name in chats:
+            print(f"TELEGRAM_CHAT_ID={chat_id}    ({name})")
+        return 0
+    try:
+        creds = telegram_credentials()
+    except MissingSecret as e:
+        print(f"telegram-test: {e}", file=sys.stderr)
+        return 2
+    now = SystemClock().now()
+    text = f"<b>Veyra · test message</b> ✓\nThe bot can reach this chat. ({now:%Y-%m-%d %H:%M} UTC)"
+    with HttpClient(cfg.sources.http) as http:
+        try:
+            TelegramSender(creds, http).send_message(text)
+        except TelegramError as e:
+            print(f"telegram-test: {e}", file=sys.stderr)
+            return 1
+    print("telegram-test: sent. Check your Telegram chat.")
     return 0
 
 
@@ -193,12 +291,18 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--fixtures-dir", type=Path, default=Path("tests/fixtures"))
     p.add_argument("--show", type=int, default=10, help="postings to print (default 10)")
     p.set_defaults(func=_cmd_probe)
-    p = sub.add_parser("run", help="run the pipeline (M4: --dry-run prints the digest, writes nothing)")
-    p.add_argument("--dry-run", action="store_true", help="print the digest to stdout; send and save nothing")
+    p = sub.add_parser("run", help="run the pipeline: fetch, evaluate, send the digest, save state")
+    p.add_argument(
+        "--dry-run", action="store_true", help="print the messages to stdout; send and save nothing"
+    )
     p.add_argument("--baseline", action="store_true", help="first run: the backlog instead of the digest")
     p.add_argument("--sources", help="comma-separated kinds or names, e.g. greenhouse,lever,jibe:zs")
     p.add_argument("--state-dir", type=Path, default=Path(".state/state"), help="default: ./.state/state")
+    p.add_argument("--csv-include-rejected", action="store_true", help="add rejected jobs to the CSV")
     p.set_defaults(func=_cmd_run)
+    p = sub.add_parser("telegram-test", help="send one test message (checks TELEGRAM_BOT_TOKEN / _CHAT_ID)")
+    p.add_argument("--find-chat", action="store_true", help="print the chat ids that messaged the bot")
+    p.set_defaults(func=_cmd_telegram_test)
     return parser
 
 

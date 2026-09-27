@@ -1,0 +1,49 @@
+<b>Veyra · Morning Radar</b> — Thu 24 Sep
+22 new · <b>7 strong</b> · 9 good · 6 to review
+
+🔥 <b>Strong matches</b>
+1. <b>Machine Learning Engineer</b> — Acme Salary Twin — Pune
+   Fit 100 · ₹12 LPA · 🟢 posted today · vy_a60f0e1988
+   ✓ Python, SQL, Machine learning, pandas, NumPy
+   <a href="https://example.com/jobs/19_salary_12_lpa">Apply</a>
+2. <b>AI/ML Engineer – Fresher</b> — Acme AI Labs — Pune
+   Fit 100 · ₹ Not disclosed · 🟢 posted today · vy_bfdcdda204
+   ✓ Python, SQL, Machine learning, TensorFlow, Docker
+   <a href="https://example.com/jobs/01_pune_fresher_aiml">Apply</a>
+3. <b>Machine Learning Engineer</b> — Acme Salary Twin — Pune
+   Fit 100 · ₹4 LPA · 🟢 posted today · vy_888c378188
+   ✓ Python, SQL, Machine learning, pandas, NumPy
+   <a href="https://example.com/jobs/18_salary_4_lpa">Apply</a>
+4. <b>Machine Learning Engineer</b> — Acme Salary Twin — Pune
+   Fit 100 · ₹ Not disclosed · 🟢 posted today · vy_c6ce240766
+   ✓ Python, SQL, Machine learning, pandas, NumPy
+   <a href="https://example.com/jobs/20_salary_undisclosed">Apply</a>
+5. <b>AI/ML Intern – 6 months, PPO</b> — PubMatic — Pune
+   Fit 87 · ₹ Not disclosed · 🟢 posted today · 🎓 internship · vy_0138d2c278
+   ✓ Machine learning   (no JD details)
+   <a href="https://example.com/jobs/14_aiml_intern_ppo_no_jd">Apply</a>
+6. <b>Machine Learning Engineer</b> — Acme AI Labs — location unknown
+   Fit 94 · ₹ Not disclosed · 🟢 posted today · vy_1ec06a88b7
+   ✓ Python, SQL, Machine learning   ⚠ location unknown
+   <a href="https://example.com/jobs/12_missing_location">Apply</a>
+7. <b>Python Backend Developer</b> — Acme Payments — Pune
+   Fit 82 · ₹ Not disclosed · 🟢 posted today · vy_9c97236e79
+   ✓ Python, SQL, AWS, Django, REST API, Git
+   <a href="https://example.com/jobs/02_pune_python_backend">Apply</a>
+
+👍 <b>Good matches</b>
+8. <b>Python Developer</b> — Acme Health — Pune
+   Fit 76 · ₹ Not disclosed · 🟢 posted today · vy_547121967b
+   ✓ Python, SQL, Django, REST API
+   <a href="https://example.com/jobs/11_missing_publication_date">Apply</a>
+9. ML Engineer — Acme Robotics — Pune · Fit 75 · 🟢 today · <a href="https://example.com/jobs/06_3plus_preferred">Apply</a>
+10. Graduate Engineer Trainee – Software — Acme Industries — Pune · Fit 73 · 🟢 today · <a href="https://example.com/jobs/16_graduate_engineer_trainee">Apply</a>
+11. ML Engineer — Acme Vision — Bangalore · Fit 79 · 🟡 1d · <a href="https://example.com/jobs/03_bangalore_ml_1to3">Apply</a>
+12. Software Engineer — Druva — Pune · Fit 70 · 🟢 today · <a href="https://example.com/jobs/25_greenhouse_updated_at_only">Apply</a>
+13. Software Engineer – Python — Acme Retail — Mumbai · Fit 70 · 🟢 today · <a href="https://example.com/jobs/04_mumbai_swe_python">Apply</a>
+… and 3 more good matches in the attached list
+
+🔎 <b>Review</b> (6): Senior/Software Engineer (AI agents) — Acme Agents — Pune · Software Engineer — Acme Consulting — Pune · Associate – Software Engineer — Barclays — Pune · Member of Technical Staff — Nutanix — Pune · Apprentice – Data Analytics — Acme Insights — Pune · +1 more
+
+📊 Sources 1/3 OK · ⚠ workday:citi failed 2× (HTTP 429) · ⚠ email:linkedin 0 retrieved (check parser)
+📎 Full list attached (31 eligible). Jobs by Adzuna.
