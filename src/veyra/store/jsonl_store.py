@@ -206,6 +206,19 @@ def archive_stale(store: JobStore, state_dir: Path | str, *, now: datetime) -> l
     return sorted(r.veyra_id for r in stale)
 
 
+def iter_archived(state_dir: Path | str) -> Iterator[JobRecord]:
+    for path in sorted((Path(state_dir) / ARCHIVE_DIR).glob("*.jsonl"), reverse=True):
+        yield from _read_records(path)
+
+
+def read_runs(state_dir: Path | str) -> list[dict[str, Any]]:
+    path = Path(state_dir) / RUNS_FILE
+    if not path.exists():
+        return []
+    with path.open(encoding="utf-8") as fh:
+        return [json.loads(line) for line in fh if line.strip()]
+
+
 def find_archived(state_dir: Path | str, veyra_id: str) -> JobRecord | None:
     for path in sorted((Path(state_dir) / ARCHIVE_DIR).glob("*.jsonl"), reverse=True):
         for rec in _read_records(path):

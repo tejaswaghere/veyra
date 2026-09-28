@@ -6,8 +6,23 @@
 
 Status: **M8** – config validation (M0), normalisers (M1), evaluation (M2), the JSONL state store with
 4-layer dedupe and a daily JD archive (M3), Greenhouse, Lever and Jibe (M4), Workday for 16 companies (M5),
-the Telegram digest (M6), the daily GitHub Actions run with state on branch `veyra-state` (M7), and Adzuna
-search with a call budget (M8).
+the Telegram digest (M6), the daily GitHub Actions run with state on branch `veyra-state` (M7), Adzuna
+search with a call budget (M8), and the Sunday weekly report with missed-job recall and the applications
+funnel (M10). LinkedIn alert emails (M9) are not built yet.
+
+## Your two logs (on `main`, edit and push)
+
+- `data/applications.yaml` – one line per step with a job from the digest (the `vy_…` id is in each entry):
+  `- {job: vy_3f9a2c01d4, status: applied, date: 2026-09-29}`. Statuses: saved, applied, oa, interview,
+  rejected, offer, ignored (+ `ignored_reason: not_relevant|location|seniority|company|other`). A job's latest
+  line is its current status. The V1 goal is 10 applications to Veyra-found jobs.
+- `data/missed.yaml` – good jobs you found somewhere else:
+  `- {url: "https://…", company: Acme, title: ML Engineer, found_on: LinkedIn, date: 2026-09-29}`.
+  `veyra check-missed` says whether Veyra saw each one, and if so why it wasn't shown (the reason codes).
+
+Every Sunday the digest is followed by a weekly report: runs and digests sent, new jobs by band, per-source
+volume (retrieved · distinct jobs · only-this-source · failed runs), overlap and duplicate/stale rates,
+missed-job recall and your application funnel. `veyra report weekly --state-dir .state/state` prints it now.
 See `docs/HANDOFF.md` §14 for the milestone plan.
 
 ## Daily run (GitHub Actions)

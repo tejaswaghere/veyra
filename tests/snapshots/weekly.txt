@@ -1,0 +1,25 @@
+<b>Veyra · Weekly</b> — 7 days to 27 Sep
+6 runs · 5 digests sent · 31 new jobs: 9 strong · 9 good · 6 review · 7 below
+Duplicates 6% of 31 jobs seen · stale on arrival 3%
+Overlap: email+workday 1
+
+<b>Sources</b> (retrieved · distinct jobs · only this source · failed runs)
+<pre>source               retr  jobs  only  fail
+fixture                30    22    22      
+workday:redhat          0     2     1      
+greenhouse:pubmatic   480     1     1      
+adzuna                  0     1     1      
+email:linkedin          0     1     0      
+greenhouse:druva        0     1     1      
+workday:barclays        0     1     1      
+workday:fis             0     1     1      
+workday:nvidia          0     1     1      
+workday:citi          880     0     0     2</pre>
+
+Missed jobs: 4 logged · Veyra saw 3 (75% recall) · 1 were in a digest
+• rejected: Senior Data Scientist — Acme Analytics: SENIORITY
+• not shown: Data Analyst — Acme Retail: band below, fit 48
+• not seen: ML Engineer — Nowhere Ltd: no source Veyra reads had it (found on Instahyre)
+
+Applications: 2 jobs logged · applied 2 → oa 0 → interview 0 → offer 0 · rejected 0
+  V1 goal: 2/10 applications to Veyra jobs

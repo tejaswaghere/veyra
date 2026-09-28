@@ -190,7 +190,10 @@ def _cmd_run(args: argparse.Namespace) -> int:
             baseline=args.baseline,
         )
         now = report.started_at
-        out = compose(report, store, cfg, now=now, include_rejected=args.csv_include_rejected)
+        out = compose(
+            report, store, cfg, now=now, include_rejected=args.csv_include_rejected,
+            state_dir=args.state_dir, data_dir=args.data_dir,
+        )  # fmt: skip
 
         if args.dry_run:  # nothing is sent or written
             for i, message in enumerate(out.messages, 1):
@@ -198,9 +201,9 @@ def _cmd_run(args: argparse.Namespace) -> int:
                 print(message)
             if out.csv is not None:
                 print(f"----- attachment {out.csv_name}: {out.csv_rows} rows -----")
-            if out.weekly:
+            for message in out.weekly or ():
                 print("----- weekly -----")
-                print(out.weekly)
+                print(message)
             print(f"\nSource health ({time.perf_counter() - started:.0f}s total)")
             print(health_table(report.health, report.notes))
             return 0
@@ -221,7 +224,7 @@ def _cmd_run(args: argparse.Namespace) -> int:
                 if out.csv is not None:
                     sender.send_document(out.csv_name, out.csv, caption=f"{out.csv_rows} jobs from this run")
                 if out.weekly:
-                    sender.send_message(out.weekly)
+                    sender.send_messages(out.weekly)
             except Exception as e:
                 print(f"run: digest sent, but an extra failed: {e}", file=sys.stderr)
     summary = finish(report, store, cfg, args.state_dir, now=now, sent=sent, shown=len(out.to_mark),
@@ -236,6 +239,61 @@ def _cmd_run(args: argparse.Namespace) -> int:
         f"Sent {len(out.messages)} message(s); {summary['shown']} jobs marked notified. "
         f"State saved to {args.state_dir}."
     )
+    return 0
+
+
+def _cmd_check_missed(args: argparse.Namespace) -> int:
+    """data/missed.yaml recall: which of the jobs you found elsewhere did Veyra see, and why not shown?"""
+    from veyra.reports.missed import MissedError, check_missed, load_missed, results_table
+    from veyra.store.jsonl_store import JobStore, iter_archived
+
+    cfg = _load_or_report(args.config_dir)
+    if cfg is None:
+        return 1
+    try:
+        entries = load_missed(args.data_dir / "missed.yaml")
+    except MissedError as e:
+        print(f"check-missed: {e}", file=sys.stderr)
+        return 1
+    records = [*JobStore.load(args.state_dir), *iter_archived(args.state_dir)]
+    print(results_table(check_missed(entries, records, cfg)))
+    return 0
+
+
+def _cmd_report(args: argparse.Namespace) -> int:
+    """`veyra report weekly`: print the Sunday report now (--send also sends it to Telegram)."""
+    from veyra.clock import SystemClock
+    from veyra.digest.telegram import TelegramError, TelegramSender
+    from veyra.http import HttpClient
+    from veyra.reports.applications import ApplicationsError
+    from veyra.reports.missed import MissedError
+    from veyra.runner import weekly_messages
+    from veyra.secrets import MissingSecret, load_dotenv, telegram_credentials
+    from veyra.store.jsonl_store import JobStore
+
+    cfg = _load_or_report(args.config_dir)
+    if cfg is None:
+        return 1
+    try:
+        messages = weekly_messages(
+            JobStore.load(args.state_dir), cfg, now=SystemClock().now(), state_dir=args.state_dir,
+            data_dir=args.data_dir,
+        )  # fmt: skip
+    except (ApplicationsError, MissedError) as e:
+        print(f"report: {e}", file=sys.stderr)
+        return 1
+    for message in messages:
+        print(message)
+    if args.send:
+        load_dotenv()
+        try:
+            creds = telegram_credentials()
+            with HttpClient(cfg.sources.http) as http:
+                TelegramSender(creds, http).send_messages(messages)
+        except (MissingSecret, TelegramError) as e:
+            print(f"report: {e}", file=sys.stderr)
+            return 1
+        print("report: sent.")
     return 0
 
 
@@ -311,10 +369,23 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--sources", help="comma-separated kinds or names, e.g. greenhouse,lever,jibe:zs")
     p.add_argument("--state-dir", type=Path, default=Path(".state/state"), help="default: ./.state/state")
     p.add_argument("--csv-include-rejected", action="store_true", help="add rejected jobs to the CSV")
+    p.add_argument("--data-dir", type=Path, default=Path("data"), help="applications.yaml, missed.yaml")
     p.set_defaults(func=_cmd_run)
     p = sub.add_parser("telegram-test", help="send one test message (checks TELEGRAM_BOT_TOKEN / _CHAT_ID)")
     p.add_argument("--find-chat", action="store_true", help="print the chat ids that messaged the bot")
     p.set_defaults(func=_cmd_telegram_test)
+    p = sub.add_parser(
+        "check-missed", help="data/missed.yaml recall: did Veyra see those jobs, and why not shown?"
+    )
+    p.add_argument("--state-dir", type=Path, default=Path(".state/state"), help="default: ./.state/state")
+    p.add_argument("--data-dir", type=Path, default=Path("data"), help="default: ./data")
+    p.set_defaults(func=_cmd_check_missed)
+    p = sub.add_parser("report", help="print a report now: `veyra report weekly [--send]`")
+    p.add_argument("name", choices=["weekly"])
+    p.add_argument("--state-dir", type=Path, default=Path(".state/state"), help="default: ./.state/state")
+    p.add_argument("--data-dir", type=Path, default=Path("data"), help="default: ./data")
+    p.add_argument("--send", action="store_true", help="also send it to Telegram")
+    p.set_defaults(func=_cmd_report)
     return parser
 
 

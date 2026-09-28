@@ -110,7 +110,7 @@ def test_weekly_stub_only_on_sunday_ist(cfg: VeyraConfig) -> None:
     assert thursday.weekly is None
     sunday = NOW + timedelta(days=3)  # Sun 27 Sep, 07:17 IST
     out = compose(RunReport(started_at=sunday, baseline=False), store, cfg, now=sunday)
-    assert out.weekly and out.weekly.startswith("<b>Veyra · Weekly</b>")
+    assert out.weekly and out.weekly[0].startswith("<b>Veyra · Weekly</b>")
     assert out.messages and "0 new relevant jobs today" in out.messages[0]  # heartbeat is always sent
 
 

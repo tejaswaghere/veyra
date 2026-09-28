@@ -30,10 +30,20 @@ from veyra.digest.render import render_backlog, render_digest
 from veyra.health import empty, finalize, load_health, save_health
 from veyra.models import Completeness, JobRecord, RawPosting, SourceHealth
 from veyra.normalize.dates import parse_workday_posted
+from veyra.reports.applications import funnel, load_applications
+from veyra.reports.missed import check_missed, load_missed
 from veyra.reports.weekly import is_weekly_day, render_weekly
 from veyra.sources import broad_filter
 from veyra.sources.base import SourceAdapter, SourceSkipped
-from veyra.store.jsonl_store import JobStore, append_run, archive_stale, infer_closures, write_jd_day
+from veyra.store.jsonl_store import (
+    JobStore,
+    append_run,
+    archive_stale,
+    infer_closures,
+    iter_archived,
+    read_runs,
+    write_jd_day,
+)
 
 ERROR_MAX_CHARS = 300
 MAX_PARALLEL_SOURCES = 4  # different hosts; per-host spacing is still enforced by HttpClient
@@ -188,7 +198,7 @@ class Outgoing:
     messages: list[str]  # the digest (or the baseline Backlog), already split for Telegram
     csv: bytes | None  # the attachment, when enabled and non-empty
     csv_rows: int
-    weekly: str | None  # Sundays only
+    weekly: list[str] | None  # Sundays only
     to_mark: list[JobRecord]  # set notified_at on these once the messages were sent
 
     @property
@@ -200,10 +210,45 @@ def eligible_records(report: RunReport, *, include_rejected: bool = False) -> li
     return rows_for([i.record for i in report.ingested], include_rejected=include_rejected)
 
 
+def weekly_messages(
+    store: JobStore,
+    cfg: VeyraConfig,
+    *,
+    now: datetime,
+    state_dir: Path | None,
+    data_dir: Path,
+    current: RunReport | None = None,
+) -> list[str]:
+    """The weekly report from the stored runs (plus this run, not yet logged) and data/*.yaml."""
+    runs = read_runs(state_dir) if state_dir is not None else []
+    if current is not None:
+        sources = {h.source: {"status": h.status, "retrieved": h.retrieved} for h in current.health}
+        runs = [*runs, {"run_at": current.started_at.isoformat(), "sent": True, "sources": sources}]
+    records = list(store)
+    known = {r.veyra_id for r in records}
+    if state_dir is not None:
+        records_all = [*records, *iter_archived(state_dir)]
+        known |= {r.veyra_id for r in records_all}
+    else:
+        records_all = records
+    missed = check_missed(load_missed(data_dir / "missed.yaml"), records_all, cfg)
+    apps = funnel(load_applications(data_dir / "applications.yaml"), lambda job: job in known)
+    return render_weekly(records, runs, cfg, now=now, missed=missed, funnel=apps)
+
+
 def compose(
-    report: RunReport, store: JobStore, cfg: VeyraConfig, *, now: datetime, include_rejected: bool = False
+    report: RunReport,
+    store: JobStore,
+    cfg: VeyraConfig,
+    *,
+    now: datetime,
+    include_rejected: bool = False,
+    state_dir: Path | None = None,
+    data_dir: Path = Path("data"),
 ) -> Outgoing:
-    weekly = render_weekly(report.health, cfg, now=now) if is_weekly_day(now, cfg) else None
+    weekly = None
+    if is_weekly_day(now, cfg):
+        weekly = weekly_messages(store, cfg, now=now, state_dir=state_dir, data_dir=data_dir, current=report)
     if report.baseline:  # ingest already marked every job notified; send the one-time Backlog instead
         return Outgoing(render_backlog(backlog(store), report.health, cfg, now=now), None, 0, weekly, [])
 
