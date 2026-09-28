@@ -232,8 +232,11 @@ def test_registry_filters_and_rejects_unknown(cfg: VeyraConfig, http) -> None:
     workday = build_adapters(cfg, http, clock, only=["workday"])
     assert len(workday) == 16 and {a.kind for a in workday} == {"workday"}
     assert [a.name for a in build_adapters(cfg, http, clock, only=["adzuna"])] == ["adzuna"]
-    with pytest.raises(ValueError, match="email"):
-        build_adapters(cfg, http, clock, only=["email"])  # not implemented until M9
+    # email alerts: off in the daily run until enabled, but available when named (probe --record)
+    assert "email:linkedin" not in [a.name for a in build_adapters(cfg, http, clock)]
+    assert [a.name for a in build_adapters(cfg, http, clock, only=["email:linkedin"])] == ["email:linkedin"]
+    with pytest.raises(ValueError, match="naukri"):
+        build_adapters(cfg, http, clock, only=["naukri"])
 
 
 # ── acceptance: veyra run --dry-run --sources greenhouse,lever,jibe ───────────

@@ -12,6 +12,7 @@ from veyra.http import HttpClient
 from veyra.sources.adzuna import AdzunaAdapter
 from veyra.sources.base import SourceAdapter
 from veyra.sources.budget import CallBudget
+from veyra.sources.email_alerts.linkedin import LinkedInEmailAdapter
 from veyra.sources.greenhouse import GreenhouseAdapter
 from veyra.sources.jibe import JibeAdapter
 from veyra.sources.lever import LeverAdapter
@@ -20,7 +21,7 @@ from veyra.sources.workday import WorkdayAdapter
 ADAPTERS: dict[str, type[SourceAdapter]] = {
     a.kind: a for a in (GreenhouseAdapter, LeverAdapter, JibeAdapter, WorkdayAdapter)
 }  # per-company sources
-STANDALONE = ("adzuna",)  # email (M9) joins here
+STANDALONE = ("adzuna", "email")
 
 
 def build_adapters(
@@ -49,6 +50,11 @@ def build_adapters(
             continue
         extra = {"locations": cfg.profile.locations} if kind == "workday" else {}  # India facet detection
         adapters.append(cls(kind_cfg, company, http, clock, **extra))
+
+    email = toggles.email_alerts
+    email_named = bool(wanted & {"email", "email:linkedin"})  # explicit request works even while disabled
+    if (email.enabled and email.parsers["linkedin"].enabled and not wanted) or email_named:
+        adapters.append(LinkedInEmailAdapter(email, None, http, clock))
 
     if toggles.adzuna.enabled and (not wanted or "adzuna" in wanted):
         budget = CallBudget.load(

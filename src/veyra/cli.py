@@ -102,6 +102,16 @@ def _cmd_probe(args: argparse.Namespace) -> int:
             if args.record:
                 out_dir = args.fixtures_dir / adapter.kind
                 out_dir.mkdir(parents=True, exist_ok=True)
+                if hasattr(adapter, "record"):  # IMAP sources save scrubbed .eml files instead
+                    try:
+                        saved = adapter.record(out_dir)
+                    except (SourceSkipped, SourceError) as e:
+                        print(f"{adapter.name}: {type(e).__name__}: {e}")
+                        continue
+                    print(f"{adapter.name}: {len(saved)} email(s) saved to {out_dir}")
+                    for path in saved:
+                        print(f"  {path.name}")
+                    continue
                 try:
                     requests = adapter.probe_requests()
                 except SourceSkipped as e:
