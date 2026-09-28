@@ -32,7 +32,7 @@ from veyra.models import Completeness, JobRecord, RawPosting, SourceHealth
 from veyra.normalize.dates import parse_workday_posted
 from veyra.reports.weekly import is_weekly_day, render_weekly
 from veyra.sources import broad_filter
-from veyra.sources.base import SourceAdapter
+from veyra.sources.base import SourceAdapter, SourceSkipped
 from veyra.store.jsonl_store import JobStore, append_run, archive_stale, infer_closures, write_jd_day
 
 ERROR_MAX_CHARS = 300
@@ -97,6 +97,8 @@ def _fetch(adapter: SourceAdapter, store: JobStore, cfg: VeyraConfig) -> _Fetche
                 health.enriched += 1
             if len(wanted) > budget:
                 adapter.notes.append(f"enriched {budget} of {len(wanted)} new postings (budget)")
+    except SourceSkipped as e:  # deliberate: no credentials, budget used up
+        health.status, health.last_error = "skipped", str(e)[:ERROR_MAX_CHARS]
     except Exception as e:
         _fail(health, e)
     health.duration_s = round(time.perf_counter() - started, 2)
@@ -109,7 +111,7 @@ def _ingest(
     baseline: bool, report: RunReport,
 ) -> SourceHealth:  # fmt: skip
     health = fetched.health
-    if health.status != "failed":
+    if health.status not in ("failed", "skipped"):
         for posting in fetched.postings:
             try:
                 result = ingest(store, posting, cfg, now=now, baseline=baseline)

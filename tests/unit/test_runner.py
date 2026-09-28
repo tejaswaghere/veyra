@@ -231,8 +231,9 @@ def test_registry_filters_and_rejects_unknown(cfg: VeyraConfig, http) -> None:
     assert [a.name for a in build_adapters(cfg, http, clock, only=["jibe:zs"])] == ["jibe:zs"]
     workday = build_adapters(cfg, http, clock, only=["workday"])
     assert len(workday) == 16 and {a.kind for a in workday} == {"workday"}
-    with pytest.raises(ValueError, match="adzuna"):
-        build_adapters(cfg, http, clock, only=["adzuna"])  # not implemented until M8
+    assert [a.name for a in build_adapters(cfg, http, clock, only=["adzuna"])] == ["adzuna"]
+    with pytest.raises(ValueError, match="email"):
+        build_adapters(cfg, http, clock, only=["email"])  # not implemented until M9
 
 
 # ── acceptance: veyra run --dry-run --sources greenhouse,lever,jibe ───────────

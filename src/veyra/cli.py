@@ -84,12 +84,14 @@ def _cmd_probe(args: argparse.Namespace) -> int:
 
     from veyra.clock import SystemClock
     from veyra.http import HttpClient, HttpError, redact
-    from veyra.sources.base import SourceError
+    from veyra.secrets import load_dotenv
+    from veyra.sources.base import SourceError, SourceSkipped
     from veyra.sources.registry import build_adapters
 
     cfg = _load_or_report(args.config_dir)
     if cfg is None:
         return 1
+    load_dotenv()  # API keys (Adzuna) come from the environment or .env
     with HttpClient(cfg.sources.http) as http:
         try:
             adapters = build_adapters(cfg, http, SystemClock(), only=[args.source])
@@ -100,7 +102,12 @@ def _cmd_probe(args: argparse.Namespace) -> int:
             if args.record:
                 out_dir = args.fixtures_dir / adapter.kind
                 out_dir.mkdir(parents=True, exist_ok=True)
-                for req in adapter.probe_requests():
+                try:
+                    requests = adapter.probe_requests()
+                except SourceSkipped as e:
+                    print(f"{adapter.name}: skipped: {e}")
+                    continue
+                for req in requests:
                     try:
                         resp = http.request(req.method, req.url, params=req.params or None, json=req.json)
                     except HttpError as e:
@@ -111,6 +118,9 @@ def _cmd_probe(args: argparse.Namespace) -> int:
                         suffix = ".json"
                     except ValueError:
                         body, suffix = resp.text, ".txt"
+                    for name, value in (req.params or {}).items():  # never save an API key in a fixture
+                        if name in ("app_id", "app_key", "api_key", "key") and str(value):
+                            body = body.replace(str(value), "***")
                     path = (
                         out_dir / f"{req.name}.{resp.status_code}{suffix}"
                         if resp.status_code >= 400
@@ -124,7 +134,7 @@ def _cmd_probe(args: argparse.Namespace) -> int:
                 continue
             try:
                 postings = list(adapter.list_postings())
-            except (SourceError, NotImplementedError) as e:
+            except (SourceError, SourceSkipped, NotImplementedError) as e:
                 print(f"{adapter.name}: {type(e).__name__}: {e}")
                 continue
             print(f"{adapter.name}: {len(postings)} postings, {adapter.errors} skipped")
@@ -153,8 +163,8 @@ def _cmd_run(args: argparse.Namespace) -> int:
     if cfg is None:
         return 1
     creds = None
+    load_dotenv()  # Telegram (real runs) and source API keys (Adzuna, also in dry runs)
     if not args.dry_run:
-        load_dotenv()
         try:
             creds = telegram_credentials()
         except MissingSecret as e:
@@ -165,7 +175,9 @@ def _cmd_run(args: argparse.Namespace) -> int:
     store = JobStore.load(args.state_dir)
     with HttpClient(cfg.sources.http) as http:
         try:
-            adapters = build_adapters(cfg, http, clock, only=only)
+            adapters = build_adapters(
+                cfg, http, clock, only=only, state_dir=args.state_dir, save_budget=not args.dry_run
+            )
         except ValueError as e:
             print(f"run: {e}", file=sys.stderr)
             return 2

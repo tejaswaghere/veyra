@@ -23,6 +23,10 @@ class SourceError(Exception):
     """Expected, reportable failure (HTTP 4xx/5xx, unparseable payload)."""
 
 
+class SourceSkipped(Exception):
+    """The source deliberately did not run (missing credentials, budget used up). Health status `skipped`."""
+
+
 @dataclass(frozen=True)
 class ProbeRequest:
     """One request `veyra probe --record` sends and saves verbatim, e.g. the first list page."""

@@ -1,0 +1,102 @@
+{
+ "__CLASS__": "Adzuna::API::Response::JobSearchResults",
+ "count": 3,
+ "mean": 13500,
+ "results": [
+  {
+   "salary_is_predicted": "0",
+   "__CLASS__": "Adzuna::API::Response::Job",
+   "redirect_url": "https://www.adzuna.in/details/5900348852?utm_medium=api&utm_source=***",
+   "adref": "eyJhbGciOiJIUzI1NiJ9.eyJpIjoiNTkwMDM0ODg1MiIsInMiOiJMcklxRUVXNzhSR0dROXUxbVFLVmR3In0.18s-wb8MFYamiWAsmagWYXK4qwjL1ulPhToNyO3U7YE",
+   "category": {
+    "label": "IT Jobs",
+    "__CLASS__": "Adzuna::API::Response::Category",
+    "tag": "it-jobs"
+   },
+   "latitude": 18.5093,
+   "created": "2026-09-27T11:04:26Z",
+   "contract_time": "full_time",
+   "company": {
+    "display_name": "Bridgenext",
+    "__CLASS__": "Adzuna::API::Response::Company"
+   },
+   "title": "Senior Software Developer – Data Science / Machine Learning",
+   "longitude": 73.83735,
+   "id": "5900348852",
+   "location": {
+    "display_name": "Deccan Gymkhana, Pune",
+    "area": [
+     "India",
+     "Maharashtra",
+     "Pune",
+     "Deccan Gymkhana"
+    ],
+    "__CLASS__": "Adzuna::API::Response::Location"
+   },
+   "description": "At Bridgenext, we engineer Growth Operating Systems. Most enterprises have spent millions on their revenue stack and still aren't seeing the growth they expected.They have tools that function, but no system that wins. We help growth-hungry companies close that gap by turning fragmented platforms, siloed teams, and disconnected data into one integrated Growth OS. More than a technology company or marketing agency, we're a global digital consultancy with experts in engineering, data, AI, creative…"
+  },
+  {
+   "adref": "eyJhbGciOiJIUzI1NiJ9.eyJzIjoiTHJJcUVFVzc4UkdHUTl1MW1RS1ZkdyIsImkiOiI1OTAwMDAzNjQ3In0.0XhVrBk89rQfD6AxRO62tuNspwWMO18Pga3hDdZ5OLQ",
+   "redirect_url": "https://www.adzuna.in/details/5900003647?utm_medium=api&utm_source=***",
+   "__CLASS__": "Adzuna::API::Response::Job",
+   "salary_is_predicted": "0",
+   "created": "2026-09-27T03:53:40Z",
+   "category": {
+    "tag": "it-jobs",
+    "label": "IT Jobs",
+    "__CLASS__": "Adzuna::API::Response::Category"
+   },
+   "longitude": 73.84735,
+   "company": {
+    "__CLASS__": "Adzuna::API::Response::Company",
+    "display_name": "Vrinda International"
+   },
+   "description": "Summary We are seeking a skilled AI/ML Engineer to join our IT Services team. In this pivotal role, the successful candidate will design, develop, and deploy advanced machine learning models and artificial intelligence solutions. This position is essential for driving innovation and delivering high-impact technical outcomes that leverage data science to solve complex business challenges. Responsibilities Architect and implement scalable machine learning pipelines using tools like Pandas, NumPy,…",
+   "salary_min": 12000,
+   "id": "5900003647",
+   "contract_type": "contract",
+   "latitude": 18.5062,
+   "title": "AI/ML Engineer",
+   "salary_max": 15000,
+   "location": {
+    "display_name": "Pune, Maharashtra",
+    "area": [
+     "India",
+     "Maharashtra",
+     "Pune"
+    ],
+    "__CLASS__": "Adzuna::API::Response::Location"
+   }
+  },
+  {
+   "location": {
+    "display_name": "Pune, Maharashtra",
+    "area": [
+     "India",
+     "Maharashtra",
+     "Pune"
+    ],
+    "__CLASS__": "Adzuna::API::Response::Location"
+   },
+   "description": "Our Purpose _Mastercard powers economies and empowers people in 200 countries and territories worldwide. Together with our customers, we're helping build a sustainable economy where everyone can prosper. We support a wide range of digital payments choices, making transactions secure, simple, smart and accessible. Our technology and innovation, partnerships and networks combine to deliver a unique set of products and services that help people, businesses and governments realize their greatest po…",
+   "id": "5899328008",
+   "company": {
+    "display_name": "Mastercard",
+    "__CLASS__": "Adzuna::API::Response::Company"
+   },
+   "title": "Software Engineer II",
+   "longitude": 73.84735,
+   "created": "2026-09-26T11:14:51Z",
+   "latitude": 18.5062,
+   "category": {
+    "tag": "it-jobs",
+    "label": "IT Jobs",
+    "__CLASS__": "Adzuna::API::Response::Category"
+   },
+   "__CLASS__": "Adzuna::API::Response::Job",
+   "adref": "eyJhbGciOiJIUzI1NiJ9.eyJzIjoiTHJJcUVFVzc4UkdHUTl1MW1RS1ZkdyIsImkiOiI1ODk5MzI4MDA4In0.OM9cQ8YijmuU5Ic7dNXG8RL1gXhqHuUi6t03WW4C6P0",
+   "redirect_url": "https://www.adzuna.in/details/5899328008?utm_medium=api&utm_source=***",
+   "salary_is_predicted": "0"
+  }
+ ]
+}

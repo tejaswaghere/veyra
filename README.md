@@ -4,9 +4,10 @@
 (Workday, Greenhouse, Lever, Jibe), Adzuna and alert emails, filters and scores them against
 `config/profile.yaml`, and sends one Telegram digest a day.
 
-Status: **M7** – config validation (M0), normalisers (M1), evaluation (M2), the JSONL state store with
+Status: **M8** – config validation (M0), normalisers (M1), evaluation (M2), the JSONL state store with
 4-layer dedupe and a daily JD archive (M3), Greenhouse, Lever and Jibe (M4), Workday for 16 companies (M5),
-the Telegram digest (M6), and the daily GitHub Actions run with state on branch `veyra-state` (M7).
+the Telegram digest (M6), the daily GitHub Actions run with state on branch `veyra-state` (M7), and Adzuna
+search with a call budget (M8).
 See `docs/HANDOFF.md` §14 for the milestone plan.
 
 ## Daily run (GitHub Actions)
@@ -73,3 +74,11 @@ Never committed. Set them as GitHub Secrets for the scheduled workflow, or in a 
 
 Secrets are read from the environment first, then `.env`. Nothing prints them: errors show `/bot***` instead
 of the token.
+
+### Adzuna (optional, M8)
+
+Sign up at <https://developer.adzuna.com/signup> for a free App ID and App Key. Put them in `.env` as
+`ADZUNA_APP_ID=` / `ADZUNA_APP_KEY=`, and add the same two names as GitHub repository secrets. Without them
+Adzuna is simply shown as "skipped". Calls are counted in `state/adzuna_budget.json` before they are made
+(default 40/day, 900/week, 2,300/month – below Adzuna's free limits); dry runs read the count but never add
+to it. Adzuna's links carry the App ID in `utm_source`; Veyra strips it before storing or showing a link.

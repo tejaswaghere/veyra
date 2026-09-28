@@ -24,8 +24,16 @@ def empty(source: str) -> SourceHealth:
 
 def finalize(current: SourceHealth, previous: SourceHealth | None, *, now: datetime) -> SourceHealth:
     """Carry history forward: consecutive failures, last success, the last 7 retrieved counts, and the
-    `warn_zero` anomaly (retrieved 0 while the recent median is > 3). A failed run adds no retrieved count."""
+    `warn_zero` anomaly (retrieved 0 while the recent median is > 3). A failed run adds no retrieved count;
+    a skipped one (deliberately not run) changes no history at all."""
     prev_recent = list(previous.recent_retrieved) if previous else []
+    if current.status == "skipped":
+        return replace(
+            current,
+            consecutive_failures=previous.consecutive_failures if previous else 0,
+            last_success_at=previous.last_success_at if previous else None,
+            recent_retrieved=prev_recent,
+        )
     if current.status == "failed":
         return replace(
             current,

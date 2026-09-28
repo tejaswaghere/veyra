@@ -11,6 +11,9 @@ Recordings were trimmed for repo size: each keeps the response envelope unchange
 was set to the kept count; Jibe's `totalCount` still reports the live total.
 `jibe/avalara_india_p2.json` is page 2 of the same query (fetched with curl, same User-Agent).
 
+`adzuna/search_machine-learning-engineer_pune_p1.json` (recorded 2026-09-28 in M8, untrimmed): one search
+page; `veyra probe --record` replaced the App ID in each `redirect_url` (`utm_source=`) with `***`.
+
 `workday/` (recorded 2026-09-24 in M5, untrimmed): per tenant, `<id>_list_p0` (unfiltered page 0 with its
 `facets`), `<id>_india_p0` / `_india_p1` (the India-filtered listing; page 1 shows that `total` is only
 reported on page 0 and that an offset past the end returns page 0 again), and `<id>_india_detail`
