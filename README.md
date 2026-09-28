@@ -4,10 +4,29 @@
 (Workday, Greenhouse, Lever, Jibe), Adzuna and alert emails, filters and scores them against
 `config/profile.yaml`, and sends one Telegram digest a day.
 
-Status: **M6** – config validation (M0), normalisers (M1), evaluation (M2), the JSONL state store with
+Status: **M7** – config validation (M0), normalisers (M1), evaluation (M2), the JSONL state store with
 4-layer dedupe and a daily JD archive (M3), Greenhouse, Lever and Jibe (M4), Workday for 16 companies (M5),
-and the Telegram digest: HTML messages, CSV attachment, daily heartbeat, Sunday weekly stub, and a real
-`veyra run` that sends and saves state (M6). See `docs/HANDOFF.md` §14 for the milestone plan.
+the Telegram digest (M6), and the daily GitHub Actions run with state on branch `veyra-state` (M7).
+See `docs/HANDOFF.md` §14 for the milestone plan.
+
+## Daily run (GitHub Actions)
+
+`.github/workflows/veyra.yml` runs every day at 07:17 IST (GitHub may start it a few minutes late). It
+checks out branch `veyra-state` into `.state/` (creating it on the very first run), runs
+`veyra run --state-dir .state/state`, commits the updated state back to `veyra-state`, and sends
+"⚠️ Veyra run failed" to Telegram if anything breaks. State is committed even when the Telegram send
+failed; those jobs are sent the next day.
+
+One-time setup:
+1. Repo **Settings → Secrets and variables → Actions → New repository secret**: add `TELEGRAM_BOT_TOKEN`
+   and `TELEGRAM_CHAT_ID` (the same values as in your `.env`).
+2. **Actions → veyra → Run workflow**, tick **baseline**, Run. You get one "Backlog" message; every job on
+   the boards today is recorded as seen.
+3. From the next morning, the scheduled run sends only new jobs.
+
+Run workflow with **dry run** ticked to see a digest in the log without sending or saving anything.
+GitHub can disable scheduled workflows after 60 days without repository activity. If the daily run ever
+stops, re-enable it under **Actions → veyra**.
 
 ## Run locally
 

@@ -1,0 +1,93 @@
+name: veyra
+
+# The daily run (HANDOFF §11, §14 M7): fetch → evaluate → Telegram digest → save state on branch veyra-state.
+on:
+  schedule:
+    - cron: "47 1 * * *" # 01:47 UTC = 07:17 IST (GitHub may start scheduled runs a few minutes late)
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run: print the digest in the log; send nothing, save nothing"
+        type: boolean
+        default: false
+      baseline:
+        description: "Baseline (first run only): send one Backlog message and mark every current job as seen"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write # push the state commit to veyra-state
+
+concurrency:
+  group: veyra-state
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check out state (branch veyra-state → .state/)
+        id: state
+        run: |
+          if git fetch --depth=1 origin veyra-state; then
+            git worktree add --detach .state FETCH_HEAD
+          else
+            echo "Branch veyra-state does not exist yet: starting with empty state."
+            git worktree add --detach .state
+            git -C .state checkout -q --orphan veyra-state
+            git -C .state rm -rq --cached .
+            find .state -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          fi
+          mkdir -p .state/state
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install
+        run: pip install .
+
+      - name: Run Veyra
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          ADZUNA_APP_ID: ${{ secrets.ADZUNA_APP_ID }}
+          ADZUNA_APP_KEY: ${{ secrets.ADZUNA_APP_KEY }}
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+        run: |
+          args="--state-dir .state/state"
+          if [ "${{ inputs.dry_run }}" = "true" ]; then args="$args --dry-run"; fi
+          if [ "${{ inputs.baseline }}" = "true" ]; then args="$args --baseline"; fi
+          veyra run $args
+
+      # State is saved even when the Telegram send failed (§11): those jobs stay un-notified and are retried
+      # tomorrow. Dry runs save nothing.
+      - name: Save state to veyra-state
+        if: ${{ always() && inputs.dry_run != true && steps.state.outcome == 'success' }}
+        working-directory: .state
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A state
+          if git diff --cached --quiet; then
+            echo "No state changes."
+            exit 0
+          fi
+          git commit -q -m "state: ${{ github.event_name }} run #${{ github.run_number }}"
+          git push -q origin HEAD:refs/heads/veyra-state
+
+      - name: Alert on failure
+        if: failure()
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          curl -sS -o /dev/null -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
+            --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
+            --data-urlencode "text=⚠️ Veyra run failed — ${RUN_URL}"
