@@ -1,53 +1,56 @@
 {
  "adzuna": {
   "consecutive_failures": 0,
-  "duration_s": 32.3,
-  "eligible": 151,
+  "duration_s": 38.76,
+  "eligible": 219,
   "enriched": 0,
   "http_errors": 0,
   "last_error": null,
-  "last_success_at": "2026-09-30T07:28:06.727435+00:00",
-  "new": 104,
-  "passed_broad_filter": 316,
+  "last_success_at": "2026-10-01T07:48:36.729480+00:00",
+  "new": 106,
+  "passed_broad_filter": 433,
   "recent_retrieved": [
    408,
-   472
+   472,
+   623
   ],
-  "retrieved": 472,
+  "retrieved": 623,
   "source": "adzuna",
   "status": "ok"
  },
  "greenhouse:druva": {
   "consecutive_failures": 0,
-  "duration_s": 0.77,
+  "duration_s": 0.87,
   "eligible": 0,
   "enriched": 0,
   "http_errors": 0,
   "last_error": null,
-  "last_success_at": "2026-09-30T07:28:06.727435+00:00",
+  "last_success_at": "2026-10-01T07:48:36.729480+00:00",
   "new": 0,
-  "passed_broad_filter": 10,
+  "passed_broad_filter": 11,
   "recent_retrieved": [
    34,
    34,
-   34
+   34,
+   35
   ],
-  "retrieved": 34,
+  "retrieved": 35,
   "source": "greenhouse:druva",
   "status": "ok"
  },
  "greenhouse:pubmatic": {
   "consecutive_failures": 0,
-  "duration_s": 0.34,
+  "duration_s": 0.21,
   "eligible": 7,
   "enriched": 0,
   "http_errors": 0,
   "last_error": null,
-  "last_success_at": "2026-09-30T07:28:06.727435+00:00",
+  "last_success_at": "2026-10-01T07:48:36.729480+00:00",
   "new": 0,
   "passed_broad_filter": 29,
   "recent_retrieved": [
    80,
+   79,
    79,
    79
   ],
@@ -57,54 +60,57 @@
  },
  "jibe:avalara": {
   "consecutive_failures": 0,
-  "duration_s": 3.35,
-  "eligible": 2,
+  "duration_s": 3.36,
+  "eligible": 1,
   "enriched": 0,
   "http_errors": 0,
   "last_error": null,
-  "last_success_at": "2026-09-30T07:28:06.727435+00:00",
+  "last_success_at": "2026-10-01T07:48:36.729480+00:00",
   "new": 0,
-  "passed_broad_filter": 16,
+  "passed_broad_filter": 13,
   "recent_retrieved": [
    124,
    124,
-   118
+   118,
+   114
   ],
-  "retrieved": 118,
+  "retrieved": 114,
   "source": "jibe:avalara",
   "status": "ok"
  },
  "jibe:zs": {
   "consecutive_failures": 0,
-  "duration_s": 1.22,
+  "duration_s": 1.27,
   "eligible": 6,
   "enriched": 0,
   "http_errors": 0,
   "last_error": null,
-  "last_success_at": "2026-09-30T07:28:06.727435+00:00",
+  "last_success_at": "2026-10-01T07:48:36.729480+00:00",
   "new": 0,
-  "passed_broad_filter": 16,
+  "passed_broad_filter": 17,
   "recent_retrieved": [
    52,
    52,
-   50
+   50,
+   49
   ],
-  "retrieved": 50,
+  "retrieved": 49,
   "source": "jibe:zs",
   "status": "ok"
  },
  "lever:mindtickle": {
   "consecutive_failures": 0,
-  "duration_s": 0.53,
+  "duration_s": 0.25,
   "eligible": 3,
   "enriched": 0,
   "http_errors": 0,
   "last_error": null,
-  "last_success_at": "2026-09-30T07:28:06.727435+00:00",
+  "last_success_at": "2026-10-01T07:48:36.729480+00:00",
   "new": 0,
   "passed_broad_filter": 7,
   "recent_retrieved": [
    18,
+   17,
    17,
    17
   ],
@@ -114,53 +120,56 @@
  },
  "workday:accenture": {
   "consecutive_failures": 0,
-  "duration_s": 158.8,
-  "eligible": 192,
+  "duration_s": 126.3,
+  "eligible": 187,
   "enriched": 25,
   "http_errors": 0,
   "last_error": null,
-  "last_success_at": "2026-09-30T07:28:06.727435+00:00",
-  "new": 67,
-  "passed_broad_filter": 239,
+  "last_success_at": "2026-10-01T07:48:36.729480+00:00",
+  "new": 3,
+  "passed_broad_filter": 269,
   "recent_retrieved": [
    300,
    299,
-   294
+   294,
+   300
   ],
-  "retrieved": 294,
+  "retrieved": 300,
   "source": "workday:accenture",
   "status": "ok"
  },
  "workday:adobe": {
   "consecutive_failures": 0,
-  "duration_s": 11.3,
-  "eligible": 7,
+  "duration_s": 11.37,
+  "eligible": 8,
   "enriched": 2,
   "http_errors": 0,
   "last_error": null,
-  "last_success_at": "2026-09-30T07:28:06.727435+00:00",
+  "last_success_at": "2026-10-01T07:48:36.729480+00:00",
   "new": 1,
-  "passed_broad_filter": 29,
+  "passed_broad_filter": 30,
   "recent_retrieved": [
    64,
    65,
-   66
+   66,
+   63
   ],
-  "retrieved": 66,
+  "retrieved": 63,
   "source": "workday:adobe",
   "status": "ok"
  },
  "workday:arctera": {
   "consecutive_failures": 0,
-  "duration_s": 0.56,
+  "duration_s": 0.46,
   "eligible": 0,
   "enriched": 0,
   "http_errors": 0,
   "last_error": null,
-  "last_success_at": "2026-09-30T07:28:06.727435+00:00",
+  "last_success_at": "2026-10-01T07:48:36.729480+00:00",
   "new": 0,
   "passed_broad_filter": 0,
   "recent_retrieved": [
+   0,
    0,
    0,
    0
@@ -171,55 +180,58 @@
  },
  "workday:barclays": {
   "consecutive_failures": 0,
-  "duration_s": 39.47,
-  "eligible": 76,
+  "duration_s": 39.81,
+  "eligible": 65,
   "enriched": 25,
   "http_errors": 0,
   "last_error": null,
-  "last_success_at": "2026-09-30T07:28:06.727435+00:00",
-  "new": 17,
-  "passed_broad_filter": 111,
+  "last_success_at": "2026-10-01T07:48:36.729480+00:00",
+  "new": 4,
+  "passed_broad_filter": 105,
   "recent_retrieved": [
    152,
    145,
-   142
+   142,
+   140
   ],
-  "retrieved": 142,
+  "retrieved": 140,
   "source": "workday:barclays",
-  "status": "partial"
+  "status": "ok"
  },
  "workday:broadcom": {
   "consecutive_failures": 0,
-  "duration_s": 19.27,
+  "duration_s": 5.27,
   "eligible": 11,
-  "enriched": 15,
+  "enriched": 1,
   "http_errors": 0,
   "last_error": null,
-  "last_success_at": "2026-09-30T07:28:06.727435+00:00",
+  "last_success_at": "2026-10-01T07:48:36.729480+00:00",
   "new": 0,
-  "passed_broad_filter": 63,
+  "passed_broad_filter": 64,
   "recent_retrieved": [
    74,
    72,
-   71
+   71,
+   72
   ],
-  "retrieved": 71,
+  "retrieved": 72,
   "source": "workday:broadcom",
   "status": "ok"
  },
  "workday:citi": {
   "consecutive_failures": 0,
-  "duration_s": 42.59,
-  "eligible": 87,
+  "duration_s": 41.48,
+  "eligible": 80,
   "enriched": 25,
   "http_errors": 0,
   "last_error": null,
-  "last_success_at": "2026-09-30T07:28:06.727435+00:00",
-  "new": 8,
-  "passed_broad_filter": 198,
+  "last_success_at": "2026-10-01T07:48:36.729480+00:00",
+  "new": 2,
+  "passed_broad_filter": 196,
   "recent_retrieved": [
    224,
    222,
+   220,
    220
   ],
   "retrieved": 220,
@@ -228,150 +240,158 @@
  },
  "workday:cohesity": {
   "consecutive_failures": 0,
-  "duration_s": 1.4,
+  "duration_s": 1.36,
   "eligible": 3,
   "enriched": 0,
   "http_errors": 0,
   "last_error": null,
-  "last_success_at": "2026-09-30T07:28:06.727435+00:00",
+  "last_success_at": "2026-10-01T07:48:36.729480+00:00",
   "new": 0,
   "passed_broad_filter": 11,
   "recent_retrieved": [
    14,
    14,
-   14
+   14,
+   15
   ],
-  "retrieved": 14,
+  "retrieved": 15,
   "source": "workday:cohesity",
   "status": "ok"
  },
  "workday:crowdstrike": {
   "consecutive_failures": 0,
-  "duration_s": 2.49,
+  "duration_s": 2.42,
   "eligible": 0,
   "enriched": 0,
   "http_errors": 0,
   "last_error": null,
-  "last_success_at": "2026-09-30T07:28:06.727435+00:00",
+  "last_success_at": "2026-10-01T07:48:36.729480+00:00",
   "new": 0,
   "passed_broad_filter": 16,
   "recent_retrieved": [
    37,
    35,
-   32
+   32,
+   31
   ],
-  "retrieved": 32,
+  "retrieved": 31,
   "source": "workday:crowdstrike",
   "status": "ok"
  },
  "workday:deutsche-bank": {
   "consecutive_failures": 0,
-  "duration_s": 36.78,
-  "eligible": 24,
+  "duration_s": 38.02,
+  "eligible": 17,
   "enriched": 25,
   "http_errors": 0,
   "last_error": null,
-  "last_success_at": "2026-09-30T07:28:06.727435+00:00",
+  "last_success_at": "2026-10-01T07:48:36.729480+00:00",
   "new": 0,
-  "passed_broad_filter": 94,
+  "passed_broad_filter": 103,
   "recent_retrieved": [
    138,
    135,
-   131
+   131,
+   141
   ],
-  "retrieved": 131,
+  "retrieved": 141,
   "source": "workday:deutsche-bank",
   "status": "ok"
  },
  "workday:fis": {
   "consecutive_failures": 0,
-  "duration_s": 24.27,
-  "eligible": 17,
-  "enriched": 18,
+  "duration_s": 12.2,
+  "eligible": 16,
+  "enriched": 6,
   "http_errors": 0,
   "last_error": null,
-  "last_success_at": "2026-09-30T07:28:06.727435+00:00",
-  "new": 1,
-  "passed_broad_filter": 58,
+  "last_success_at": "2026-10-01T07:48:36.729480+00:00",
+  "new": 0,
+  "passed_broad_filter": 60,
   "recent_retrieved": [
    106,
    111,
-   109
+   109,
+   112
   ],
-  "retrieved": 109,
+  "retrieved": 112,
   "source": "workday:fis",
   "status": "ok"
  },
  "workday:fiserv": {
   "consecutive_failures": 0,
-  "duration_s": 6.3,
+  "duration_s": 8.26,
   "eligible": 2,
-  "enriched": 1,
+  "enriched": 3,
   "http_errors": 0,
   "last_error": null,
-  "last_success_at": "2026-09-30T07:28:06.727435+00:00",
+  "last_success_at": "2026-10-01T07:48:36.729480+00:00",
   "new": 1,
-  "passed_broad_filter": 2,
+  "passed_broad_filter": 5,
   "recent_retrieved": [
    17,
    20,
-   6
+   6,
+   7
   ],
-  "retrieved": 6,
+  "retrieved": 7,
   "source": "workday:fiserv",
   "status": "ok"
  },
  "workday:mastercard": {
   "consecutive_failures": 0,
-  "duration_s": 35.54,
-  "eligible": 17,
+  "duration_s": 36.81,
+  "eligible": 16,
   "enriched": 25,
   "http_errors": 0,
   "last_error": null,
-  "last_success_at": "2026-09-30T07:28:06.727435+00:00",
+  "last_success_at": "2026-10-01T07:48:36.729480+00:00",
   "new": 1,
-  "passed_broad_filter": 105,
+  "passed_broad_filter": 119,
   "recent_retrieved": [
    236,
    241,
-   185
+   185,
+   201
   ],
-  "retrieved": 185,
+  "retrieved": 201,
   "source": "workday:mastercard",
-  "status": "partial"
+  "status": "ok"
  },
  "workday:nvidia": {
   "consecutive_failures": 0,
-  "duration_s": 43.96,
-  "eligible": 38,
+  "duration_s": 38.55,
+  "eligible": 33,
   "enriched": 25,
   "http_errors": 0,
   "last_error": null,
-  "last_success_at": "2026-09-30T07:28:06.727435+00:00",
-  "new": 1,
+  "last_success_at": "2026-10-01T07:48:36.729480+00:00",
+  "new": 0,
   "passed_broad_filter": 218,
   "recent_retrieved": [
    247,
    244,
-   248
+   248,
+   247
   ],
-  "retrieved": 248,
+  "retrieved": 247,
   "source": "workday:nvidia",
   "status": "ok"
  },
  "workday:qualys": {
   "consecutive_failures": 0,
-  "duration_s": 26.04,
+  "duration_s": 6.2,
   "eligible": 8,
-  "enriched": 20,
+  "enriched": 1,
   "http_errors": 0,
   "last_error": null,
-  "last_success_at": "2026-09-30T07:28:06.727435+00:00",
+  "last_success_at": "2026-10-01T07:48:36.729480+00:00",
   "new": 1,
   "passed_broad_filter": 70,
   "recent_retrieved": [
    105,
    102,
+   93,
    93
   ],
   "retrieved": 93,
@@ -380,15 +400,16 @@
  },
  "workday:redhat": {
   "consecutive_failures": 0,
-  "duration_s": 1.45,
+  "duration_s": 1.4,
   "eligible": 0,
   "enriched": 0,
   "http_errors": 0,
   "last_error": null,
-  "last_success_at": "2026-09-30T07:28:06.727435+00:00",
+  "last_success_at": "2026-10-01T07:48:36.729480+00:00",
   "new": 0,
   "passed_broad_filter": 2,
   "recent_retrieved": [
+   4,
    4,
    4,
    4
@@ -399,20 +420,21 @@
  },
  "workday:salesforce": {
   "consecutive_failures": 0,
-  "duration_s": 7.34,
+  "duration_s": 8.34,
   "eligible": 0,
-  "enriched": 1,
+  "enriched": 2,
   "http_errors": 0,
   "last_error": null,
-  "last_success_at": "2026-09-30T07:28:06.727435+00:00",
+  "last_success_at": "2026-10-01T07:48:36.729480+00:00",
   "new": 0,
-  "passed_broad_filter": 8,
+  "passed_broad_filter": 10,
   "recent_retrieved": [
    57,
    55,
-   45
+   45,
+   48
   ],
-  "retrieved": 45,
+  "retrieved": 48,
   "source": "workday:salesforce",
   "status": "ok"
  }
