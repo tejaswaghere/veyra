@@ -1,53 +1,55 @@
 {
  "adzuna": {
   "consecutive_failures": 0,
-  "duration_s": 38.54,
-  "eligible": 239,
+  "duration_s": 35.28,
+  "eligible": 193,
   "enriched": 0,
   "http_errors": 0,
   "last_error": null,
-  "last_success_at": "2026-10-02T07:31:35.423809+00:00",
-  "new": 93,
-  "passed_broad_filter": 499,
+  "last_success_at": "2026-10-03T07:06:05.077491+00:00",
+  "new": 76,
+  "passed_broad_filter": 426,
   "recent_retrieved": [
    408,
    472,
    623,
-   706
+   706,
+   590
   ],
-  "retrieved": 706,
+  "retrieved": 590,
   "source": "adzuna",
   "status": "ok"
  },
  "greenhouse:druva": {
   "consecutive_failures": 0,
-  "duration_s": 0.83,
+  "duration_s": 1.08,
   "eligible": 0,
   "enriched": 0,
   "http_errors": 0,
   "last_error": null,
-  "last_success_at": "2026-10-02T07:31:35.423809+00:00",
+  "last_success_at": "2026-10-03T07:06:05.077491+00:00",
   "new": 0,
-  "passed_broad_filter": 10,
+  "passed_broad_filter": 9,
   "recent_retrieved": [
    34,
    34,
    34,
    35,
-   35
+   35,
+   34
   ],
-  "retrieved": 35,
+  "retrieved": 34,
   "source": "greenhouse:druva",
   "status": "ok"
  },
  "greenhouse:pubmatic": {
   "consecutive_failures": 0,
-  "duration_s": 0.26,
+  "duration_s": 0.24,
   "eligible": 7,
   "enriched": 0,
   "http_errors": 0,
   "last_error": null,
-  "last_success_at": "2026-10-02T07:31:35.423809+00:00",
+  "last_success_at": "2026-10-03T07:06:05.077491+00:00",
   "new": 0,
   "passed_broad_filter": 29,
   "recent_retrieved": [
@@ -55,20 +57,21 @@
    79,
    79,
    79,
-   77
+   77,
+   76
   ],
-  "retrieved": 77,
+  "retrieved": 76,
   "source": "greenhouse:pubmatic",
   "status": "ok"
  },
  "jibe:avalara": {
   "consecutive_failures": 0,
-  "duration_s": 3.4,
+  "duration_s": 3.68,
   "eligible": 1,
   "enriched": 0,
   "http_errors": 0,
   "last_error": null,
-  "last_success_at": "2026-10-02T07:31:35.423809+00:00",
+  "last_success_at": "2026-10-03T07:06:05.077491+00:00",
   "new": 0,
   "passed_broad_filter": 13,
   "recent_retrieved": [
@@ -76,20 +79,21 @@
    124,
    118,
    114,
-   112
+   112,
+   113
   ],
-  "retrieved": 112,
+  "retrieved": 113,
   "source": "jibe:avalara",
   "status": "ok"
  },
  "jibe:zs": {
   "consecutive_failures": 0,
-  "duration_s": 1.21,
+  "duration_s": 1.23,
   "eligible": 5,
   "enriched": 0,
   "http_errors": 0,
   "last_error": null,
-  "last_success_at": "2026-10-02T07:31:35.423809+00:00",
+  "last_success_at": "2026-10-03T07:06:05.077491+00:00",
   "new": 0,
   "passed_broad_filter": 15,
   "recent_retrieved": [
@@ -97,6 +101,7 @@
    52,
    50,
    49,
+   47,
    47
   ],
   "retrieved": 47,
@@ -105,16 +110,17 @@
  },
  "lever:mindtickle": {
   "consecutive_failures": 0,
-  "duration_s": 2.34,
+  "duration_s": 0.57,
   "eligible": 3,
   "enriched": 0,
   "http_errors": 0,
   "last_error": null,
-  "last_success_at": "2026-10-02T07:31:35.423809+00:00",
+  "last_success_at": "2026-10-03T07:06:05.077491+00:00",
   "new": 0,
   "passed_broad_filter": 7,
   "recent_retrieved": [
    18,
+   17,
    17,
    17,
    17,
@@ -126,35 +132,36 @@
  },
  "workday:accenture": {
   "consecutive_failures": 0,
-  "duration_s": 109.6,
-  "eligible": 170,
+  "duration_s": 123.5,
+  "eligible": 151,
   "enriched": 25,
   "http_errors": 0,
   "last_error": null,
-  "last_success_at": "2026-10-02T07:31:35.423809+00:00",
-  "new": 10,
-  "passed_broad_filter": 268,
+  "last_success_at": "2026-10-03T07:06:05.077491+00:00",
+  "new": 5,
+  "passed_broad_filter": 269,
   "recent_retrieved": [
    300,
    299,
    294,
    300,
-   299
+   299,
+   300
   ],
-  "retrieved": 299,
+  "retrieved": 300,
   "source": "workday:accenture",
-  "status": "partial"
+  "status": "ok"
  },
  "workday:adobe": {
-  "consecutive_failures": 0,
-  "duration_s": 10.29,
-  "eligible": 8,
-  "enriched": 1,
+  "consecutive_failures": 1,
+  "duration_s": 0.24,
+  "eligible": 0,
+  "enriched": 0,
   "http_errors": 0,
-  "last_error": null,
+  "last_error": "SourceError: POST https://adobe.wd5.myworkdayjobs.com/wday/cxs/adobe/external_experienced/jobs: HTTP 200 (response is not JSON)",
   "last_success_at": "2026-10-02T07:31:35.423809+00:00",
   "new": 0,
-  "passed_broad_filter": 30,
+  "passed_broad_filter": 0,
   "recent_retrieved": [
    64,
    65,
@@ -162,21 +169,22 @@
    63,
    63
   ],
-  "retrieved": 63,
+  "retrieved": 0,
   "source": "workday:adobe",
-  "status": "ok"
+  "status": "failed"
  },
  "workday:arctera": {
   "consecutive_failures": 0,
-  "duration_s": 0.66,
+  "duration_s": 0.45,
   "eligible": 0,
   "enriched": 0,
   "http_errors": 0,
   "last_error": null,
-  "last_success_at": "2026-10-02T07:31:35.423809+00:00",
+  "last_success_at": "2026-10-03T07:06:05.077491+00:00",
   "new": 0,
   "passed_broad_filter": 0,
   "recent_retrieved": [
+   0,
    0,
    0,
    0,
@@ -188,15 +196,15 @@
   "status": "ok"
  },
  "workday:barclays": {
-  "consecutive_failures": 0,
-  "duration_s": 39.39,
-  "eligible": 59,
-  "enriched": 25,
+  "consecutive_failures": 1,
+  "duration_s": 0.65,
+  "eligible": 0,
+  "enriched": 0,
   "http_errors": 0,
-  "last_error": null,
+  "last_error": "SourceError: POST https://barclays.wd3.myworkdayjobs.com/wday/cxs/barclays/External_Career_Site_Barclays/jobs: HTTP 200 (response is not JSON)",
   "last_success_at": "2026-10-02T07:31:35.423809+00:00",
   "new": 0,
-  "passed_broad_filter": 99,
+  "passed_broad_filter": 0,
   "recent_retrieved": [
    152,
    145,
@@ -204,20 +212,20 @@
    140,
    138
   ],
-  "retrieved": 138,
+  "retrieved": 0,
   "source": "workday:barclays",
-  "status": "ok"
+  "status": "failed"
  },
  "workday:broadcom": {
-  "consecutive_failures": 0,
-  "duration_s": 5.58,
-  "eligible": 11,
-  "enriched": 1,
+  "consecutive_failures": 1,
+  "duration_s": 0.46,
+  "eligible": 0,
+  "enriched": 0,
   "http_errors": 0,
-  "last_error": null,
+  "last_error": "SourceError: POST https://broadcom.wd1.myworkdayjobs.com/wday/cxs/broadcom/External_Career/jobs: HTTP 200 (response is not JSON)",
   "last_success_at": "2026-10-02T07:31:35.423809+00:00",
   "new": 0,
-  "passed_broad_filter": 63,
+  "passed_broad_filter": 0,
   "recent_retrieved": [
    74,
    72,
@@ -225,20 +233,20 @@
    72,
    71
   ],
-  "retrieved": 71,
+  "retrieved": 0,
   "source": "workday:broadcom",
-  "status": "ok"
+  "status": "failed"
  },
  "workday:citi": {
-  "consecutive_failures": 0,
-  "duration_s": 41.87,
-  "eligible": 79,
-  "enriched": 25,
+  "consecutive_failures": 1,
+  "duration_s": 0.23,
+  "eligible": 0,
+  "enriched": 0,
   "http_errors": 0,
-  "last_error": null,
+  "last_error": "SourceError: POST https://citi.wd5.myworkdayjobs.com/wday/cxs/citi/2/jobs: HTTP 200 (response is not JSON)",
   "last_success_at": "2026-10-02T07:31:35.423809+00:00",
-  "new": 3,
-  "passed_broad_filter": 194,
+  "new": 0,
+  "passed_broad_filter": 0,
   "recent_retrieved": [
    224,
    222,
@@ -246,20 +254,20 @@
    220,
    217
   ],
-  "retrieved": 217,
+  "retrieved": 0,
   "source": "workday:citi",
-  "status": "ok"
+  "status": "failed"
  },
  "workday:cohesity": {
-  "consecutive_failures": 0,
-  "duration_s": 1.44,
-  "eligible": 3,
+  "consecutive_failures": 1,
+  "duration_s": 0.46,
+  "eligible": 0,
   "enriched": 0,
   "http_errors": 0,
-  "last_error": null,
+  "last_error": "SourceError: POST https://cohesity.wd5.myworkdayjobs.com/wday/cxs/cohesity/Cohesity_Careers/jobs: HTTP 200 (response is not JSON)",
   "last_success_at": "2026-10-02T07:31:35.423809+00:00",
   "new": 0,
-  "passed_broad_filter": 11,
+  "passed_broad_filter": 0,
   "recent_retrieved": [
    14,
    14,
@@ -267,20 +275,20 @@
    15,
    15
   ],
-  "retrieved": 15,
+  "retrieved": 0,
   "source": "workday:cohesity",
-  "status": "ok"
+  "status": "failed"
  },
  "workday:crowdstrike": {
-  "consecutive_failures": 0,
-  "duration_s": 2.8,
+  "consecutive_failures": 1,
+  "duration_s": 0.24,
   "eligible": 0,
   "enriched": 0,
   "http_errors": 0,
-  "last_error": null,
+  "last_error": "SourceError: POST https://crowdstrike.wd5.myworkdayjobs.com/wday/cxs/crowdstrike/crowdstrikecareers/jobs: HTTP 200 (response is not JSON)",
   "last_success_at": "2026-10-02T07:31:35.423809+00:00",
   "new": 0,
-  "passed_broad_filter": 16,
+  "passed_broad_filter": 0,
   "recent_retrieved": [
    37,
    35,
@@ -288,20 +296,20 @@
    31,
    30
   ],
-  "retrieved": 30,
+  "retrieved": 0,
   "source": "workday:crowdstrike",
-  "status": "ok"
+  "status": "failed"
  },
  "workday:deutsche-bank": {
-  "consecutive_failures": 0,
-  "duration_s": 36.74,
-  "eligible": 16,
-  "enriched": 25,
+  "consecutive_failures": 1,
+  "duration_s": 0.59,
+  "eligible": 0,
+  "enriched": 0,
   "http_errors": 0,
-  "last_error": null,
+  "last_error": "SourceError: POST https://db.wd3.myworkdayjobs.com/wday/cxs/db/DBWebsite/jobs: HTTP 200 (response is not JSON)",
   "last_success_at": "2026-10-02T07:31:35.423809+00:00",
-  "new": 3,
-  "passed_broad_filter": 111,
+  "new": 0,
+  "passed_broad_filter": 0,
   "recent_retrieved": [
    138,
    135,
@@ -309,20 +317,20 @@
    141,
    148
   ],
-  "retrieved": 148,
+  "retrieved": 0,
   "source": "workday:deutsche-bank",
-  "status": "ok"
+  "status": "failed"
  },
  "workday:fis": {
-  "consecutive_failures": 0,
-  "duration_s": 12.26,
-  "eligible": 16,
-  "enriched": 6,
+  "consecutive_failures": 1,
+  "duration_s": 0.33,
+  "eligible": 0,
+  "enriched": 0,
   "http_errors": 0,
-  "last_error": null,
+  "last_error": "SourceError: POST https://fis.wd5.myworkdayjobs.com/wday/cxs/fis/SearchJobs/jobs: HTTP 200 (response is not JSON)",
   "last_success_at": "2026-10-02T07:31:35.423809+00:00",
-  "new": 1,
-  "passed_broad_filter": 65,
+  "new": 0,
+  "passed_broad_filter": 0,
   "recent_retrieved": [
    106,
    111,
@@ -330,20 +338,20 @@
    112,
    119
   ],
-  "retrieved": 119,
+  "retrieved": 0,
   "source": "workday:fis",
-  "status": "ok"
+  "status": "failed"
  },
  "workday:fiserv": {
-  "consecutive_failures": 0,
-  "duration_s": 8.3,
-  "eligible": 2,
-  "enriched": 3,
+  "consecutive_failures": 1,
+  "duration_s": 0.34,
+  "eligible": 0,
+  "enriched": 0,
   "http_errors": 0,
-  "last_error": null,
+  "last_error": "SourceError: POST https://fiserv.wd5.myworkdayjobs.com/wday/cxs/fiserv/EXT/jobs: HTTP 200 (response is not JSON)",
   "last_success_at": "2026-10-02T07:31:35.423809+00:00",
   "new": 0,
-  "passed_broad_filter": 7,
+  "passed_broad_filter": 0,
   "recent_retrieved": [
    17,
    20,
@@ -351,20 +359,20 @@
    7,
    12
   ],
-  "retrieved": 12,
+  "retrieved": 0,
   "source": "workday:fiserv",
-  "status": "ok"
+  "status": "failed"
  },
  "workday:mastercard": {
-  "consecutive_failures": 0,
-  "duration_s": 36.43,
-  "eligible": 17,
-  "enriched": 25,
+  "consecutive_failures": 1,
+  "duration_s": 2.19,
+  "eligible": 0,
+  "enriched": 0,
   "http_errors": 0,
-  "last_error": null,
+  "last_error": "SourceError: POST https://mastercard.wd1.myworkdayjobs.com/wday/cxs/mastercard/CorporateCareers/jobs: HTTP 200 (response is not JSON)",
   "last_success_at": "2026-10-02T07:31:35.423809+00:00",
-  "new": 1,
-  "passed_broad_filter": 126,
+  "new": 0,
+  "passed_broad_filter": 0,
   "recent_retrieved": [
    236,
    241,
@@ -372,20 +380,20 @@
    201,
    211
   ],
-  "retrieved": 211,
+  "retrieved": 0,
   "source": "workday:mastercard",
-  "status": "ok"
+  "status": "failed"
  },
  "workday:nvidia": {
-  "consecutive_failures": 0,
-  "duration_s": 38.78,
-  "eligible": 29,
-  "enriched": 25,
+  "consecutive_failures": 1,
+  "duration_s": 0.47,
+  "eligible": 0,
+  "enriched": 0,
   "http_errors": 0,
-  "last_error": null,
+  "last_error": "SourceError: POST https://nvidia.wd5.myworkdayjobs.com/wday/cxs/nvidia/NVIDIAExternalCareerSite/jobs: HTTP 200 (response is not JSON)",
   "last_success_at": "2026-10-02T07:31:35.423809+00:00",
   "new": 0,
-  "passed_broad_filter": 215,
+  "passed_broad_filter": 0,
   "recent_retrieved": [
    247,
    244,
@@ -393,20 +401,20 @@
    247,
    244
   ],
-  "retrieved": 244,
+  "retrieved": 0,
   "source": "workday:nvidia",
-  "status": "ok"
+  "status": "failed"
  },
  "workday:qualys": {
-  "consecutive_failures": 0,
-  "duration_s": 8.27,
-  "eligible": 8,
-  "enriched": 3,
+  "consecutive_failures": 1,
+  "duration_s": 0.25,
+  "eligible": 0,
+  "enriched": 0,
   "http_errors": 0,
-  "last_error": null,
+  "last_error": "SourceError: POST https://qualys.wd5.myworkdayjobs.com/wday/cxs/qualys/Careers/jobs: HTTP 200 (response is not JSON)",
   "last_success_at": "2026-10-02T07:31:35.423809+00:00",
-  "new": 1,
-  "passed_broad_filter": 72,
+  "new": 0,
+  "passed_broad_filter": 0,
   "recent_retrieved": [
    105,
    102,
@@ -414,20 +422,20 @@
    93,
    96
   ],
-  "retrieved": 96,
+  "retrieved": 0,
   "source": "workday:qualys",
-  "status": "ok"
+  "status": "failed"
  },
  "workday:redhat": {
-  "consecutive_failures": 0,
-  "duration_s": 1.44,
+  "consecutive_failures": 1,
+  "duration_s": 0.46,
   "eligible": 0,
   "enriched": 0,
   "http_errors": 0,
-  "last_error": null,
+  "last_error": "SourceError: POST https://redhat.wd5.myworkdayjobs.com/wday/cxs/redhat/jobs/jobs: HTTP 200 (response is not JSON)",
   "last_success_at": "2026-10-02T07:31:35.423809+00:00",
   "new": 0,
-  "passed_broad_filter": 2,
+  "passed_broad_filter": 0,
   "recent_retrieved": [
    4,
    4,
@@ -435,28 +443,29 @@
    4,
    4
   ],
-  "retrieved": 4,
+  "retrieved": 0,
   "source": "workday:redhat",
-  "status": "ok"
+  "status": "failed"
  },
  "workday:salesforce": {
   "consecutive_failures": 0,
-  "duration_s": 7.23,
+  "duration_s": 6.52,
   "eligible": 1,
-  "enriched": 1,
+  "enriched": 0,
   "http_errors": 0,
   "last_error": null,
-  "last_success_at": "2026-10-02T07:31:35.423809+00:00",
-  "new": 1,
+  "last_success_at": "2026-10-03T07:06:05.077491+00:00",
+  "new": 0,
   "passed_broad_filter": 11,
   "recent_retrieved": [
    57,
    55,
    45,
    48,
-   50
+   50,
+   49
   ],
-  "retrieved": 50,
+  "retrieved": 49,
   "source": "workday:salesforce",
   "status": "ok"
  }
