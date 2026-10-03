@@ -428,7 +428,84 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--data-dir", type=Path, default=Path("data"), help="default: ./data")
     p.add_argument("--send", action="store_true", help="also send it to Telegram")
     p.set_defaults(func=_cmd_report)
+    p = sub.add_parser("ui", help="build and open the local jobs page + applications tracker (read-only)")
+    p.add_argument("--state-dir", type=Path, default=Path(".state/state"), help="default: ./.state/state")
+    p.add_argument("--data-dir", type=Path, default=Path("data"), help="default: ./data")
+    p.add_argument(
+        "--out", type=Path, default=Path("site"), help="index.html + tracker.csv (default: ./site)"
+    )
+    p.add_argument("--no-pull", action="store_true", help="use the state as it is; don't update it from git")
+    p.add_argument("--no-open", action="store_true", help="don't open the page in the browser")
+    p.set_defaults(func=_cmd_ui)
     return parser
+
+
+def _sync_state(state_dir: Path) -> str:
+    """Bring the local copy of branch veyra-state (a git worktree at the state dir's parent, e.g. .state/)
+    up to date. Read-only towards GitHub: fetch, never push. Returns a one-line status."""
+    import subprocess
+
+    root = state_dir.parent
+
+    def git(*args: str, cwd: Path | None = None) -> subprocess.CompletedProcess:
+        return subprocess.run(["git", *args], cwd=cwd, capture_output=True, text=True, check=False)
+
+    fetched = git("fetch", "-q", "origin", "veyra-state")
+    if fetched.returncode != 0:
+        return f"could not fetch veyra-state ({fetched.stderr.strip()[:120]}); using the local copy"
+    sha = git("rev-parse", "FETCH_HEAD").stdout.strip()  # FETCH_HEAD is per-worktree: pass the commit
+    if not root.exists():
+        added = git("worktree", "add", "-q", "--detach", str(root), sha)
+        if added.returncode != 0:
+            return f"could not create {root} ({added.stderr.strip()[:120]})"
+        return f"created {root} from veyra-state"
+    moved = git("checkout", "-q", "--detach", sha, cwd=root)
+    if moved.returncode != 0:
+        return f"could not update {root} ({moved.stderr.strip()[:120]}); using the local copy"
+    return f"updated {root} from veyra-state"
+
+
+def _cmd_ui(args: argparse.Namespace) -> int:
+    """The local page (M13): jobs with filters + the applications tracker. Never fetches sources."""
+    import webbrowser
+
+    from veyra.clock import SystemClock
+    from veyra.reports.applications import ApplicationsError, load_applications
+    from veyra.store.jsonl_store import JobStore, find_archived, read_runs
+    from veyra.ui import page_data, render_page
+
+    cfg = _load_or_report(args.config_dir)
+    if cfg is None:
+        return 1
+    if not args.no_pull:
+        print(f"ui: {_sync_state(args.state_dir)}")
+    if not (args.state_dir / "jobs.jsonl").exists():
+        print(
+            f"ui: no jobs.jsonl in {args.state_dir}. Run without --no-pull, or pass --state-dir.",
+            file=sys.stderr,
+        )
+        return 2
+    try:
+        apps = load_applications(args.data_dir / "applications.yaml")
+    except ApplicationsError as e:
+        print(f"ui: {e}", file=sys.stderr)
+        return 1
+    records = dict(JobStore.load(args.state_dir).records)
+    for a in apps:  # applied jobs that have since been archived still belong in the tracker
+        if a.job not in records and (old := find_archived(args.state_dir, a.job)) is not None:
+            records[a.job] = old
+    runs = read_runs(args.state_dir)
+    last_run = runs[-1]["run_at"][:16].replace("T", " ") + " UTC" if runs else None
+    now = SystemClock().now()
+    data = page_data(records, apps, cfg, now=now, last_run=last_run)
+    args.out.mkdir(parents=True, exist_ok=True)
+    page = args.out / "index.html"
+    page.write_text(render_page(data), encoding="utf-8")
+    (args.out / "tracker.csv").write_bytes(data["csv"].encode("utf-8"))  # the page's download, same bytes
+    print(f"ui: {len(data['jobs'])} jobs, {len(data['tracker'])} tracked applications → {page.resolve()}")
+    if not args.no_open:
+        webbrowser.open(page.resolve().as_uri())
+    return 0
 
 
 def main(argv: list[str] | None = None) -> int:

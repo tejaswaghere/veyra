@@ -10,3 +10,4 @@ dist/
 .env.*
 .state/
 !.env.example
+site/

@@ -48,6 +48,26 @@ with **force** ticked to send again on a day the digest already went out.
 GitHub can disable scheduled workflows after 60 days without repository activity. If the daily run ever
 stops, re-enable it under **Actions → veyra**.
 
+## Local page and applications tracker (`veyra ui`)
+
+```
+veyra ui            # refresh .state/ from branch veyra-state, build site/index.html + site/tracker.csv, open it
+veyra ui --no-pull  # use the local copy as it is (offline)
+```
+
+One self-contained page on your laptop. No server, no hosting, and it never fetches job sources: the only
+network call is `git fetch` of `veyra-state`.
+
+- **Jobs:** every job in the state with search and filters (location, band, age, your status, closed,
+  rejected). It opens on the radar preset: Strong + Good, last 7 days, not acted on yet. Click a job for the
+  full "why", the posting link and a button that copies its `applied` line for `data/applications.yaml`.
+- **Applications:** your log as a tracker: applied date, days since, status, fit, the employer's posting and,
+  where one exists, a **Check status** link (Workday candidate home; LinkedIn's "Applied" list). Greenhouse,
+  Lever and Jibe have no candidate portal, so their updates come by email. **Download tracker.csv** (also
+  written to `site/tracker.csv`) opens in Excel or Google Sheets.
+
+The page is rebuilt each time you run `veyra ui`; `site/` and `.state/` are git-ignored.
+
 ## Run locally
 
 Requires Python ≥ 3.12.

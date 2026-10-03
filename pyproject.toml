@@ -46,3 +46,4 @@ ignore = [
 
 [tool.ruff.lint.per-file-ignores]
 "tests/**" = ["E501"]  # table-style parametrize cases read better unwrapped
+"src/veyra/ui.py" = ["E501"]  # the page template: HTML/CSS/JS lines, not Python
