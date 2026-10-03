@@ -13,7 +13,7 @@ dependencies = [
     "pydantic>=2",
     "pyyaml",
     "rapidfuzz",
-    "selectolax",
+    "selectolax>=0.4,<2",  # 1.0 removed the old `selectolax.parser` (Modest) backend; we use lexbor
     "tzdata",
 ]
 

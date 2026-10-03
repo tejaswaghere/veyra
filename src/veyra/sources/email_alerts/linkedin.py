@@ -25,7 +25,7 @@ from datetime import timedelta
 from email.message import EmailMessage
 from pathlib import Path
 
-from selectolax.parser import HTMLParser
+from selectolax.lexbor import LexborHTMLParser as HTMLParser
 
 from veyra.config.models import EmailAlertsCfg
 from veyra.http import HttpClient
