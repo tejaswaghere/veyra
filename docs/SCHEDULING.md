@@ -40,9 +40,19 @@ Create a free account at <https://cron-job.org> → Create cronjob:
 | URL | `https://api.github.com/repos/tejaswaghere/veyra/actions/workflows/veyra.yml/dispatches` |
 | Schedule | Every day at **07:17**, time zone **Asia/Kolkata** |
 | Advanced → Request method | `POST` |
-| Advanced → Headers | `Accept: application/vnd.github+json`<br>`Authorization: Bearer github_pat_…`<br>`X-GitHub-Api-Version: 2022-11-28`<br>`Content-Type: application/json` |
+| Advanced → Headers | four Key/Value rows, see below |
 | Advanced → Request body | `{"ref":"main"}` |
 | Notifications | On failure (so an expired token is noticed) |
+
+Headers: cron-job.org asks for each one as a separate **Key** / **Value** row (add a row per header; no
+colon, no quotes):
+
+| Key | Value |
+|---|---|
+| `Accept` | `application/vnd.github+json` |
+| `Authorization` | `Bearer github_pat_…` (the word `Bearer`, one space, then the whole token) |
+| `X-GitHub-Api-Version` | `2022-11-28` |
+| `Content-Type` | `application/json` |
 
 GitHub answers a successful dispatch with **HTTP 204** (no body). cron-job.org shows that as a success.
 
