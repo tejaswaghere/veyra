@@ -8,7 +8,8 @@ Status: **M8** – config validation (M0), normalisers (M1), evaluation (M2), th
 4-layer dedupe and a daily JD archive (M3), Greenhouse, Lever and Jibe (M4), Workday for 16 companies (M5),
 the Telegram digest (M6), the daily GitHub Actions run with state on branch `veyra-state` (M7), Adzuna
 search with a call budget (M8), and the Sunday weekly report with missed-job recall and the applications
-funnel (M10). LinkedIn alert emails (M9) are not built yet.
+funnel (M10), and LinkedIn job-alert emails read over read-only IMAP from the alerts Gmail account (M9;
+alerts are parsed from the email alone, LinkedIn pages are never fetched).
 
 ## Your two logs (on `main`, edit and push)
 

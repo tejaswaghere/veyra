@@ -20,7 +20,7 @@ sources:
            "software engineer fresher", "data engineer", "computer vision", "nlp engineer"]
     where: [Pune, Mumbai, Bangalore]
   email_alerts:
-    enabled: false                  # turned on in M9
+    enabled: true
     imap_host: imap.gmail.com
     mailbox: INBOX
     lookback_days: 2

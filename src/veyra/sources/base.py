@@ -47,6 +47,7 @@ class SourceAdapter(ABC):
         self.cfg, self.company, self.http, self.clock = cfg, company, http, clock
         self.errors = 0  # skipped malformed items + failed enrich calls → health status "partial"
         self.notes: list[str] = []  # short, secret-free explanations for the health record
+        self.zero_yield_suspect = False  # input arrived but nothing parsed (email alerts) → `warn_zero`
 
     @property
     def name(self) -> str:

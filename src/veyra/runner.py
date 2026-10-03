@@ -133,6 +133,8 @@ def _ingest(
                 health.eligible += 1
                 health.new += int(result.created)
         health.status = "partial" if adapter.errors else "ok"
+        if adapter.zero_yield_suspect and health.retrieved == 0:
+            health.status = "warn_zero"  # §6: alert emails arrived but no job parsed
     if adapter.notes:
         report.notes[adapter.name] = list(adapter.notes)
     return health

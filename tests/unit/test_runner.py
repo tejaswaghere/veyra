@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from collections.abc import Iterator
+from dataclasses import replace
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import ClassVar
@@ -232,9 +233,16 @@ def test_registry_filters_and_rejects_unknown(cfg: VeyraConfig, http) -> None:
     workday = build_adapters(cfg, http, clock, only=["workday"])
     assert len(workday) == 16 and {a.kind for a in workday} == {"workday"}
     assert [a.name for a in build_adapters(cfg, http, clock, only=["adzuna"])] == ["adzuna"]
-    # email alerts: off in the daily run until enabled, but available when named (probe --record)
-    assert "email:linkedin" not in [a.name for a in build_adapters(cfg, http, clock)]
+    # email alerts: in the daily run (M9), and named alone for probe --record
+    assert "email:linkedin" in [a.name for a in build_adapters(cfg, http, clock)]
     assert [a.name for a in build_adapters(cfg, http, clock, only=["email:linkedin"])] == ["email:linkedin"]
+    off = cfg.sources.sources.email_alerts.model_copy(update={"enabled": False})
+    toggles = cfg.sources.sources.model_copy(update={"email_alerts": off})
+    cfg_off = replace(cfg, sources=cfg.sources.model_copy(update={"sources": toggles}))
+    assert "email:linkedin" not in [a.name for a in build_adapters(cfg_off, http, clock)]
+    assert [a.name for a in build_adapters(cfg_off, http, clock, only=["email:linkedin"])] == [
+        "email:linkedin"
+    ]
     with pytest.raises(ValueError, match="naukri"):
         build_adapters(cfg, http, clock, only=["naukri"])
 
