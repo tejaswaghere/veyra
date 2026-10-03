@@ -26,12 +26,12 @@ from veyra.clock import Clock
 from veyra.config import VeyraConfig
 from veyra.dedupe import Ingested, backlog, ingest, select_new
 from veyra.digest.csv_export import rows_for, to_csv
-from veyra.digest.render import render_backlog, render_digest
+from veyra.digest.render import esc, render_backlog, render_digest
 from veyra.health import empty, finalize, load_health, save_health
 from veyra.models import Completeness, JobRecord, RawPosting, SourceHealth
 from veyra.normalize.dates import parse_workday_posted
-from veyra.reports.applications import funnel, load_applications
-from veyra.reports.missed import check_missed, load_missed
+from veyra.reports.applications import ApplicationsError, funnel, load_applications
+from veyra.reports.missed import MissedError, check_missed, load_missed
 from veyra.reports.weekly import is_weekly_day, render_weekly
 from veyra.sources import broad_filter
 from veyra.sources.base import SourceAdapter, SourceSkipped
@@ -233,8 +233,12 @@ def weekly_messages(
     state_dir: Path | None,
     data_dir: Path,
     current: RunReport | None = None,
+    strict: bool = False,
 ) -> list[str]:
-    """The weekly report from the stored runs (plus this run, not yet logged) and data/*.yaml."""
+    """The weekly report from the stored runs (plus this run, not yet logged) and data/*.yaml.
+
+    A broken data file drops its section and appends a warning message, so the daily run still sends the
+    digest; `strict` (the `veyra report weekly` command) raises instead."""
     runs = read_runs(state_dir) if state_dir is not None else []
     if current is not None:
         sources = {h.source: {"status": h.status, "retrieved": h.retrieved} for h in current.health}
@@ -246,9 +250,27 @@ def weekly_messages(
         known |= {r.veyra_id for r in records_all}
     else:
         records_all = records
-    missed = check_missed(load_missed(data_dir / "missed.yaml"), records_all, cfg)
-    apps = funnel(load_applications(data_dir / "applications.yaml"), lambda job: job in known)
-    return render_weekly(records, runs, cfg, now=now, missed=missed, funnel=apps)
+    # data/*.yaml are hand-edited: a mistake there drops that part of the report, never the digest
+    problems = []
+    try:
+        entries = load_missed(data_dir / "missed.yaml")
+    except MissedError as e:
+        if strict:
+            raise
+        entries, problems = [], [*problems, str(e)]
+    try:
+        applications = load_applications(data_dir / "applications.yaml")
+    except ApplicationsError as e:
+        if strict:
+            raise
+        applications, problems = [], [*problems, str(e)]
+    missed = check_missed(entries, records_all, cfg)
+    apps = funnel(applications, lambda job: job in known)
+    messages = render_weekly(records, runs, cfg, now=now, missed=missed, funnel=apps)
+    if problems:
+        lines = "\n".join(f"• data/{esc(p)}" for p in problems)
+        messages = [*messages, f"⚠️ <b>Weekly report: fix these files</b> (left out above)\n{lines}"]
+    return messages
 
 
 def compose(

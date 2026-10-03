@@ -34,9 +34,24 @@ def test_default_companies_match_v1_source_assignments() -> None:
     assert companies["cohesity"].enabled  # Workday site confirmed in M5: Cohesity_Careers
 
 
-def test_cli_validate_config_ok(capsys) -> None:
-    assert main(["--config-dir", str(CONFIG_DIR), "validate-config"]) == 0
-    assert "sources.yaml  OK  48 companies" in capsys.readouterr().out
+def test_cli_validate_config_ok(capsys, tmp_path: Path) -> None:
+    assert main(["--config-dir", str(CONFIG_DIR), "validate-config", "--data-dir", str(tmp_path)]) == 0
+    out = capsys.readouterr().out
+    assert "sources.yaml  OK  48 companies" in out and "applications.yaml OK  0 entries" in out
+
+
+def test_cli_validate_config_checks_data_files(capsys, tmp_path: Path) -> None:
+    # the hand-edit mistake that happened: the empty-list placeholder left above the first entry
+    (tmp_path / "applications.yaml").write_text(
+        "[]\n\n- {job: vy_44f337a21f, status: applied, date: 2026-10-04}\n", encoding="utf-8"
+    )
+    (tmp_path / "missed.yaml").write_text(
+        "- {url: https://x.example/1, date: 2026-13-01}\n", encoding="utf-8"
+    )
+    assert main(["--config-dir", str(CONFIG_DIR), "validate-config", "--data-dir", str(tmp_path)]) == 1
+    err = capsys.readouterr().err
+    assert "applications.yaml line 3: not valid YAML" in err
+    assert "missed.yaml: month must be in 1..12 (dates are YYYY-MM-DD)" in err
 
 
 def test_cli_validate_config_reports_errors(config_dir: Path, capsys) -> None:

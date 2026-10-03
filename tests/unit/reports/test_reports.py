@@ -241,3 +241,19 @@ def test_cli_reports_bad_yaml(tmp_path: Path, capsys) -> None:
     code = main(["--config-dir", str(CONFIG_DIR), "report", "weekly", "--state-dir", str(tmp_path / "s"),
                  "--data-dir", str(data)])  # fmt: skip
     assert code == 1 and "status must be one of" in capsys.readouterr().err
+
+
+def test_bad_data_file_never_breaks_the_sunday_run(store: JobStore, cfg: VeyraConfig, tmp_path: Path) -> None:
+    """A hand-edit mistake drops that section with a warning; the digest and the rest of the report go out."""
+    from veyra.runner import RunReport, compose
+
+    (tmp_path / "applications.yaml").write_text("[]\n\n- {job: vy_x, status: applied, date: 2026-09-26}\n",
+                                                encoding="utf-8")  # fmt: skip
+    (tmp_path / "missed.yaml").write_text("- {title: no url}\n", encoding="utf-8")
+    out = compose(RunReport(started_at=SUNDAY, baseline=False), store, cfg, now=SUNDAY, data_dir=tmp_path)
+    assert out.messages and out.weekly
+    assert out.weekly[0].startswith("<b>Veyra · Weekly</b>")
+    warning = out.weekly[-1]
+    assert warning.startswith("⚠️ <b>Weekly report: fix these files</b>")
+    assert "data/missed.yaml entry 1: needs a url" in warning
+    assert "data/applications.yaml line 3: not valid YAML" in warning

@@ -38,7 +38,16 @@ def load_applications(path: Path | str) -> list[Application]:
     p = Path(path)
     if not p.exists():
         return []
-    data = yaml.safe_load(p.read_text(encoding="utf-8")) or []
+    try:
+        data = yaml.safe_load(p.read_text(encoding="utf-8")) or []
+    except yaml.YAMLError as e:
+        mark = getattr(e, "problem_mark", None)
+        line = f" line {mark.line + 1}" if mark is not None else ""
+        raise ApplicationsError(
+            f"{p.name}{line}: not valid YAML ({getattr(e, 'problem', None) or e})"
+        ) from None
+    except ValueError as e:  # e.g. an impossible date such as 2026-13-01, read by YAML as a timestamp
+        raise ApplicationsError(f"{p.name}: {e} (dates are YYYY-MM-DD)") from None
     if not isinstance(data, list):
         raise ApplicationsError(f"{p.name}: expected a list of entries")
     out = []
@@ -54,7 +63,10 @@ def load_applications(path: Path | str) -> list[Application]:
         reason = e.get("ignored_reason")
         if reason is not None and reason not in IGNORED_REASONS:
             raise ApplicationsError(f"{where}: ignored_reason must be one of {', '.join(IGNORED_REASONS)}")
-        d = e["date"] if isinstance(e["date"], date) else date.fromisoformat(str(e["date"]))
+        try:
+            d = e["date"] if isinstance(e["date"], date) else date.fromisoformat(str(e["date"]))
+        except ValueError:
+            raise ApplicationsError(f"{where}: date must be YYYY-MM-DD, got {e['date']!r}") from None
         out.append(Application(str(e["job"]), e["status"], d, reason, e.get("note")))
     return out
 

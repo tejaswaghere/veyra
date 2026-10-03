@@ -52,7 +52,14 @@ def load_missed(path: Path | str) -> list[MissedEntry]:
     p = Path(path)
     if not p.exists():
         return []
-    data = yaml.safe_load(p.read_text(encoding="utf-8")) or []
+    try:
+        data = yaml.safe_load(p.read_text(encoding="utf-8")) or []
+    except yaml.YAMLError as e:
+        mark = getattr(e, "problem_mark", None)
+        line = f" line {mark.line + 1}" if mark is not None else ""
+        raise MissedError(f"{p.name}{line}: not valid YAML ({getattr(e, 'problem', None) or e})") from None
+    except ValueError as e:  # e.g. an impossible date such as 2026-13-01, read by YAML as a timestamp
+        raise MissedError(f"{p.name}: {e} (dates are YYYY-MM-DD)") from None
     if not isinstance(data, list):
         raise MissedError(f"{p.name}: expected a list of entries")
     out = []
@@ -63,7 +70,10 @@ def load_missed(path: Path | str) -> list[MissedEntry]:
         if unknown:
             raise MissedError(f"{p.name} entry {i}: unknown keys {sorted(unknown)}")
         d = e.get("date")
-        d = d if isinstance(d, date) or d is None else date.fromisoformat(str(d))
+        try:
+            d = d if isinstance(d, date) or d is None else date.fromisoformat(str(d))
+        except ValueError:
+            raise MissedError(f"{p.name} entry {i}: date must be YYYY-MM-DD, got {d!r}") from None
         out.append(MissedEntry(str(e["url"]), e.get("company"), e.get("title"), e.get("found_on"), d))
     return out
 

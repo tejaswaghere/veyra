@@ -21,7 +21,27 @@ def _cmd_validate_config(args: argparse.Namespace) -> int:
         return 1
     for line in summarize(cfg):
         print(line)
-    return 0
+    return _validate_data(args.data_dir)
+
+
+def _validate_data(data_dir: Path) -> int:
+    """data/applications.yaml and data/missed.yaml are edited by hand: CI checks them on every push."""
+    from veyra.reports.applications import ApplicationsError, load_applications
+    from veyra.reports.missed import MissedError, load_missed
+
+    failed = 0
+    for name, load, error in (
+        ("applications.yaml", load_applications, ApplicationsError),
+        ("missed.yaml", load_missed, MissedError),
+    ):
+        try:
+            n = len(load(data_dir / name))
+        except error as e:
+            print(f"Data invalid: {data_dir / name}: {e}", file=sys.stderr)
+            failed = 1
+            continue
+        print(f"{name:<17} OK  {n} entr{'y' if n == 1 else 'ies'}")
+    return failed
 
 
 def _explain_stored(target: str, state_dir: Path) -> int:
@@ -293,7 +313,7 @@ def _cmd_report(args: argparse.Namespace) -> int:
     try:
         messages = weekly_messages(
             JobStore.load(args.state_dir), cfg, now=SystemClock().now(), state_dir=args.state_dir,
-            data_dir=args.data_dir,
+            data_dir=args.data_dir, strict=True,
         )  # fmt: skip
     except (ApplicationsError, MissedError) as e:
         print(f"report: {e}", file=sys.stderr)
@@ -365,7 +385,8 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="veyra", description="Find it early. Apply with intent.")
     parser.add_argument("--config-dir", type=Path, default=Path("config"), help="default: ./config")
     sub = parser.add_subparsers(dest="command", required=True)
-    p = sub.add_parser("validate-config", help="load and validate config/*.yaml")
+    p = sub.add_parser("validate-config", help="load and validate config/*.yaml and data/*.yaml")
+    p.add_argument("--data-dir", type=Path, default=Path("data"), help="applications.yaml, missed.yaml")
     p.set_defaults(func=_cmd_validate_config)
     p = sub.add_parser("explain", help="print the full score breakdown for a job")
     p.add_argument("target", help="fixture.yaml, a veyra_id (vy_…) or a posting URL")
