@@ -1,9 +1,14 @@
 name: veyra
 
 # The daily run (HANDOFF §11, §14 M7): fetch → evaluate → Telegram digest → save state on branch veyra-state.
+#
+# Two triggers, one digest a day (docs/SCHEDULING.md):
+# - on time: an external timer (cron-job.org) calls the workflow_dispatch API at 07:17 IST;
+# - fallback: GitHub's own cron below, which in practice starts ~5-6 h late (07:08-07:51 UTC observed).
+# Every real run passes --once-per-day, so whichever trigger comes second sends nothing.
 on:
   schedule:
-    - cron: "47 1 * * *" # 01:47 UTC = 07:17 IST (GitHub may start scheduled runs a few minutes late)
+    - cron: "47 1 * * *" # 01:47 UTC = 07:17 IST; fallback only, GitHub starts it hours late
   workflow_dispatch:
     inputs:
       dry_run:
@@ -12,6 +17,10 @@ on:
         default: false
       baseline:
         description: "Baseline (first run only): send one Backlog message and mark every current job as seen"
+        type: boolean
+        default: false
+      force:
+        description: "Run even if today's digest was already sent (skips the once-per-day check)"
         type: boolean
         default: false
 
@@ -63,6 +72,7 @@ jobs:
           args="--state-dir .state/state"
           if [ "${{ inputs.dry_run }}" = "true" ]; then args="$args --dry-run"; fi
           if [ "${{ inputs.baseline }}" = "true" ]; then args="$args --baseline"; fi
+          if [ "${{ inputs.force }}" != "true" ]; then args="$args --once-per-day"; fi
           veyra run $args
 
       # State is saved even when the Telegram send failed (§11): those jobs stay un-notified and are retried

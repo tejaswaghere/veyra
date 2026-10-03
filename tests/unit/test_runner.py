@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 from collections.abc import Iterator
 from dataclasses import replace
 from datetime import UTC, datetime, timedelta
@@ -22,7 +23,7 @@ from veyra.digest.render import health_line, render_digest
 from veyra.health import empty, finalize, load_health, save_health
 from veyra.http import HttpClient
 from veyra.models import Completeness, DatePrecision, RawPosting
-from veyra.runner import run_sources
+from veyra.runner import run_sources, sent_today
 from veyra.sources import broad_filter
 from veyra.sources.base import ProbeRequest, SourceAdapter, SourceError
 from veyra.sources.registry import build_adapters
@@ -295,3 +296,42 @@ def test_cli_run_needs_telegram_credentials(capsys, monkeypatch, tmp_path: Path)
     assert main(["--config-dir", str(CONFIG_DIR), "run"]) == 2
     err = capsys.readouterr().err
     assert "TELEGRAM_BOT_TOKEN" in err and "--dry-run" in err
+
+
+# ── --once-per-day (two daily triggers, one digest) ───────────────────────────
+
+
+def _runs(state: Path, *runs: dict) -> None:
+    state.mkdir(parents=True, exist_ok=True)
+    with (state / "runs.jsonl").open("w", encoding="utf-8") as fh:
+        for r in runs:
+            fh.write(json.dumps(r) + "\n")
+
+
+def test_sent_today_uses_the_digest_timezone(cfg: VeyraConfig, tmp_path: Path) -> None:
+    now = datetime(2026, 10, 3, 7, 30, tzinfo=UTC)  # 13:00 IST, when the late GitHub cron fires
+    _runs(tmp_path, {"run_at": "2026-10-02T18:00:00+00:00", "sent": True})  # 23:30 IST yesterday
+    assert sent_today(tmp_path, cfg, now=now) is None
+    _runs(tmp_path, {"run_at": "2026-10-02T18:00:00+00:00", "sent": True},
+          {"run_at": "2026-10-02T20:00:00+00:00", "sent": True})  # fmt: skip  # 01:30 IST today
+    at = sent_today(tmp_path, cfg, now=now)
+    assert at is not None and f"{at:%Y-%m-%d %H:%M}" == "2026-10-03 01:30"
+
+
+def test_sent_today_ignores_failed_sends_and_missing_state(cfg: VeyraConfig, tmp_path: Path) -> None:
+    now = datetime(2026, 10, 3, 7, 30, tzinfo=UTC)
+    assert sent_today(tmp_path / "none", cfg, now=now) is None
+    _runs(tmp_path, {"run_at": "2026-10-03T01:47:00+00:00", "sent": False})  # Telegram failed → retry later
+    assert sent_today(tmp_path, cfg, now=now) is None
+
+
+def test_cli_once_per_day_skips_before_fetching(capsys, monkeypatch, tmp_path: Path) -> None:
+    monkeypatch.chdir(tmp_path)  # no .env: a skip must not even need Telegram credentials
+    monkeypatch.delenv("TELEGRAM_BOT_TOKEN", raising=False)
+    monkeypatch.delenv("TELEGRAM_CHAT_ID", raising=False)
+    state = tmp_path / "state"
+    _runs(state, {"run_at": datetime.now(UTC).isoformat(), "sent": True})
+    args = ["--config-dir", str(CONFIG_DIR), "run", "--state-dir", str(state)]
+    assert main([*args, "--once-per-day"]) == 0
+    assert "already sent" in capsys.readouterr().out
+    assert main(args) == 2  # without the flag it proceeds (and stops at the missing credentials)

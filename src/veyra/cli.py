@@ -164,7 +164,7 @@ def _cmd_run(args: argparse.Namespace) -> int:
     from veyra.digest.telegram import TelegramSender
     from veyra.health import load_health
     from veyra.http import HttpClient
-    from veyra.runner import compose, finish, health_table, run_sources
+    from veyra.runner import compose, finish, health_table, run_sources, sent_today
     from veyra.secrets import MissingSecret, load_dotenv, telegram_credentials
     from veyra.sources.registry import build_adapters
     from veyra.store.jsonl_store import JobStore, deliver
@@ -172,6 +172,12 @@ def _cmd_run(args: argparse.Namespace) -> int:
     cfg = _load_or_report(args.config_dir)
     if cfg is None:
         return 1
+    if args.once_per_day and not args.dry_run:
+        already = sent_today(args.state_dir, cfg, now=SystemClock().now())
+        if already is not None:
+            print(f"run: today's digest was already sent at {already:%H:%M} ({cfg.rules.digest.timezone}); "
+                  "nothing to do (--once-per-day).")  # fmt: skip
+            return 0
     creds = None
     load_dotenv()  # Telegram (real runs) and source API keys (Adzuna, also in dry runs)
     if not args.dry_run:
@@ -380,6 +386,11 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--state-dir", type=Path, default=Path(".state/state"), help="default: ./.state/state")
     p.add_argument("--csv-include-rejected", action="store_true", help="add rejected jobs to the CSV")
     p.add_argument("--data-dir", type=Path, default=Path("data"), help="applications.yaml, missed.yaml")
+    p.add_argument(
+        "--once-per-day",
+        action="store_true",
+        help="do nothing if a digest was already sent today (digest timezone); ignored with --dry-run",
+    )
     p.set_defaults(func=_cmd_run)
     p = sub.add_parser("telegram-test", help="send one test message (checks TELEGRAM_BOT_TOKEN / _CHAT_ID)")
     p.add_argument("--find-chat", action="store_true", help="print the chat ids that messaged the bot")

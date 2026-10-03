@@ -19,7 +19,11 @@ def test_schedule_inputs_concurrency_timeout() -> None:
     wf = load()
     assert wf["on"]["schedule"] == [{"cron": "47 1 * * *"}]  # 07:17 IST
     inputs = wf["on"]["workflow_dispatch"]["inputs"]
-    assert {k: v["type"] for k, v in inputs.items()} == {"dry_run": "boolean", "baseline": "boolean"}
+    assert {k: v["type"] for k, v in inputs.items()} == {
+        "dry_run": "boolean",
+        "baseline": "boolean",
+        "force": "boolean",
+    }
     assert all(v["default"] is False for v in inputs.values())
     assert wf["concurrency"] == {"group": "veyra-state", "cancel-in-progress": False}
     job = wf["jobs"]["run"]
@@ -34,6 +38,8 @@ def test_steps_state_run_save_alert() -> None:
 
     run = steps["Run Veyra"]
     assert "veyra run $args" in run["run"] and "--state-dir .state/state" in run["run"]
+    # both triggers (external on-time dispatch, late GitHub cron) → one digest a day unless forced
+    assert 'if [ "${{ inputs.force }}" != "true" ]; then args="$args --once-per-day"; fi' in run["run"]
     assert run["env"]["TELEGRAM_BOT_TOKEN"] == "${{ secrets.TELEGRAM_BOT_TOKEN }}"
 
     save = steps["Save state to veyra-state"]

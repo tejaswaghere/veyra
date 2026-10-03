@@ -28,9 +28,11 @@ See `docs/HANDOFF.md` §14 for the milestone plan.
 
 ## Daily run (GitHub Actions)
 
-`.github/workflows/veyra.yml` runs every day at 07:17 IST (GitHub may start it a few minutes late). It
+`.github/workflows/veyra.yml` runs every day at 07:17 IST. An external timer (cron-job.org) starts it on
+time through the `workflow_dispatch` API; GitHub's own cron, which starts hours late, is the fallback, and
+`--once-per-day` makes sure only the first of the two sends a digest (setup: `docs/SCHEDULING.md`). It
 checks out branch `veyra-state` into `.state/` (creating it on the very first run), runs
-`veyra run --state-dir .state/state`, commits the updated state back to `veyra-state`, and sends
+`veyra run --state-dir .state/state --once-per-day`, commits the updated state back to `veyra-state`, and sends
 "⚠️ Veyra run failed" to Telegram if anything breaks. State is committed even when the Telegram send
 failed; those jobs are sent the next day.
 
@@ -41,7 +43,8 @@ One-time setup:
    the boards today is recorded as seen.
 3. From the next morning, the scheduled run sends only new jobs.
 
-Run workflow with **dry run** ticked to see a digest in the log without sending or saving anything.
+Run workflow with **dry run** ticked to see a digest in the log without sending or saving anything, or
+with **force** ticked to send again on a day the digest already went out.
 GitHub can disable scheduled workflows after 60 days without repository activity. If the daily run ever
 stops, re-enable it under **Actions → veyra**.
 

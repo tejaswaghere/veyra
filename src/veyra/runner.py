@@ -167,6 +167,19 @@ def run_sources(
     return report
 
 
+def sent_today(state_dir: Path, cfg: VeyraConfig, *, now: datetime) -> datetime | None:
+    """When today's digest was sent (local time in the digest timezone), or None. Used by `--once-per-day`
+    so a second trigger on the same day (the late GitHub cron after the on-time external one) sends nothing.
+    A run whose Telegram send failed doesn't count: the next trigger retries it."""
+    tz = ZoneInfo(cfg.rules.digest.timezone)
+    today = now.astimezone(tz).date()
+    for run in reversed(read_runs(state_dir)):
+        at = datetime.fromisoformat(run["run_at"]).astimezone(tz)
+        if run.get("sent") and at.date() == today:
+            return at
+    return None
+
+
 def health_table(health: Sequence[SourceHealth], notes: dict[str, list[str]] | None = None) -> str:
     """One row per source: what it retrieved, what survived each stage, time and errors."""
     head = ("source", "status", "retr", "filt", "enr", "elig", "new", "secs", "errs")
