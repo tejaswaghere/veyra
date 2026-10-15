@@ -33,7 +33,7 @@ def normalize_posting(raw: RawPosting, cfg: VeyraConfig) -> NormalizedJob:
     company_id = raw.company_id or companies.resolve(raw.company_name)
 
     title_clean = clean_title(raw.title, gates)
-    tier, role_match = role_tier(title_clean, profile.roles)
+    tier, role_match = role_tier(title_clean, profile.roles, raw.title)
     level, level_evidence = title_level(raw.title, company_id, gates)
     locations, best_tier = parse_locations(raw.locations_raw, profile.locations)
 

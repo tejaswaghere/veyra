@@ -35,8 +35,13 @@ def keys(monkeypatch) -> None:
     monkeypatch.setenv("ADZUNA_APP_KEY", "KEY456")
 
 
-def adapter(cfg: VeyraConfig, http, clock, *, state_dir=None, save=True, **budget) -> AdzunaAdapter:
+def adapter(
+    cfg: VeyraConfig, http, clock, *, state_dir=None, save=True, check: dict | None = None, **budget
+) -> AdzunaAdapter:
+    """The configured adapter; the experience check is off unless `check` (overrides) is given."""
     acfg = cfg.sources.sources.adzuna
+    exp = acfg.experience_check.model_copy(update={"enabled": check is not None, **(check or {})})
+    acfg = acfg.model_copy(update={"experience_check": exp})
     if budget:
         acfg = acfg.model_copy(update={"budget": acfg.budget.model_copy(update=budget)})
     b = CallBudget.load(acfg.budget, state_dir if save else None, read_from=state_dir)
@@ -143,11 +148,11 @@ def test_failed_call_still_counts(cfg, http, clock, tmp_path: Path) -> None:
 
 @respx.mock
 def test_dry_run_budget_is_read_but_never_written(cfg, http, clock, tmp_path: Path) -> None:
-    (tmp_path / BUDGET_FILE).write_text(json.dumps({"day": {f"{NOW:%Y-%m-%d}": 38}}), encoding="utf-8")
+    (tmp_path / BUDGET_FILE).write_text(json.dumps({"day": {f"{NOW:%Y-%m-%d}": 73}}), encoding="utf-8")
     route = respx.get(url__startswith=SEARCH).respond(json=page([], count=500))
     list(adapter(cfg, http, clock, state_dir=tmp_path, save=False).list_postings())
-    assert route.call_count == 2  # 40 per day, 38 already used
-    assert json.loads((tmp_path / BUDGET_FILE).read_text(encoding="utf-8"))["day"] == {f"{NOW:%Y-%m-%d}": 38}
+    assert route.call_count == 2  # 75 per day, 73 already used
+    assert json.loads((tmp_path / BUDGET_FILE).read_text(encoding="utf-8"))["day"] == {f"{NOW:%Y-%m-%d}": 73}
 
 
 # ── acceptance: a predicted salary is never shown or scored ───────────────────
@@ -272,3 +277,97 @@ def test_adzuna_copy_of_a_workday_job_is_linked_and_shown_once(cfg, http, clock)
     shown = select_new(store).shown
     if shown:  # the pair appears at most once, with the direct Workday link
         assert [r.veyra_id for r in shown if r.veyra_id in (ats.veyra_id, linked.veyra_id)] == [ats.veyra_id]
+
+
+# ── experience check: "N years" phrase searches over the full ads ─────────────
+
+
+def _check_handler(template: dict, phrase_hits: dict[str, list[str]], *, phrase_count: int | None = None):
+    """Role queries return jobs 1 and 2 (Pune) and 3 (Mumbai), all it-jobs; a phrase search returns the ids in
+    `phrase_hits["N years"]`. Every request is logged."""
+    log: list[dict[str, str]] = []
+    role = {"Pune": ["1", "2"], "Mumbai": ["3"]}
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        q = dict(request.url.params)
+        q["page"] = request.url.path.rsplit("/", 1)[-1]
+        log.append(q)
+        if "what_phrase" in q:
+            ids = phrase_hits.get(q["what_phrase"], [])
+            count = len(ids) if phrase_count is None else phrase_count
+        else:
+            ids = role.get(q["where"], []) if q["what"] == "machine learning engineer" else []
+            count = len(ids)
+        jobs = [{**template, "id": i, "category": {"tag": "it-jobs"}} for i in ids]
+        return httpx.Response(200, json=page(jobs, count=count))
+
+    return handler, log
+
+
+@respx.mock
+def test_experience_check_tags_jobs_with_the_smallest_phrase(cfg, http, clock) -> None:
+    template = recorded("adzuna", FIXTURE)["results"][0]
+    handler, log = _check_handler(template, {"3 years": ["2", "99"], "5 years": ["1", "2"]})
+    respx.get(url__startswith=SEARCH).mock(side_effect=handler)
+    a = adapter(cfg, http, clock, check={"years": [3, 5]})
+    years = {p.source_job_id: p.extra.get("full_ad_years") for p in a.list_postings()}
+
+    assert years == {"1": 5, "2": 3, "3": None}  # 99 was not one of ours
+    phrase = [q for q in log if "what_phrase" in q]
+    assert {(q["what_phrase"], q["where"], q["category"]) for q in phrase} == {
+        (f"{n} years", city, "it-jobs") for n in (3, 5) for city in ("Pune", "Mumbai")
+    }
+    assert all("what" not in q for q in phrase) and not a.notes
+
+
+@respx.mock
+def test_experience_check_respects_max_calls_and_pages(cfg, http, clock) -> None:
+    template = recorded("adzuna", FIXTURE)["results"][0]
+    handler, log = _check_handler(template, {"3 years": ["1"]}, phrase_count=500)  # endless pages
+    respx.get(url__startswith=SEARCH).mock(side_effect=handler)
+    a = adapter(cfg, http, clock, check={"years": [3, 5], "max_pages_per_phrase": 2, "max_calls": 3})
+    list(a.list_postings())
+    phrase = [(q["what_phrase"], q["where"], q["page"]) for q in log if "what_phrase" in q]
+    assert phrase == [("3 years", "Pune", "1"), ("3 years", "Pune", "2"), ("3 years", "Mumbai", "1")]
+    assert any("experience check stopped at '3 years' (3 calls)" in n for n in a.notes)
+
+
+@respx.mock
+def test_experience_check_failure_keeps_the_listed_jobs(cfg, http, clock) -> None:
+    template = recorded("adzuna", FIXTURE)["results"][0]
+    handler, _ = _check_handler(template, {})
+
+    def failing(request: httpx.Request) -> httpx.Response:
+        return httpx.Response(500) if "what_phrase" in request.url.params else handler(request)
+
+    respx.get(url__startswith=SEARCH).mock(side_effect=failing)
+    a = adapter(cfg, http, clock, check={"years": [3]})
+    assert sorted(p.source_job_id for p in a.list_postings()) == ["1", "2", "3"]
+    assert a.errors == 1 and any("experience check failed" in n for n in a.notes)
+
+
+def test_full_ad_years_sends_a_silent_snippet_to_review(cfg) -> None:
+    from veyra.evaluate.pipeline import process
+
+    base = dict(
+        source="adzuna", source_job_id="1", title="Machine Learning Engineer", company_name="Acme",
+        company_id=None, locations_raw=("Pune, India",), url="https://www.adzuna.in/details/1", apply_url=None,
+        description_text="We build ML systems with Python, SQL and machine learning…", description_is_partial=True,
+        published_at=NOW, published_precision=DatePrecision.EXACT, posted_relative_text=None, salary_raw=None,
+        employment_type=None, remote_hint=None, requisition_id=None, retrieved_at=NOW,
+    )  # fmt: skip
+    plain = process(RawPosting(**base), cfg, now=NOW).evaluation
+    flagged = process(RawPosting(**base, extra={"full_ad_years": 5}), cfg, now=NOW).evaluation
+    assert plain.decision.value == "accept" and plain.band.value == "good"
+    assert flagged.decision.value == "review" and "EXPERIENCE_IN_FULL_AD" in flagged.reasons
+
+    fresher = {**base, "description_text": "Freshers welcome! Python, SQL, machine learning…"}
+    assert (
+        "EXPERIENCE_IN_FULL_AD"
+        not in process(RawPosting(**fresher, extra={"full_ad_years": 5}), cfg, now=NOW).evaluation.reasons
+    )
+    stated = {**base, "description_text": "0-1 years. Python, SQL, machine learning…"}
+    assert (
+        "EXPERIENCE_IN_FULL_AD"
+        not in process(RawPosting(**stated, extra={"full_ad_years": 5}), cfg, now=NOW).evaluation.reasons
+    )

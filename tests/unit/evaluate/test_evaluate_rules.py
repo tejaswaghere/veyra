@@ -181,6 +181,34 @@ def test_experience_gate_for_fresher_target(jd: str, decision: Decision, reason,
         assert reason in e.reasons
 
 
+@pytest.mark.parametrize(
+    ("title", "jd", "decision", "reason"),
+    [
+        # programme titles that name no role: ambiguous, so the JD's core skills decide accept vs review
+        (
+            "Apprentice Hiring for 2026- 2027",
+            "Python, SQL and machine learning projects.",
+            Decision.ACCEPT,
+            None,
+        ),
+        ("Citi India Apprenticeship Program", "Work across teams.", Decision.REVIEW, "AMBIGUOUS_ROLE"),
+        ("Graduate Trainee", None, Decision.REVIEW, "AMBIGUOUS_ROLE"),
+        # programmes outside tech are still rejected
+        ("HR Apprentice", None, Decision.REJECT, "NON_TECHNICAL"),
+        ("Apprentice Role for Non-Technology hiring, NCT", None, Decision.REJECT, "NON_TECHNICAL"),
+        ("Citi India Apprenticeship Program - SS Ops", None, Decision.REJECT, "NON_TECHNICAL"),
+        ("CFO Intern", None, Decision.REJECT, "NON_TECHNICAL"),
+        ("Machine Learning Operations Engineer", None, Decision.ACCEPT, None),  # 'engineer' overrides
+        ("Account Executive", None, Decision.REJECT, "NON_TECHNICAL"),
+    ],
+)
+def test_programme_titles(title: str, jd, decision: Decision, reason, cfg: VeyraConfig) -> None:
+    e = ev(posting(title=title, description_text=jd), cfg)
+    assert e.decision == decision, e.reasons
+    if reason:
+        assert reason in e.reasons
+
+
 def test_cli_explain_fixture(capsys) -> None:
     code = main(
         ["--config-dir", str(CONFIG_DIR), "explain", str(GOLDEN / "17_associate_engineer_no_jd.yaml")]

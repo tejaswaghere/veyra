@@ -16,6 +16,8 @@ roles:                      # matched against normalised title (lowercase, word-
   ambiguous: ["associate engineer", "graduate engineer", "engineer trainee", "technology analyst",
               "programmer analyst", "member of technical staff", "associate consultant", "full ?-?stack",
               "\\banalyst\\b", "\\bengineer\\b", "\\bdeveloper\\b"]
+  programme: [graduate, trainee, apprentice, apprenticeship, campus, "new grad", "early career", fresher]
+                            # programme titles naming no role ("Apprentice Hiring 2026-27") → ambiguous
   include_backup_roles: true
 
 skills:

@@ -162,9 +162,12 @@ def test_search_mode_queries_each_text_with_the_india_facet(cfg, http, clock) ->
     a = adapter(cfg, http, clock, "citi", max_pages_per_query=2)
     postings = list(a.list_postings())
     texts = company(cfg, "citi").source.search_texts
+    early = cfg.sources.sources.workday.early_career_search_texts
     searched = [b["searchText"] for b in fake.bodies[1:]]
     assert a.completeness == Completeness.SEARCH
-    assert sorted(set(searched)) == sorted(texts) and len(searched) == 2 * len(texts)
+    assert early and not set(early) & set(texts)
+    # the company's own texts (2 pages each), then the programme searches (1 page each)
+    assert searched == [t for t in texts for _ in range(2)] + list(early)
     assert len(postings) == len({p.source_job_id for p in postings})  # deduped by externalPath
     assert a.errors == 0  # a capped *search* is expected, not an error
 

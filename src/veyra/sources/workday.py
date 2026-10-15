@@ -12,6 +12,8 @@ Verified against recorded fixtures (tests/fixtures/workday/, Sep 2026). Beyond t
   returns page 0 again – so paging stops at page 0's `total`, never at "an empty page", and postings are
   deduped by `externalPath`.
 - A `full` listing cut short by `max_pages_full` counts as an error (status partial → no closure inference).
+- `mode: search` runs the company's `search_texts`, then `early_career_search_texts` (graduate, trainee,
+  campus…) so programme postings whose titles miss the company's own terms are still found.
 - `bulletFields` holds the req id plus tenant noise ("R04693", "0"); the id is the value that also appears
   in `externalPath`. The detail's `jobReqId` wins when enriched.
 - Detail: `jobDescription` (HTML), `startDate` (YYYY-MM-DD → precision day, overrides "Posted N Days Ago"),
@@ -203,8 +205,13 @@ class WorkdayAdapter(SourceAdapter):
                 reuse = None if facets else first  # the unfiltered page 0 is already the listing's page 0
                 yield from self._paginate(facets or {}, "", self.cfg.max_pages_full, seen, now, reuse)  # type: ignore[attr-defined]
             else:
-                for text in self.src.search_texts:
-                    yield from self._paginate(facets or {}, text, self.cfg.max_pages_per_query, seen, now)  # type: ignore[attr-defined]
+                cfg = self.cfg
+                own = [t for t in self.src.search_texts if t.strip()]
+                early = [t for t in cfg.early_career_search_texts if t.strip() and t not in own]  # type: ignore[attr-defined]
+                for text in own:
+                    yield from self._paginate(facets or {}, text, cfg.max_pages_per_query, seen, now)  # type: ignore[attr-defined]
+                for text in early:
+                    yield from self._paginate(facets or {}, text, cfg.early_career_max_pages, seen, now)  # type: ignore[attr-defined]
         except RateLimited as e:
             self.errors += 1
             self.notes.append(f"{e}; stopped listing")

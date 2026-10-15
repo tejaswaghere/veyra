@@ -101,6 +101,8 @@ class FakeAdapter(SourceAdapter):
         (("Austin, TX", "Pune, India"), "Machine Learning Engineer", True),
         (("Pune",), "Account Executive", False),  # no role tier
         (("Pune",), "Associate Engineer", True),  # ambiguous tier counts
+        (("Pune",), "Apprentice Hiring for 2026- 2027", True),  # programme title: ambiguous
+        (("Pune",), "Summer Internship", False),  # 'intern' is not a programme word
     ],
 )
 def test_broad_filter(cfg: VeyraConfig, locations, title, keep) -> None:
@@ -195,6 +197,20 @@ def test_enrich_budget_goes_to_newest_and_skips_stored_jds(cfg: VeyraConfig, htt
     again = FakeAdapter(http, postings, budget=4)
     run_sources([again], store, cfg, clock=FixedClock(NOW + timedelta(days=1)))
     assert again.enriched == []  # every stored record already has a JD: no detail refetch
+
+
+def test_enrich_budget_goes_to_early_career_titles_first(cfg: VeyraConfig, http) -> None:
+    postings = [
+        raw(1, source_job_id="new", published_at=NOW - timedelta(hours=1)),
+        raw(2, source_job_id="grad", title="Graduate Engineer Trainee", published_at=NOW - timedelta(days=9)),
+        raw(3, source_job_id="mid", published_at=NOW - timedelta(hours=5)),
+        raw(
+            4, source_job_id="intl", title="International Data Engineer", published_at=NOW - timedelta(days=9)
+        ),
+    ]
+    adapter = FakeAdapter(http, postings, budget=2)
+    run_sources([adapter], JobStore(), cfg, clock=FixedClock(NOW))
+    assert adapter.enriched == ["grad", "new"]  # 'intern' inside 'International' is not a programme word
 
 
 def test_parallel_fetch_keeps_adapter_order(cfg: VeyraConfig, http) -> None:

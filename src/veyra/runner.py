@@ -2,8 +2,9 @@
 
 Phase 1 – fetch, in parallel across sources (at most `MAX_PARALLEL_SOURCES` threads): list → broad filter →
 enrich survivors. Each adapter is isolated: any exception becomes a `failed` health record and the run
-continues. The enrich budget goes to the newest postings first, and a posting whose stored record already
-has a JD is not fetched again. Phase 1 only *reads* the store.
+continues. The enrich budget goes to early-career titles (graduate, trainee, campus…) first, then to the
+newest postings, and a posting whose stored record already has a JD is not fetched again. Phase 1 only
+*reads* the store.
 
 Phase 2 – ingest, serially and in adapter order (deterministic): dedupe + evaluation into the store.
 Closures are then inferred only from FULL sources whose run was `ok`.
@@ -30,6 +31,7 @@ from veyra.digest.render import esc, render_backlog, render_digest
 from veyra.health import empty, finalize, load_health, save_health
 from veyra.models import Completeness, JobRecord, RawPosting, SourceHealth
 from veyra.normalize.dates import parse_workday_posted
+from veyra.normalize.titles import is_early_career_title
 from veyra.reports.applications import ApplicationsError, funnel, load_applications
 from veyra.reports.missed import MissedError, check_missed, load_missed
 from veyra.reports.weekly import is_weekly_day, render_weekly
@@ -97,9 +99,12 @@ def _fetch(adapter: SourceAdapter, store: JobStore, cfg: VeyraConfig) -> _Fetche
         budget = adapter.enrich_budget
         if budget is not None:
             wanted = [i for i, p in enumerate(postings) if not _has_stored_jd(store, p)]
-            newest_first = sorted(wanted, key=lambda i: _posted_at(postings[i]) or datetime.min.replace(
-                tzinfo=postings[i].retrieved_at.tzinfo), reverse=True)  # fmt: skip
-            for i in newest_first[:budget]:
+            gates = cfg.rules.gates
+            first = sorted(wanted, key=lambda i: (  # graduate/trainee/campus titles first, then newest
+                is_early_career_title(postings[i].title, gates),
+                _posted_at(postings[i]) or datetime.min.replace(tzinfo=postings[i].retrieved_at.tzinfo),
+            ), reverse=True)  # fmt: skip
+            for i in first[:budget]:
                 try:
                     postings[i] = adapter.enrich(postings[i])
                 except Exception as e:  # contract: per-item failure → keep the list-level posting

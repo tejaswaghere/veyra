@@ -17,6 +17,7 @@ Schema source of truth: `src/veyra/config/models.py`. **Any schema change update
 | Add a skill I have | `profile.yaml` | `skills.core` (weight 2) or `skills.other` (weight 1) |
 | Track a skill I'm missing ("△ gap") | `profile.yaml` | `skills.watch` |
 | Teach Veyra another spelling of a skill | `profile.yaml` | `skills.aliases.<skill>` (regex; skill must be in core/other/watch) |
+| Keep graduate/apprentice/campus programme titles that name no role | `profile.yaml` | `roles.programme` (matched on the raw title → ambiguous tier) |
 | Change the experience I'm targeting | `profile.yaml` | `experience.target_max_years` |
 | Change when "N years required" becomes a hard reject | `profile.yaml` | `experience.hard_reject_required_min_years` |
 | Change when "N years preferred" sends a job to Review | `profile.yaml` | `experience.review_preferred_min_years` |
@@ -44,7 +45,9 @@ Schema source of truth: `src/veyra/config/models.py`. **Any schema change update
 | Turn a whole source kind on/off | `sources.yaml` | `sources.<kind>.enabled` |
 | Slow down / speed up HTTP | `sources.yaml` | `http.per_host_min_interval_seconds` (≥ 1.0), `timeout_seconds`, `max_retries` |
 | Change Workday paging / detail-fetch budget | `sources.yaml` | `sources.workday.*` (`page_size` ≤ 20) |
+| Search Workday `mode: search` companies for programmes | `sources.yaml` | `sources.workday.early_career_search_texts`, `early_career_max_pages` |
 | Change Adzuna queries, cities or call budget | `sources.yaml` | `sources.adzuna.what`, `where`, `budget` |
+| Check Adzuna's full ads for "N years" (→ review) | `sources.yaml` | `sources.adzuna.experience_check` (`enabled`, `years`, `max_pages_per_phrase`, `max_calls`) |
 | Change which LinkedIn alert senders are parsed | `sources.yaml` | `sources.email_alerts.parsers.linkedin.senders` |
 | Add a company | `sources.yaml` | append to `companies` (see below) |
 | Find startups with public job boards | – | `python tools/discover_startups.py` (prints entries to paste) |

@@ -11,7 +11,7 @@ from itertools import pairwise
 from typing import Annotated, Literal
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
-from pydantic import AfterValidator, BaseModel, ConfigDict, Field, model_validator
+from pydantic import AfterValidator, BaseModel, ConfigDict, Field, field_validator, model_validator
 
 
 def _compile(pattern: str) -> str:
@@ -56,6 +56,9 @@ class Roles(StrictModel):
     adjacent: list[Regex]
     backup: list[Regex]
     ambiguous: list[Regex]
+    # Programme titles that name no role ("Apprentice Hiring for 2026-2027"): matched against the raw title,
+    # only when no tier matched → ambiguous (review unless the JD shows core skills).
+    programme: list[Regex] = []
     include_backup_roles: bool
 
 
@@ -355,6 +358,10 @@ class WorkdayCfg(StrictModel):
     max_pages_per_query: int = Field(ge=1)
     max_detail_fetches_per_company: int = Field(ge=0)
     global_backoff_seconds: float = Field(ge=0)
+    # Extra searches run at every `mode: search` company, so graduate/trainee programmes are found even when
+    # their titles miss the company's own search_texts. `mode: full` already lists every India job.
+    early_career_search_texts: list[str] = []
+    early_career_max_pages: int = Field(default=1, ge=1)  # Workday search is fuzzy: real matches rank first
 
 
 class AdzunaBudget(StrictModel):
@@ -369,6 +376,23 @@ class AdzunaBudget(StrictModel):
         return self
 
 
+class AdzunaExperienceCheck(StrictModel):
+    """Phrase searches ("5 years") over Adzuna's full-text index: the API returns only a snippet, but its
+    search reads the whole ad, so a job found by a phrase search mentions those years somewhere."""
+
+    enabled: bool
+    years: list[int] = Field(min_length=1)  # each becomes one `what_phrase="N years"` search per city
+    max_pages_per_phrase: int = Field(ge=1)
+    max_calls: int = Field(ge=0)  # per run, after the role queries; also bounded by the call budget
+
+    @field_validator("years")
+    @classmethod
+    def _years(cls, v: list[int]) -> list[int]:
+        if any(n < 1 for n in v):
+            raise ValueError("experience_check.years must be ≥ 1")
+        return sorted(set(v))
+
+
 class AdzunaCfg(StrictModel):
     enabled: bool
     country: str = Field(pattern=r"^[a-z]{2}$")
@@ -377,6 +401,7 @@ class AdzunaCfg(StrictModel):
     budget: AdzunaBudget
     what: list[str] = Field(min_length=1)
     where: list[str] = Field(min_length=1)
+    experience_check: AdzunaExperienceCheck
 
 
 class EmailParserCfg(StrictModel):

@@ -10,16 +10,22 @@ sources:
   ashby:      {enabled: true}
   jibe:       {enabled: true, page_limit: 100, max_pages: 5}
   workday:    {enabled: true, page_size: 20, max_pages_full: 15, max_pages_per_query: 3,
-               max_detail_fetches_per_company: 25, global_backoff_seconds: 60}
+               max_detail_fetches_per_company: 25, global_backoff_seconds: 60,
+               # extra 1-page searches at `mode: search` companies (Citi, Barclays…) for programme postings
+               early_career_search_texts: [apprentice, graduate, trainee, campus], early_career_max_pages: 1}
   adzuna:
     enabled: true
     country: in
     max_days_old: 2
     results_per_page: 50
-    budget: {per_day: 40, per_week: 900, per_month: 2300}   # below Adzuna defaults 250/1000/2500
+    budget: {per_day: 75, per_week: 900, per_month: 2400}   # below Adzuna defaults 250/1000/2500
     what: ["machine learning engineer", "ai engineer", "data scientist", "python developer",
            "software engineer fresher", "data engineer", "computer vision", "nlp engineer"]
     where: [Pune, Mumbai, Bangalore]
+    # Snippets rarely show the experience line; "N years" phrase searches over the full ads find jobs that
+    # mention N years (→ review). Runs after the role queries (~35 calls) with what is left of per_day.
+    # "5 years" also matches "3-5 years" and "5+ years", so a few phrases cover most ads.
+    experience_check: {enabled: true, years: [3, 5, 7, 10], max_pages_per_phrase: 5, max_calls: 40}
   email_alerts:
     enabled: true
     imap_host: imap.gmail.com

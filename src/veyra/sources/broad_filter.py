@@ -19,7 +19,7 @@ def location_ok(raw: RawPosting, cfg: VeyraConfig) -> bool:
 
 
 def title_ok(raw: RawPosting, cfg: VeyraConfig) -> bool:
-    tier, _ = role_tier(clean_title(raw.title, cfg.rules.gates), cfg.profile.roles)
+    tier, _ = role_tier(clean_title(raw.title, cfg.rules.gates), cfg.profile.roles, raw.title)
     return tier != RoleTier.NONE
 
 

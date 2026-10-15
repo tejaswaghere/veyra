@@ -56,8 +56,10 @@ def clean_title(title: str, gates: Gates) -> str:
     return t.strip(" -/,()")
 
 
-def role_tier(title_clean: str, roles: Roles) -> tuple[RoleTier, str | None]:
-    """First matching tier in order primary → adjacent → backup → ambiguous; returns the matched text."""
+def role_tier(title_clean: str, roles: Roles, raw_title: str | None = None) -> tuple[RoleTier, str | None]:
+    """First matching tier in order primary → adjacent → backup → ambiguous; returns the matched text.
+    With no match, a `roles.programme` word in the raw title ("Graduate Trainee", whose programme words are
+    stripped from the clean title) still makes it ambiguous."""
     tiers: list[tuple[RoleTier, list[str]]] = [
         (RoleTier.PRIMARY, roles.primary),
         (RoleTier.ADJACENT, roles.adjacent),
@@ -69,6 +71,9 @@ def role_tier(title_clean: str, roles: Roles) -> tuple[RoleTier, str | None]:
         m = find_any(patterns, title_clean)
         if m:
             return tier, m.group(0)
+    m = find_any(roles.programme, fold(raw_title), whole_word=True) if raw_title else None
+    if m:
+        return RoleTier.AMBIGUOUS, m.group(0)
     return RoleTier.NONE, None
 
 
@@ -77,6 +82,13 @@ def is_internship(title: str, employment_type: str | None = None) -> bool:
     if employment_type and employment_type.lower() in _INTERN_EMPLOYMENT_TYPES:
         return True
     return bool(_INTERN_TITLE.search(title))
+
+
+def is_early_career_title(title: str, gates: Gates) -> bool:
+    """Graduate / trainee / apprentice / campus / new-grad wording in the title (entry-level title tokens or
+    fresher markers)."""
+    words = [*gates.entry_level_title_tokens, *gates.experience.fresher_markers]
+    return bool(find_any(words, fold(title), whole_word=True))
 
 
 def has_ppo(*texts: str | None) -> bool:

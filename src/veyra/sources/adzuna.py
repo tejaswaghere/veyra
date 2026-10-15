@@ -14,10 +14,16 @@ Verified against a recorded response (tests/fixtures/adzuna/, Sep 2026):
 - Calls: for each page number, every `what × where` query (page 1 of all queries first), while the query
   still has more results, until the call budget (`state/adzuna_budget.json`) runs out. A budget used up
   before the first call → status `skipped`; mid-run → the run stops there with a note.
+- **Experience check** (`experience_check`): the snippet rarely shows the experience line, but Adzuna's
+  search reads the whole ad. After the role queries, `what_phrase="N years"` searches run per city and
+  category of the jobs found (smallest N first, ≤ `max_calls`, within the budget); a job returned by one gets
+  `extra["full_ad_years"]` = the smallest such N. "N years" also matches the end of a range ("1-3 years"),
+  so this is evidence, not a parsed requirement: the gate sends such jobs to review, never rejects them.
 """
 
 from __future__ import annotations
 
+import dataclasses
 import os
 from collections.abc import Iterator
 from datetime import datetime
@@ -93,12 +99,13 @@ class AdzunaAdapter(SourceAdapter):
             raise SourceSkipped("no ADZUNA_APP_ID / ADZUNA_APP_KEY")
         return app_id, app_key
 
-    def _params(self, what: str, where: str) -> dict[str, object]:
+    def _params(self, what: str | None, where: str) -> dict[str, object]:
         app_id, app_key = self._keys()
         cfg: AdzunaCfg = self.cfg  # type: ignore[assignment]
-        return {"app_id": app_id, "app_key": app_key, "what": what, "where": where,
-                "max_days_old": cfg.max_days_old, "sort_by": "date", "results_per_page": cfg.results_per_page,
-                "content-type": "application/json"}  # fmt: skip
+        params = {"app_id": app_id, "app_key": app_key, "what": what, "where": where,
+                  "max_days_old": cfg.max_days_old, "sort_by": "date",
+                  "results_per_page": cfg.results_per_page, "content-type": "application/json"}  # fmt: skip
+        return {k: v for k, v in params.items() if v is not None}
 
     def probe_requests(self) -> list[ProbeRequest]:
         """One page for the first query (1 call). Query parameters are never printed or saved."""
@@ -107,8 +114,7 @@ class AdzunaAdapter(SourceAdapter):
         name = f"search_{what.replace(' ', '-')}_{where.lower()}_p1"
         return [ProbeRequest(name, "GET", API.format(country=cfg.country, page=1), self._params(what, where))]
 
-    def _search(self, what: str, where: str, page: int, now: datetime) -> dict[str, Any]:
-        params = self._params(what, where)  # raises SourceSkipped before any budget is spent
+    def _search(self, params: dict[str, object], page: int, now: datetime) -> dict[str, Any]:
         self.budget.spend(now)
         self.calls += 1
         cfg: AdzunaCfg = self.cfg  # type: ignore[assignment]
@@ -123,7 +129,8 @@ class AdzunaAdapter(SourceAdapter):
         self._keys()
         if self.budget.remaining(now) <= 0:
             raise SourceSkipped(f"Adzuna budget used up ({self.budget.status(now)})")
-        seen: set[str] = set()
+        postings: dict[str, RawPosting] = {}
+        groups: dict[tuple[str, str], set[str]] = {}  # (where, category) → job ids, for the experience check
         queries = [(w, c) for w in cfg.what for c in cfg.where]
         open_queries = dict.fromkeys(queries, True)
         page = 1
@@ -132,24 +139,67 @@ class AdzunaAdapter(SourceAdapter):
                 for query in queries:
                     if not open_queries[query]:
                         continue
-                    data = self._search(*query, page, now)
+                    data = self._search(self._params(*query), page, now)
                     results = data["results"]
                     for job in results:
                         jid = str(job.get("id")) if isinstance(job, dict) else None
-                        if jid in seen:
+                        if jid in postings:
                             continue
                         try:
                             posting = self._posting(job, now)
                         except (AttributeError, KeyError, TypeError, ValueError) as e:
                             self.skip(f"job {jid or '?'}", e)
                             continue
-                        seen.add(jid)  # type: ignore[arg-type]
-                        yield posting
+                        postings[jid] = posting  # type: ignore[index]
+                        if posting.extra.get("category"):
+                            groups.setdefault((query[1], posting.extra["category"]), set()).add(jid)  # type: ignore[arg-type]
                     count = int(data.get("count") or 0)
                     open_queries[query] = bool(results) and page * cfg.results_per_page < count
                 page += 1
+            try:
+                years = self._experience_check(groups, now)
+            except SourceError as e:  # the jobs already listed are kept; they just stay unchecked
+                self.errors += 1
+                self.notes.append(f"experience check failed: {e}"[:200])
+                years = {}
         except BudgetExhausted as e:
             self.notes.append(f"{e}; stopped after {self.calls} calls")
+            years = {}
+        for jid, posting in postings.items():
+            if jid in years:
+                posting = dataclasses.replace(posting, extra={**posting.extra, "full_ad_years": years[jid]})
+            yield posting
+
+    def _experience_check(self, groups: dict[tuple[str, str], set[str]], now: datetime) -> dict[str, int]:
+        """job id → smallest N whose `"N years"` phrase search (same city + category) returned the job."""
+        check = self.cfg.experience_check  # type: ignore[attr-defined]
+        if not check.enabled or not groups:
+            return {}
+        found: dict[str, int] = {}
+        calls, complete = 0, True
+        ordered = sorted(groups.items(), key=lambda g: -len(g[1]))  # the biggest groups first
+        for n in check.years:
+            for (where, category), ids in ordered:
+                for page in range(1, check.max_pages_per_phrase + 1):
+                    if calls >= check.max_calls or self.budget.remaining(now) <= 0:
+                        self.notes.append(f"experience check stopped at '{n} years' ({calls} calls)")
+                        return found
+                    params = {**self._params(None, where), "what_phrase": f"{n} years", "category": category}
+                    data = self._search(params, page, now)
+                    calls += 1
+                    for job in data["results"]:
+                        jid = str(job.get("id")) if isinstance(job, dict) else None
+                        if jid in ids:
+                            found.setdefault(jid, n)
+                    if page * self.cfg.results_per_page >= int(data.get("count") or 0):  # type: ignore[attr-defined]
+                        break
+                else:
+                    complete = False  # more pages than max_pages_per_phrase
+        if not complete:
+            self.notes.append(
+                "experience check: some phrase searches had more than max_pages_per_phrase pages"
+            )
+        return found
 
     def _posting(self, job: dict[str, Any], now: datetime) -> RawPosting:
         created = parse_iso(job.get("created"))

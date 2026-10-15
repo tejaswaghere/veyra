@@ -9,7 +9,8 @@ gates:
                                        # bank ladder takes precedence for bank companies (Associate ≠ entry there)
   non_technical_reject: [sales, "account executive", "account manager", recruiter, "talent acquisition", "\\bhr\\b",
                          payroll, accountant, "customer support", "customer success", marketing, legal, "business development",
-                         "instructional designer", treasury]
+                         "instructional designer", treasury, "non[- ]?tech(?:nical|nology)?", "\\bcfo\\b",
+                         "\\bops\\b", operations, banking]
   off_target_technical_reject: [asic, "\\brtl\\b", "physical design", "formal verification", analog, "layout design",
                                 "memory circuit", pcie, mechanical, civil, electrical, hvac, "network engineer"]
   technical_override_tokens: [engineer, developer, scientist, "data", "\\bml\\b", "\\bai\\b", software]
