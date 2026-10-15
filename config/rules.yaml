@@ -48,7 +48,8 @@ urgency:
   hours: {high: 24, medium: 72, low: 168}
   adjust: {high: 3, medium: 1, low: 0, stale: -8, unknown: 0}
 
-bands: {strong: 80, good: 65, review: 55}
+bands: {strong: 80, good: 65, review: 55,
+        unverified_experience_max: good}   # snippet-only JD with no experience wording can't be strong
 ordering: band_then_rank          # or: rank
 
 digest:

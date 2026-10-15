@@ -19,6 +19,7 @@ Schema source of truth: `src/veyra/config/models.py`. **Any schema change update
 | Teach Veyra another spelling of a skill | `profile.yaml` | `skills.aliases.<skill>` (regex; skill must be in core/other/watch) |
 | Change the experience I'm targeting | `profile.yaml` | `experience.target_max_years` |
 | Change when "N years required" becomes a hard reject | `profile.yaml` | `experience.hard_reject_required_min_years` |
+| Change when "N years preferred" sends a job to Review | `profile.yaml` | `experience.review_preferred_min_years` |
 | Add a city/area to a location tier | `profile.yaml` | `locations.tiers.<n>.match` |
 | Change how much a city is preferred | `profile.yaml` | `locations.tiers.<n>.bonus` (must not increase with tier number) |
 | Keep jobs outside India | `profile.yaml` | `locations.reject_outside_india: false` |
@@ -35,6 +36,7 @@ Schema source of truth: `src/veyra/config/models.py`. **Any schema change update
 | Change preference caps, PPO bonus, immediate-joiner penalty | `rules.yaml` | `preference.*` |
 | Change freshness windows or their rank adjustments | `rules.yaml` | `urgency.hours`, `urgency.adjust` |
 | Change the Strong / Good / Review cut-offs | `rules.yaml` | `bands.strong` / `good` / `review` |
+| Let snippet-only jobs with no experience wording be Strong | `rules.yaml` | `bands.unverified_experience_max: strong` (default `good`) |
 | Rank purely by score instead of band first | `rules.yaml` | `ordering: rank` |
 | Show more or fewer jobs in the digest | `rules.yaml` | `digest.top_n`, `compact_good_max`, `review_max` |
 | Stop the CSV attachment / empty-day heartbeat | `rules.yaml` | `digest.attach_csv`, `digest.send_when_empty` |
@@ -45,6 +47,7 @@ Schema source of truth: `src/veyra/config/models.py`. **Any schema change update
 | Change Adzuna queries, cities or call budget | `sources.yaml` | `sources.adzuna.what`, `where`, `budget` |
 | Change which LinkedIn alert senders are parsed | `sources.yaml` | `sources.email_alerts.parsers.linkedin.senders` |
 | Add a company | `sources.yaml` | append to `companies` (see below) |
+| Find startups with public job boards | – | `python tools/discover_startups.py` (prints entries to paste) |
 | Stop a company without deleting it | `sources.yaml` | `companies[].enabled: false` |
 | Prefer a company more | `sources.yaml` | `companies[].boost` (0–3; category is never scored) |
 | Match another spelling of a company name | `sources.yaml` | `companies[].aliases` |
@@ -70,6 +73,7 @@ Schema source of truth: `src/veyra/config/models.py`. **Any schema change update
 | `workday` | `host`, `tenant`, `site`, `mode: full\|search`; `search` also needs non-empty `search_texts` |
 | `greenhouse` | `board` |
 | `lever` | `site` |
+| `ashby` | `org` (the slug in `jobs.ashbyhq.com/<org>`) |
 | `jibe` | `base` (e.g. `https://jobs.zs.com`) |
 | `none` | – (watchlist only: recognised in Adzuna / alert-email results) |
 
@@ -93,7 +97,7 @@ Workday site is confirmed (M5).
 - Every regex compiles (roles, skill aliases, location matches, all gate/marker lists, ladder keys).
 - No secret-like keys anywhere: any key with a `_`/`-`-separated segment `token`, `password`, `passwd`, `key`,
   `secret` (or `api…` forms) is rejected. Plural `…_tokens` lists of title words are allowed.
-- Extra sanity checks: `hard_reject_required_min_years > target_max_years`; `urgency.hours` high < medium < low;
+- Extra sanity checks: `hard_reject_required_min_years` and `review_preferred_min_years` > `target_max_years`; `urgency.hours` high < medium < low;
   Adzuna budget per_day ≤ per_week ≤ per_month; Workday `page_size` ≤ 20; `per_host_min_interval_seconds` ≥ 1;
   `digest.timezone` is a real IANA zone; `skills.aliases` only name known skills; bank-ladder companies exist
   in `sources.yaml`.

@@ -31,20 +31,35 @@ class Breakdown:
     evaluation: Evaluation
 
 
-def band_for(fit_score: int, decision: Decision, cfg: VeyraConfig) -> Band:
-    """Band by fit only. A review decision caps the band at REVIEW; a reject is always BELOW."""
+def band_for(
+    fit_score: int, decision: Decision, cfg: VeyraConfig, *, experience_unverified: bool = False
+) -> Band:
+    """Band by fit only. A review decision caps the band at REVIEW; a reject is always BELOW.
+    An unverified experience requirement caps the band at `bands.unverified_experience_max`."""
     bands = cfg.rules.bands
     if decision == Decision.REJECT:
         return Band.BELOW
     if decision == Decision.REVIEW:
         return Band.REVIEW if fit_score >= bands.review else Band.BELOW
     if fit_score >= bands.strong:
-        return Band.STRONG
-    if fit_score >= bands.good:
-        return Band.GOOD
-    if fit_score >= bands.review:
-        return Band.REVIEW
-    return Band.BELOW
+        band = Band.STRONG
+    elif fit_score >= bands.good:
+        band = Band.GOOD
+    elif fit_score >= bands.review:
+        band = Band.REVIEW
+    else:
+        return Band.BELOW
+    if experience_unverified:
+        cap = Band(bands.unverified_experience_max)
+        if BAND_ORDER[band] < BAND_ORDER[cap]:
+            return cap
+    return band
+
+
+def experience_unverified(f: FitResult) -> bool:
+    """No experience wording found, and only a snippet (or nothing) of the JD was seen: the posting may
+    well ask for years of experience that we could not read."""
+    return f.experience_basis == "unstated" and bool({"partial_jd", "no_jd"} & set(f.flags))
 
 
 def evaluate(
@@ -67,6 +82,9 @@ def evaluate(
         flags.append("experience_conflict")
     if job.is_internship:
         flags.append("internship")
+    unverified = experience_unverified(f)
+    if unverified:
+        flags.append("experience_unverified")
 
     fit_score = f.total
     pref = p.total
@@ -88,7 +106,7 @@ def evaluate(
         age_hours=u.age_hours,
         urgency_adj=u.adj,
         rank=fit_score + pref + u.adj,
-        band=band_for(fit_score, g.decision, cfg),
+        band=band_for(fit_score, g.decision, cfg, experience_unverified=unverified),
         flags=tuple(dict.fromkeys(flags)),
     )
     return Breakdown(job, g, f, p, u, ev)

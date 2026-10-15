@@ -1,5 +1,5 @@
 <b>Veyra · Weekly</b> — 7 days to 27 Sep
-6 runs · 5 digests sent · 31 new jobs: 9 strong · 9 good · 6 review · 7 below
+6 runs · 5 digests sent · 31 new jobs: 9 strong · 8 good · 7 review · 7 below
 Duplicates 6% of 31 jobs seen · stale on arrival 3%
 Overlap: email+workday 1
 

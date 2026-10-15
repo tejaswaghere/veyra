@@ -1,5 +1,5 @@
 <b>Veyra · Morning Radar</b> — Thu 24 Sep
-22 new · <b>7 strong</b> · 9 good · 6 to review
+22 new · <b>7 strong</b> · 8 good · 7 to review
 
 🔥 <b>Strong matches</b>
 1. <b>Machine Learning Engineer</b> — Acme Salary Twin — Pune
@@ -36,14 +36,14 @@
    Fit 76 · ₹ Not disclosed · 🟢 posted today · vy_547121967b
    ✓ Python, SQL, Django, REST API
    <a href="https://example.com/jobs/11_missing_publication_date">Apply</a>
-9. ML Engineer — Acme Robotics — Pune · Fit 75 · 🟢 today · <a href="https://example.com/jobs/06_3plus_preferred">Apply</a>
-10. Graduate Engineer Trainee – Software — Acme Industries — Pune · Fit 73 · 🟢 today · <a href="https://example.com/jobs/16_graduate_engineer_trainee">Apply</a>
-11. ML Engineer — Acme Vision — Bangalore · Fit 79 · 🟡 1d · <a href="https://example.com/jobs/03_bangalore_ml_1to3">Apply</a>
-12. Software Engineer — Druva — Pune · Fit 70 · 🟢 today · <a href="https://example.com/jobs/25_greenhouse_updated_at_only">Apply</a>
-13. Software Engineer – Python — Acme Retail — Mumbai · Fit 70 · 🟢 today · <a href="https://example.com/jobs/04_mumbai_swe_python">Apply</a>
-… and 3 more good matches in the attached list
+9. Graduate Engineer Trainee – Software — Acme Industries — Pune · Fit 73 · 🟢 today · <a href="https://example.com/jobs/16_graduate_engineer_trainee">Apply</a>
+10. ML Engineer — Acme Vision — Bangalore · Fit 79 · 🟡 1d · <a href="https://example.com/jobs/03_bangalore_ml_1to3">Apply</a>
+11. Software Engineer — Druva — Pune · Fit 70 · 🟢 today · <a href="https://example.com/jobs/25_greenhouse_updated_at_only">Apply</a>
+12. Software Engineer – Python — Acme Retail — Mumbai · Fit 70 · 🟢 today · <a href="https://example.com/jobs/04_mumbai_swe_python">Apply</a>
+13. Python Developer — Acme Staffing Pvt Ltd — Pune · Fit 65 · 🟢 today · <a href="https://example.com/jobs/27_adzuna_predicted_salary">Apply</a>
+… and 2 more good matches in the attached list
 
-🔎 <b>Review</b> (6): Senior/Software Engineer (AI agents) — Acme Agents — Pune · Software Engineer — Acme Consulting — Pune · Associate – Software Engineer — Barclays — Pune · Member of Technical Staff — Nutanix — Pune · Apprentice – Data Analytics — Acme Insights — Pune · +1 more
+🔎 <b>Review</b> (7): Senior/Software Engineer (AI agents) — Acme Agents — Pune · ML Engineer — Acme Robotics — Pune · Software Engineer — Acme Consulting — Pune · Associate – Software Engineer — Barclays — Pune · Member of Technical Staff — Nutanix — Pune · +2 more
 
 📊 Sources 1/3 OK · ⚠ workday:citi failed 2× (HTTP 429) · ⚠ email:linkedin 0 retrieved (check parser)
 📎 Full list attached (31 eligible). Jobs by Adzuna.

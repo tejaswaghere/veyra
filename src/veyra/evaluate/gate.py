@@ -24,6 +24,7 @@ BATCH_MISMATCH = "BATCH_MISMATCH"
 MULTI_LEVEL_TITLE = "MULTI_LEVEL_TITLE"  # step 4: "Senior/Software Engineer"
 LEVEL_REVIEW = "LEVEL_REVIEW"  # step 5: Engineer II, MTS, bank AS/Associate
 EXPERIENCE_CONFLICT = "EXPERIENCE_CONFLICT"  # step 6: fresher markers + hard requirement
+EXPERIENCE_PREFERRED = "EXPERIENCE_PREFERRED"  # step 6: "3+ years preferred" – not a fresher role
 AMBIGUOUS_ROLE = "AMBIGUOUS_ROLE"  # step 8: ambiguous title without enough core-skill evidence
 
 HARD = frozenset(
@@ -107,7 +108,8 @@ def gate(job: NormalizedJob, cfg: VeyraConfig) -> GateResult:
     elif job.level == "review":
         reasons.append(Reason(LEVEL_REVIEW, job.level_evidence or ""))
 
-    # 6. hard experience requirement (fresher markers too → conflict → review)
+    # 6. hard experience requirement (fresher markers too → conflict → review); a high *preferred*
+    #    minimum → review
     exp = job.experience
     hard_min = profile.experience.hard_reject_required_min_years
     if exp.requirement == "required" and exp.min_years is not None and exp.min_years >= hard_min:
@@ -118,6 +120,12 @@ def gate(job: NormalizedJob, cfg: VeyraConfig) -> GateResult:
             )
         else:
             reasons.append(Reason(EXPERIENCE_REQUIRED, evidence))
+    elif (
+        exp.requirement == "preferred"
+        and exp.min_years is not None
+        and exp.min_years >= profile.experience.review_preferred_min_years
+    ):
+        reasons.append(Reason(EXPERIENCE_PREFERRED, exp.evidence or ""))
 
     # 7. explicit graduation years that exclude my batch
     if gates.batch.enabled and job.batch_years and profile.candidate.batch_year not in job.batch_years:

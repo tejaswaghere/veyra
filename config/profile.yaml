@@ -33,8 +33,9 @@ skills:
     aws: ["amazon web services"]
 
 experience:
-  target_max_years: 2        # 0–2 ideal
-  hard_reject_required_min_years: 3
+  target_max_years: 1        # fresher roles: 0–1 ideal
+  hard_reject_required_min_years: 2   # "2+ years required" → reject
+  review_preferred_min_years: 3       # "3+ years preferred" → review, never strong/good
 
 locations:
   tiers:

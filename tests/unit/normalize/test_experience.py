@@ -40,6 +40,14 @@ def parse(text: str | None, cfg: VeyraConfig):
         # nearest marker decides when both appear in one sentence
         ("3+ years of experience preferred; must know Python.", 3, None, "preferred"),
         ("Must have 3+ years of experience; Kubernetes is a plus.", 3, None, "required"),
+        # no 'experience' word, but the shape says experience (real Adzuna / Workday snippets)
+        ("Associate Data Scientist · Mumbai · 3-5 years · ₹15-20 LPA", 3, 5, "required"),
+        ("Required Qualifications • 3-5 years in conversational AI, NLP engineering", 3, 5, "required"),
+        ("Job Description: 8 years in Data Science, ML, or Applied Analytics.", 8, None, "required"),
+        ("The mandatory requirements are 3 years of Python, advanced SQL", 3, None, "required"),
+        ("Mandatory Skills Python: 5 years; Django / FastAPI", 5, None, "required"),
+        ("AI Developer - Bangalore/Pune - (6 to 10yrs) Shift Timing : EST", 6, 10, "required"),
+        ("Python 4+ years, SQL", 4, None, "required"),
     ],
 )
 def test_statements(text: str, min_years, max_years, requirement: str, cfg: VeyraConfig) -> None:
@@ -58,6 +66,10 @@ def test_statements(text: str, min_years, max_years, requirement: str, cfg: Veyr
         "We have been in business for over 20 years.",
         "The program runs for 2 years and pays a stipend.",  # no experience wording nearby
         "Our company, with 30 years of excellence, is hiring freshers with strong experience in Python.",
+        "Selected candidates must sign a 2 years bond with the company.",
+        "Service agreement: 2 years.",
+        "B.Tech graduates who completed 4 years of study in CS.",
+        "Founded 12 years ago in Pune.",
         "",
     ],
 )

@@ -7,6 +7,7 @@ http:
 sources:
   greenhouse: {enabled: true, fetch_pay_transparency: false}
   lever:      {enabled: true}
+  ashby:      {enabled: true}
   jibe:       {enabled: true, page_limit: 100, max_pages: 5}
   workday:    {enabled: true, page_size: 20, max_pages_full: 15, max_pages_per_query: 3,
                max_detail_fetches_per_company: 25, global_backoff_seconds: 60}
@@ -412,3 +413,133 @@ companies:            # generated in M0 from docs/companies_validated.csv, then 
     boost: 2
     enabled: true
     source: {type: none}
+
+  # ── Startups (tools/discover_startups.py: public Ashby / Greenhouse / Lever boards with India jobs) ──
+  # startup · seed · 42/42 jobs in India at discovery (2026-10-15)
+  - id: sarvam
+    name: Sarvam AI
+    aliases: [sarvam ai, sarvam]
+    category: startup
+    boost: 1
+    enabled: true
+    source: {type: ashby, org: sarvam}
+  # startup · seed · 4/7 jobs in India at discovery (2026-10-15)
+  - id: atlan
+    name: Atlan
+    aliases: [atlan]
+    category: startup
+    boost: 0
+    enabled: true
+    source: {type: ashby, org: atlan}
+  # startup · YC · 7/7 jobs in India at discovery (2026-10-15)
+  - id: bolna-ai
+    name: Bolna AI
+    aliases: [bolna ai, bolna]
+    category: startup
+    boost: 0
+    enabled: true
+    source: {type: ashby, org: bolna}
+  # startup · seed · 7/7 jobs in India at discovery (2026-10-15)
+  - id: cred
+    name: CRED
+    aliases: [cred]
+    category: startup
+    boost: 0
+    enabled: true
+    source: {type: lever, site: cred}
+  # startup · YC · 7/7 jobs in India at discovery (2026-10-15)
+  - id: cardboard
+    name: Cardboard
+    aliases: [cardboard]
+    category: startup
+    boost: 0
+    enabled: true
+    source: {type: ashby, org: cardboard}
+  # startup · seed · 3/30 jobs in India at discovery (2026-10-15)
+  - id: composio
+    name: Composio
+    aliases: [composio]
+    category: startup
+    boost: 0
+    enabled: true
+    source: {type: ashby, org: composio}
+  # startup · YC · 17/17 jobs in India at discovery (2026-10-15)
+  - id: fampay
+    name: FamPay
+    aliases: [fampay]
+    category: startup
+    boost: 0
+    enabled: true
+    source: {type: lever, site: fampay}
+  # startup · seed · 1/33 jobs in India at discovery (2026-10-15)
+  - id: giga-ml
+    name: Giga ML
+    aliases: [giga ml, gigaml, giga]
+    category: startup
+    boost: 0
+    enabled: true
+    source: {type: ashby, org: gigaml}
+  # startup · seed · 20/36 jobs in India at discovery (2026-10-15)
+  - id: glance
+    name: Glance
+    aliases: [glance, inmobi glance]
+    category: startup
+    boost: 0
+    enabled: true
+    source: {type: greenhouse, board: glance}
+  # startup · seed · 10/10 jobs in India at discovery (2026-10-15)
+  - id: groww
+    name: Groww
+    aliases: [groww]
+    category: startup
+    boost: 0
+    enabled: true
+    source: {type: greenhouse, board: groww}
+  # startup · seed · 53/55 jobs in India at discovery (2026-10-15)
+  - id: hevo-data
+    name: Hevo Data
+    aliases: [hevo data, hevo]
+    category: startup
+    boost: 0
+    enabled: true
+    source: {type: lever, site: hevodata}
+  # startup · seed · 42/78 jobs in India at discovery (2026-10-15)
+  - id: inmobi
+    name: InMobi
+    aliases: [inmobi]
+    category: startup
+    boost: 0
+    enabled: true
+    source: {type: greenhouse, board: inmobi}
+  # startup · seed · 58/58 jobs in India at discovery (2026-10-15)
+  - id: meesho
+    name: Meesho
+    aliases: [meesho]
+    category: startup
+    boost: 0
+    enabled: true
+    source: {type: lever, site: meesho}
+  # startup · seed · 4/9 jobs in India at discovery (2026-10-15)
+  - id: observe-ai
+    name: Observe.AI
+    aliases: [observe.ai, observe ai, observeai]
+    category: startup
+    boost: 0
+    enabled: true
+    source: {type: greenhouse, board: observeai}
+  # startup · seed · 2/10 jobs in India at discovery (2026-10-15)
+  - id: pocket-fm
+    name: Pocket FM
+    aliases: [pocket fm, pocketfm]
+    category: startup
+    boost: 0
+    enabled: true
+    source: {type: lever, site: pocketfm}
+  # startup · seed · 23/26 jobs in India at discovery (2026-10-15)
+  - id: zeta
+    name: Zeta
+    aliases: [zeta, zeta suite, zeta tech]
+    category: startup
+    boost: 0
+    enabled: true
+    source: {type: lever, site: zeta}

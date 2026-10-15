@@ -147,6 +147,40 @@ def test_band_for(fit: int, decision: Decision, band: Band, cfg: VeyraConfig) ->
     assert band_for(fit, decision, cfg) == band
 
 
+def test_unverified_experience_caps_band_at_good(cfg: VeyraConfig) -> None:
+    assert band_for(95, Decision.ACCEPT, cfg, experience_unverified=True) == Band.GOOD
+    assert band_for(70, Decision.ACCEPT, cfg, experience_unverified=True) == Band.GOOD
+    assert band_for(60, Decision.ACCEPT, cfg, experience_unverified=True) == Band.REVIEW
+
+
+def test_snippet_without_experience_wording_is_unverified(cfg: VeyraConfig) -> None:
+    jd = "Python, SQL, machine learning, pandas, numpy, scikit-learn, tensorflow, docker."
+    snippet = ev(posting(description_text=jd, description_is_partial=True), cfg)
+    assert "experience_unverified" in snippet.flags
+    assert snippet.band == Band.GOOD
+    full = ev(posting(description_text=jd), cfg)  # a full JD that never asks for years: trusted
+    assert "experience_unverified" not in full.flags
+    fresher = ev(posting(description_is_partial=True), cfg)  # GOOD_JD says "Freshers welcome"
+    assert "experience_unverified" not in fresher.flags
+
+
+@pytest.mark.parametrize(
+    ("jd", "decision", "reason"),
+    [
+        ("2+ years of experience required. Python, SQL.", Decision.REJECT, "EXPERIENCE_REQUIRED"),
+        ("Requirements: 3-5 years in NLP. Python, SQL.", Decision.REJECT, "EXPERIENCE_REQUIRED"),
+        ("5+ years of experience is a plus. Python, SQL.", Decision.REVIEW, "EXPERIENCE_PREFERRED"),
+        ("1+ years of experience with Python, SQL.", Decision.ACCEPT, None),  # stretch, still shown
+        ("2+ years of experience preferred. Python, SQL.", Decision.ACCEPT, None),
+    ],
+)
+def test_experience_gate_for_fresher_target(jd: str, decision: Decision, reason, cfg: VeyraConfig) -> None:
+    e = ev(posting(description_text=jd), cfg)
+    assert e.decision == decision
+    if reason:
+        assert reason in e.reasons
+
+
 def test_cli_explain_fixture(capsys) -> None:
     code = main(
         ["--config-dir", str(CONFIG_DIR), "explain", str(GOLDEN / "17_associate_engineer_no_jd.yaml")]

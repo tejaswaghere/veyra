@@ -13,12 +13,14 @@ def test_default_config_validates() -> None:
     assert cfg.rules.bands.strong == 80
     fit = cfg.rules.fit
     assert fit.role_points.primary + fit.experience_points.max_points() + fit.skills.max_points == 100
-    assert len(cfg.sources.companies) == 48
+    assert len(cfg.sources.companies) == 64
 
 
 def test_default_companies_match_v1_source_assignments() -> None:
-    """HANDOFF §3.3: Workday ×16, Greenhouse ×2, Lever ×1, Jibe ×2, everything else `none`."""
-    companies = {c.id: c for c in load_config(CONFIG_DIR).sources.companies}
+    """HANDOFF §3.3: Workday ×16, Greenhouse ×2, Lever ×1, Jibe ×2, everything else `none`.
+    Startups found later by tools/discover_startups.py are checked separately below."""
+    all_companies = load_config(CONFIG_DIR).sources.companies
+    companies = {c.id: c for c in all_companies if c.category != "startup"}
     by_type: dict[str, set[str]] = {}
     for c in companies.values():
         by_type.setdefault(c.source.type, set()).add(c.id)
@@ -32,12 +34,14 @@ def test_default_companies_match_v1_source_assignments() -> None:
     search = {cid for cid, c in companies.items() if getattr(c.source, "mode", None) == "search"}
     assert search == {"citi", "barclays", "deutsche-bank", "accenture", "salesforce", "adobe", "fiserv"}
     assert companies["cohesity"].enabled  # Workday site confirmed in M5: Cohesity_Careers
+    startups = [c for c in all_companies if c.category == "startup"]
+    assert startups and all(c.source.type in ("ashby", "greenhouse", "lever") for c in startups)
 
 
 def test_cli_validate_config_ok(capsys, tmp_path: Path) -> None:
     assert main(["--config-dir", str(CONFIG_DIR), "validate-config", "--data-dir", str(tmp_path)]) == 0
     out = capsys.readouterr().out
-    assert "sources.yaml  OK  48 companies" in out and "applications.yaml OK  0 entries" in out
+    assert "sources.yaml  OK  64 companies" in out and "applications.yaml OK  0 entries" in out
 
 
 def test_cli_validate_config_checks_data_files(capsys, tmp_path: Path) -> None:

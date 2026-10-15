@@ -157,6 +157,7 @@ _WARNINGS = {
     "remote_unclear": ("remote scope unclear", "remote scope unclear"),
     "location_unknown": ("location unknown", "location unknown"),
     "experience_conflict": ("fresher markers vs a hard experience requirement", "experience conflict"),
+    "experience_unverified": ("snippet states no experience: check the posting", "exp not stated"),
     "stale": ("stale posting", "stale"),
     "deadline_soon": ("application deadline within 3 days", "deadline soon"),
 }  # fmt: skip

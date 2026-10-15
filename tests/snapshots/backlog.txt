@@ -33,14 +33,14 @@ First run: everything currently open is recorded as seen. The top 10 strong/good
    Fit 76 · ₹ Not disclosed · 🟢 posted today · vy_547121967b
    ✓ Python, SQL, Django, REST API
    <a href="https://example.com/jobs/11_missing_publication_date">Apply</a>
-9. <b>ML Engineer</b> — Acme Robotics — Pune
-   Fit 75 · ₹ Not disclosed · 🟢 posted today · vy_db780a23c3
-   ✓ Python, SQL, Machine learning
-   <a href="https://example.com/jobs/06_3plus_preferred">Apply</a>
-10. <b>Graduate Engineer Trainee – Software</b> — Acme Industries — Pune
+9. <b>Graduate Engineer Trainee – Software</b> — Acme Industries — Pune
    Fit 73 · ₹ Not disclosed · 🟢 posted today · vy_2e696eca84
    ✓ Python, SQL
    <a href="https://example.com/jobs/16_graduate_engineer_trainee">Apply</a>
+10. <b>ML Engineer</b> — Acme Vision — Bangalore
+   Fit 79 · ₹ Not disclosed · 🟡 1d · vy_564dc90d9f
+   ✓ Python, SQL, Machine learning   △ PyTorch
+   <a href="https://example.com/jobs/03_bangalore_ml_1to3">Apply</a>
 
 📊 Sources 1/3 OK · ⚠ workday:citi failed 2× (HTTP 429) · ⚠ email:linkedin 0 retrieved (check parser)
 From tomorrow: only new jobs.

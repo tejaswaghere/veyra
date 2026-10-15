@@ -11,6 +11,10 @@ Recordings were trimmed for repo size: each keeps the response envelope unchange
 was set to the kept count; Jibe's `totalCount` still reports the live total.
 `jibe/avalara_india_p2.json` is page 2 of the same query (fetched with curl, same User-Agent).
 
+`ashby/sarvam_jobs.json` (recorded 2026-10-15 with curl, Veyra User-Agent, `includeCompensation=true`):
+5 of 42 jobs kept with every field intact except `descriptionHtml`, which was dropped (the adapter reads
+`descriptionPlain`).
+
 `adzuna/search_machine-learning-engineer_pune_p1.json` (recorded 2026-09-28 in M8, untrimmed): one search
 page; `veyra probe --record` replaced the App ID in each `redirect_url` (`utm_source=`) with `***`.
 

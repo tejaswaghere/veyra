@@ -1,5 +1,5 @@
 # HANDOFF §13 golden case — fixture format documented in src/veyra/evaluate/explain.py
-name: '''3+ years preferred'', ML Engineer, Pune'
+name: '''3+ years preferred'', ML Engineer, Pune — review: not a fresher role'
 posting:
   title: ML Engineer
   company_name: Acme Robotics
@@ -8,8 +8,8 @@ posting:
   description: 3+ years preferred. You will work with Python, SQL and machine learning.
   published_hours_ago: 6
 expected:
-  decision: accept
-  band: good
+  decision: review
+  band: review
   fit: 75
   fields:
     fit_role: 50

@@ -10,6 +10,7 @@ from veyra.clock import Clock
 from veyra.config import VeyraConfig
 from veyra.http import HttpClient
 from veyra.sources.adzuna import AdzunaAdapter
+from veyra.sources.ashby import AshbyAdapter
 from veyra.sources.base import SourceAdapter
 from veyra.sources.budget import CallBudget
 from veyra.sources.email_alerts.linkedin import LinkedInEmailAdapter
@@ -19,7 +20,7 @@ from veyra.sources.lever import LeverAdapter
 from veyra.sources.workday import WorkdayAdapter
 
 ADAPTERS: dict[str, type[SourceAdapter]] = {
-    a.kind: a for a in (GreenhouseAdapter, LeverAdapter, JibeAdapter, WorkdayAdapter)
+    a.kind: a for a in (GreenhouseAdapter, LeverAdapter, AshbyAdapter, JibeAdapter, WorkdayAdapter)
 }  # per-company sources
 STANDALONE = ("adzuna", "email")
 

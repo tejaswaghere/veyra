@@ -1,7 +1,7 @@
 # Veyra
 
 *Find it early. Apply with intent.* A personal job-alert pipeline: it pulls postings from company ATS feeds
-(Workday, Greenhouse, Lever, Jibe), Adzuna and alert emails, filters and scores them against
+(Workday, Greenhouse, Lever, Ashby, Jibe), Adzuna and alert emails, filters and scores them against
 `config/profile.yaml`, and sends one Telegram digest a day.
 
 Status: **M8** – config validation (M0), normalisers (M1), evaluation (M2), the JSONL state store with

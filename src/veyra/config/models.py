@@ -77,11 +77,14 @@ class Skills(StrictModel):
 class ExperienceProfile(StrictModel):
     target_max_years: int = Field(ge=0)
     hard_reject_required_min_years: int = Field(ge=1)
+    review_preferred_min_years: int = Field(ge=1)
 
     @model_validator(mode="after")
     def _order(self) -> ExperienceProfile:
         if self.hard_reject_required_min_years <= self.target_max_years:
             raise ValueError("hard_reject_required_min_years must be greater than target_max_years")
+        if self.review_preferred_min_years <= self.target_max_years:
+            raise ValueError("review_preferred_min_years must be greater than target_max_years")
         return self
 
 
@@ -285,6 +288,8 @@ class Bands(StrictModel):
     strong: int = Field(ge=0, le=100)
     good: int = Field(ge=0, le=100)
     review: int = Field(ge=0, le=100)
+    # Highest band for a job whose experience is unknown because only a snippet (or no JD) was seen.
+    unverified_experience_max: Literal["strong", "good", "review"]
 
     @model_validator(mode="after")
     def _order(self) -> Bands:
@@ -330,6 +335,10 @@ class GreenhouseCfg(StrictModel):
 
 
 class LeverCfg(StrictModel):
+    enabled: bool
+
+
+class AshbyCfg(StrictModel):
     enabled: bool
 
 
@@ -386,6 +395,7 @@ class EmailAlertsCfg(StrictModel):
 class SourcesToggles(StrictModel):
     greenhouse: GreenhouseCfg
     lever: LeverCfg
+    ashby: AshbyCfg
     jibe: JibeCfg
     workday: WorkdayCfg
     adzuna: AdzunaCfg
@@ -417,6 +427,11 @@ class LeverSource(StrictModel):
     site: str = Field(min_length=1)
 
 
+class AshbySource(StrictModel):
+    type: Literal["ashby"]
+    org: str = Field(min_length=1)  # jobs.ashbyhq.com/<org>
+
+
 class JibeSource(StrictModel):
     type: Literal["jibe"]
     base: str = Field(pattern=r"^https://[^\s/]+$")
@@ -427,7 +442,7 @@ class NoSource(StrictModel):
 
 
 CompanySource = Annotated[
-    WorkdaySource | GreenhouseSource | LeverSource | JibeSource | NoSource,
+    WorkdaySource | GreenhouseSource | LeverSource | AshbySource | JibeSource | NoSource,
     Field(discriminator="type"),
 ]
 

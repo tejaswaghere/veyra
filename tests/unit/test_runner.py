@@ -229,7 +229,15 @@ def test_closures_only_from_full_ok_sources(cfg: VeyraConfig, http) -> None:
 def test_registry_filters_and_rejects_unknown(cfg: VeyraConfig, http) -> None:
     clock = FixedClock(NOW)
     names = [a.name for a in build_adapters(cfg, http, clock, only=["greenhouse", "lever", "jibe"])]
-    assert names == ["greenhouse:pubmatic", "greenhouse:druva", "jibe:zs", "jibe:avalara", "lever:mindtickle"]
+    assert names[:5] == [
+        "greenhouse:pubmatic",
+        "greenhouse:druva",
+        "jibe:zs",
+        "jibe:avalara",
+        "lever:mindtickle",
+    ]
+    assert {n.split(":")[0] for n in names} == {"greenhouse", "lever", "jibe"}  # + startups (ATS boards)
+    assert "ashby:sarvam" in [a.name for a in build_adapters(cfg, http, clock, only=["ashby"])]
     assert [a.name for a in build_adapters(cfg, http, clock, only=["jibe:zs"])] == ["jibe:zs"]
     workday = build_adapters(cfg, http, clock, only=["workday"])
     assert len(workday) == 16 and {a.kind for a in workday} == {"workday"}
@@ -277,7 +285,8 @@ def test_cli_dry_run_prints_a_digest_and_writes_nothing(tmp_path: Path, capsys, 
     monkeypatch.setattr("veyra.http.time.sleep", lambda s: None)
     _mock_all_sources()
     state = tmp_path / "state"
-    code = main(["--config-dir", str(CONFIG_DIR), "run", "--dry-run", "--sources", "greenhouse,lever,jibe",
+    sources = "greenhouse:pubmatic,greenhouse:druva,lever:mindtickle,jibe:zs,jibe:avalara"
+    code = main(["--config-dir", str(CONFIG_DIR), "run", "--dry-run", "--sources", sources,
                  "--state-dir", str(state)])  # fmt: skip
     out = capsys.readouterr().out
     assert code == 0

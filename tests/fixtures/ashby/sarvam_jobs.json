@@ -1,0 +1,166 @@
+{
+ "jobs": [
+  {
+   "id": "0632eb6b-e99c-4e31-9a6a-c3bd36fc8512",
+   "title": "Solution Architect",
+   "department": "Sales/GTM",
+   "team": "Sales/GTM",
+   "employmentType": "FullTime",
+   "location": "Delhi",
+   "shouldDisplayCompensationOnJobPostings": false,
+   "secondaryLocations": [
+    {
+     "location": "Mumbai",
+     "address": {
+      "postalAddress": {
+       "addressRegion": "Maharashtra",
+       "addressCountry": "India",
+       "addressLocality": "Mumbai"
+      }
+     }
+    }
+   ],
+   "publishedAt": "2026-05-07T06:47:11.483+00:00",
+   "isListed": true,
+   "isRemote": false,
+   "workplaceType": "OnSite",
+   "address": {
+    "postalAddress": {
+     "addressRegion": "Delhi",
+     "addressCountry": "India",
+     "addressLocality": "Delhi"
+    }
+   },
+   "jobUrl": "https://jobs.ashbyhq.com/sarvam/0632eb6b-e99c-4e31-9a6a-c3bd36fc8512",
+   "applyUrl": "https://jobs.ashbyhq.com/sarvam/0632eb6b-e99c-4e31-9a6a-c3bd36fc8512/application",
+   "descriptionPlain": "ABOUT SARVAM\n\nSarvam is building the bedrock of Sovereign AI for India. The company is developing India's full-stack sovereign AI platform, building across research, models, infrastructure and applications with a singular focus on making AI genuinely work for India. Sarvam works with leading enterprises and public institutions and is backed by Lightspeed, Peak XV, and Khosla Ventures. Sarvam partners with India's leading brands, including Tata Capital, SBI Life, CRED, IDFC, and LIC.\n\n\n\n\nABOUT THE ROLE\n\nThe Solution Architect is the trusted technical advisor who bridges what Sarvam builds and what the client needs. You will work alongside the sales and GTM team to understand prospect requirements, translate them into compelling technical narratives, and ensure every deal moves forward with clarity and momentum. You own the technical relationship with the customer's technology decision maker, end-to-end through the pre-sales cycle.\n\nThis is not a support role. You will be in client meetings from day one, shaping how enterprises understand and evaluate Sarvam's AI platform. You will build demos, craft proposals, run pilots, and work directly with product and engineering teams to close the gap between what a client asks for and what Sarvam can deliver. The problems you work on will span voice AI, document intelligence, multilingual agents, and enterprise-grade API platforms.\n\nIf you are someone who can hold a technical conversation with an engineering lead and a business conversation with a CXO in the same meeting, this role is for you.\n\n\n\n\nWHAT YOU'LL DO\n\n - Own the pre-sales cycle for assigned accounts: from discovery and qualification through to technical proposal and pilot design\n   \n\n - Build and deliver compelling product demos tailored to each prospect's industry, use case, and technical environment\n   \n\n - Create proposals, RFP/RFI responses, solution architecture documents, and commercial models in collaboration with the sales lead\n   \n\n - Work with Forward Deployed Software Engineers (FDSEs) and product teams to scope technical feasibility and define pilot success criteria\n   \n\n - Develop a deep understanding of Sarvam's full product stack: Samvaad, Studio, Akshar, and the API platform (TTS, STT, document digitisation)\n   \n\n - Build reusable demos, case studies, battlecards, and proposal templates that scale across accounts and lift the rest of the team\n   \n\n - Track and communicate client feedback and feature gaps back to product teams with clarity and context\n   \n\n - Support deal reviews and pipeline discussions with data, timelines, and risk flags\n   \n\n\nWHAT WE'RE LOOKING FOR\n\n - 3-5 years in a pre-sales, solutions consulting, technical sales, or product-facing GTM role, ideally in B2B SaaS or enterprise technology\n   \n\n - Strong communication skills: you can explain complex technical products in simple, outcome-oriented language\n   \n\n - Comfort with technical concepts: APIs, cloud infrastructure, AI/ML workflows. You don't need to write code, but you need to understand how systems connect\n   \n\n - Experience building proposals, decks, or solution documents for enterprise buyers\n   \n\n - High attention to detail: proposals go out clean, demos run without surprises, timelines are tracked\n   \n\n - Willingness to learn fast and go deep on Sarvam's product and technology stack\n   \n   \n\n\nBONUS POINTS\n\n - Prior exposure to AI/ML products, conversational AI, or language technology\n   \n\n - Experience working with Indian enterprise or government clients\n   \n\n - Familiarity with Indian language ecosystems and the specific challenges of multilingual AI deployment\n   \n\n - Background in consulting, business analysis, or solutions engineering\n   \n\nNote: We are looking for people who can own the outcomes described here, not people who match every line of this specification. If this problem excites you and you believe you can do this work, we want to hear from you.\n\n\n\n\nWHY SARVAM?\n\nSarvam is a fast-moving, high talent-density team building full-stack AI for India, working on problems that push the frontiers of AI with real population-scale impact.\n\n - Work alongside researchers, engineers, builders, and business leaders who move fast and hold each other to a very high bar\n   \n\n - High ownership and high impact, from day one\n   \n\n - Everything we do is AI-first, from the way we build and ship to the way we think about problems\n   \n\n - You can work on problems that could change how an entire country learns, works, and communicates\n\nIf you want to work on problems at the frontier of AI in India, Sarvam is the place to be.",
+   "compensation": {
+    "compensationTierSummary": null,
+    "scrapeableCompensationSalarySummary": null,
+    "compensationTiers": [],
+    "summaryComponents": []
+   }
+  },
+  {
+   "id": "ef7f079b-6a1f-4b27-9cfb-a5f68fe825c7",
+   "title": "Marketing Intern",
+   "department": "Marketing",
+   "team": "Marketing",
+   "employmentType": "Intern",
+   "location": "Bengaluru",
+   "shouldDisplayCompensationOnJobPostings": false,
+   "secondaryLocations": [],
+   "publishedAt": "2026-09-17T09:02:11.303+00:00",
+   "isListed": true,
+   "isRemote": false,
+   "workplaceType": "OnSite",
+   "address": {
+    "postalAddress": {
+     "addressRegion": "Karnataka",
+     "addressCountry": "India",
+     "addressLocality": "Bengaluru"
+    }
+   },
+   "jobUrl": "https://jobs.ashbyhq.com/sarvam/ef7f079b-6a1f-4b27-9cfb-a5f68fe825c7",
+   "applyUrl": "https://jobs.ashbyhq.com/sarvam/ef7f079b-6a1f-4b27-9cfb-a5f68fe825c7/application",
+   "descriptionPlain": "ABOUT SARVAM\n\nSarvam is building the bedrock of Sovereign AI for India. The company is developing India’s full-stack sovereign AI platform, building across research, models, infrastructure and applications with a singular focus on making AI genuinely work for India. Sarvam works with leading enterprises and public institutions and is backed by Lightspeed, Peak XV, and Khosla Ventures. Sarvam partners with India’s leading brands, including Tata Capital, SBI Life, CRED, IDFC, and LIC.\n\n\n\n\nABOUT THE ROLE\n\nWe’re looking for a Marketing Intern to help execute high-priority initiatives across Sarvam’s marketing function. You will work on a varied mix of market research, campaigns, product marketing, events and content, collaborating closely with teams across Marketing, Product, GTM and Design.\n\nThis is a hands-on role for someone who can bring structure to open-ended problems, move quickly from idea to execution and maintain a high bar for quality. Your work will contribute directly to how Sarvam takes its products to market, engages enterprise and developer audiences, and shows up across digital and in-person channels.\n\n\n\n\nWHAT YOU’LL DO\n\n - Build campaigns across content, search, paid and community channels, from audience and messaging to execution and measurement.\n\n - Work with Product, GTM and Marketing on launches, product assets and new growth initiatives.\n\n - Plan and execute conferences, roundtables, meetups and other offline experiences across vendors, logistics, communication and on-ground delivery.\n\n - Help grow developer and enterprise communities through events, partnerships, webinars and ongoing engagement.\n\n - Improve Sarvam’s discoverability across SEO, content and AI-powered search.\n\n - Conduct market, customer and competitive research, turning findings into clear briefs and recommendations.\n\n\n\n\nWHAT WE’RE LOOKING FOR\n\n - High agency and execution ability, with a track record of taking ownership and delivering high-quality work.\n\n - Strong organisation and follow-through; calm and detail-oriented under deadline pressure.\n\n - Clear writing and structured thinking, with the ability to communicate ideas simply.\n\n - Strong growth instincts across audience, message, channel, experimentation and measurement.\n\n - Fluency with modern AI tools, with the ability to build workflows and automations that improve research, content, analysis and execution.\n\n - Comfort with marketing tools such as CRM, email and basic analytics\n\n\n\n\nGOOD TO HAVE\n\n - Experience running a campus event, community, newsletter, side project or a small business.\n\n - Familiarity with growth channels such as email, SEO, paid acquisition, content, partnerships and community.\n\n - Familiarity with Canva, Figma, Notion, HubSpot, analytics tools or basic video editing.\n\nIf you have work samples that demonstrate strong writing, structured thinking or execution, include them with your application.\n\n\n\n\nWHY SARVAM?\n\nSarvam is a fast-moving, high talent-density team building full-stack AI for India, working on problems that push the frontiers of AI with real population-scale impact.\n\n - Work alongside researchers, engineers, builders and business leaders who move fast and hold each other to a very high bar.\n\n - High ownership and high impact from day one.\n\n - Everything we do is AI-first, from the way we build and ship to the way we think about problems.\n\n - Work on problems that could change how an entire country learns, works and communicates.\n\nIf you want to work on problems at the frontier of AI in India, Sarvam is the place to be.",
+   "compensation": {
+    "compensationTierSummary": null,
+    "scrapeableCompensationSalarySummary": null,
+    "compensationTiers": [],
+    "summaryComponents": []
+   }
+  },
+  {
+   "id": "e9fb1269-fc4b-4879-aa35-0b75a8c83611",
+   "title": "ML Engineer (Training Infra), Foundational Models",
+   "department": "Models",
+   "team": "Models",
+   "employmentType": "FullTime",
+   "location": "Bengaluru",
+   "shouldDisplayCompensationOnJobPostings": false,
+   "secondaryLocations": [],
+   "publishedAt": "2026-10-07T10:30:03.130+00:00",
+   "isListed": true,
+   "isRemote": false,
+   "workplaceType": "OnSite",
+   "address": {
+    "postalAddress": {
+     "addressRegion": "Karnataka",
+     "addressCountry": "India",
+     "addressLocality": "Bengaluru"
+    }
+   },
+   "jobUrl": "https://jobs.ashbyhq.com/sarvam/e9fb1269-fc4b-4879-aa35-0b75a8c83611",
+   "applyUrl": "https://jobs.ashbyhq.com/sarvam/e9fb1269-fc4b-4879-aa35-0b75a8c83611/application",
+   "descriptionPlain": "About Sarvam\n\nSarvam is building the bedrock of Sovereign AI for India. The company is developing India’s full-stack sovereign AI platform, building across research, models, infrastructure and applications with a singular focus on making AI genuinely work for India. Sarvam works with leading enterprises and public institutions and is backed by Lightspeed, Peak XV, and Khosla Ventures. Sarvam partners with India’s leading brands, including Tata Capital, SBI Life, CRED, IDFC, and LIC.\n\n\n\nAbout the Role\n\nYou will own the infrastructure that our next family of foundational models is trained on. This is a deep systems role: distributed training at scale, parallelism strategies, GPU kernel work, throughput and stability optimization, and the unglamorous reliability engineering that determines whether a frontier training run actually finishes.\n\nThe bar is high. A bad MFU number, a slow data loader, a switch flap — these are problems whose cost is measured in weeks and millions of dollars. You will be expected to find them before they happen, and to fix them fast when they do.\n\nWhat You’ll Do\n\n - Build, maintain, and continually push the limits of our distributed training stack across large GPU clusters.\n\n - Design and implement parallelism strategies — data, tensor, pipeline, sequence, expert — and reason about which combinations make sense for which architectures and which scales.\n\n - Profile and optimize end-to-end training throughput: kernel performance, communication overlap, memory layout, checkpointing, data loading.\n\n - Write and tune custom GPU kernels (CUDA, Triton) where off-the-shelf is leaving performance on the table.\n\n - Own the reliability of long-running training jobs — fault tolerance, checkpoint integrity, deterministic restarts, automated detection of slow nodes and silent corruption.\n\n - Partner closely with researchers to make sure architectural ideas can actually be trained efficiently, and with the data team to keep the pipeline from being the bottleneck.\n\n\n\nWhat We’re Looking For\n\n - BS or MS in Computer Science or a closely related technical field (or equivalent demonstrated experience).\n\n - 3+ years of experience building ML training infrastructure or large-scale distributed systems. Exceptional early-career candidates with a strong systems background will be considered.\n\n - Hands-on experience training large models with distributed training frameworks — Megatron-LM, DeepSpeed, FSDP, NeMo, or equivalent. You should have been on-call for a real pretraining run.\n\n - Deep working knowledge of GPU architecture, the CUDA programming model, and standard tools for profiling GPU workloads (Nsight, PyTorch profiler, etc.).\n\n - Strong PyTorch internals knowledge. You're comfortable reading and modifying low-level training code, not just using high-level APIs.\n\n - Meaningful open-source contributions in the training infrastructure ecosystem — Megatron, DeepSpeed, PyTorch, vLLM, Triton, NCCL, or similar.\n\nBonus Points\n\n - Custom CUDA or Triton kernel development with measurable wins on real workloads.\n\n - Direct experience training models at 10B+ parameters or on 1000+ GPU clusters.\n\n - Familiarity with cluster orchestration and job scheduling (Slurm, Kubernetes) at scale.\n\n - Experience with mixed precision (BF16, FP8), quantization-aware training, or other numerical work that has shown up in production training runs.\n\n - First-author papers or technical reports on training systems, scaling, or model efficiency.\n\nWhy this role?\n\nFrontier model training is one of the hardest systems problems in the world right now, and most of the people doing it well sit at a small handful of labs. You will be doing the same work, with the same autonomy, and your impact will be visible in every model Sarvam ships.\n\nWhy Sarvam?\n\nSarvam is a fast-moving, high talent-density team building full-stack AI for India, working on problems that push the frontiers of AI with real population-scale impact.\n\n - Work alongside researchers, engineers, builders, and business leaders who move fast and hold each other to a very high bar\n\n - High ownership and high impact, from day one\n\n - Everything we do is AI-first, from the way we build and ship to the way we think about problems\n\n - You can work on problems that could change how an entire country learns, works, and communicates\n\n\n\nIf you want to work on problems at the frontier of AI in India, Sarvam is the place to be.",
+   "compensation": {
+    "compensationTierSummary": null,
+    "scrapeableCompensationSalarySummary": null,
+    "compensationTiers": [],
+    "summaryComponents": []
+   }
+  },
+  {
+   "id": "0371342b-5cb8-487b-9310-4d0eb5b37f47",
+   "title": "Software Engineer - Model API Platform",
+   "department": "Engineering",
+   "team": "Engineering",
+   "employmentType": "FullTime",
+   "location": "Bengaluru",
+   "shouldDisplayCompensationOnJobPostings": false,
+   "secondaryLocations": [],
+   "publishedAt": "2026-10-13T07:12:53.480+00:00",
+   "isListed": true,
+   "isRemote": false,
+   "workplaceType": "OnSite",
+   "address": {
+    "postalAddress": {
+     "addressRegion": "Karnataka",
+     "addressCountry": "India",
+     "addressLocality": "Bengaluru"
+    }
+   },
+   "jobUrl": "https://jobs.ashbyhq.com/sarvam/0371342b-5cb8-487b-9310-4d0eb5b37f47",
+   "applyUrl": "https://jobs.ashbyhq.com/sarvam/0371342b-5cb8-487b-9310-4d0eb5b37f47/application",
+   "descriptionPlain": "About Sarvam\n\nSarvam is building the bedrock of Sovereign AI for India. The company is developing India's full-stack sovereign AI platform, building across research, models, infrastructure and applications with a singular focus on making AI genuinely work for India. Sarvam works with leading enterprises and public institutions and is backed by Lightspeed, Peak XV and Khosla Ventures. Sarvam partners with India's leading brands, including Tata Capital, SBI Life, CRED, IDFC and LIC.\n\n\nAbout the role\n\nSarvam's model APIs (ASR, TTS, Vision, LLM, Translate) are how developers and enterprises ship products on our foundation models. The platform handles tens of millions of API calls every day, over HTTP and WebSockets, with metering, billing, prepaid wallets and rate-limiting all part of the same stack.\n\nWe are hiring a Software Engineer to own major parts of this platform end to end, working closely with the Staff Engineer who leads its architecture. You will take an area such as speech to text pipeline,or text to speech pipeline, and be accountable for its reliability, performance and end-to-end latencies. This role is for someone who is obsessed with latencies, optimizes services and network paths to shave off milliseconds, ships fast, reasons from first principles, and treats AI as the default way to get engineering work done.\n\n\nWhat you will do\n\n\nOwn a platform area end to end\n\n• Own one or more major parts of the platform, such as the WebSocket streaming layer, a speech recognition pipeline, or text to speech pipeline: build, operate and improve them.\n\n• Turn loosely defined goals into RFCs, milestones and shipped results, and write down the decisions and trade-offs.\n\n• Be accountable after launch: on-call, incident response, root-cause analysis and follow-through on fixes.\n\n• Make the call when a decision is needed, and own the outcome.\n\n• Obsessed with latencies, dissecting existing services to understand the system, and tuning the right knobs to optimize performance.\n\n• Bring services across without regressions in customer-facing APIs, latency or reliability.\n\n\nBuild real-time and model-serving pipelines\n\n• Build and operate streaming infrastructure: WebSocket connections, long-lived sessions queue-based batch processing, backpressure and low-latency model invocation.\n\n• Engineer audio pipelines: TTS chunking around model context limits, sample-rate conversion and format encoding, and VAD-based silence detection for ASR.\n\n• Hold your services to sub-100ms latency SLOs in a multi-tenant environment, and know where every millisecond goes.\n\n\nThink in systems and from first principles\n\n• Reasons from constraints: latency budgets per hop, throughput, cost per request, failure modes and tenant isolation.\n\n• Use back-of-the-envelope estimates to decide what to build, what to optimize and what to leave alone.\n\n• Prefer simple designs you can fully explain over clever ones you cannot.\n\n• Build in observability from day one: logging, metrics and tracing that let anyone debug production quickly.\n\n\nRaise the bar for the team\n\n• Strengthen the integration testing harness so the team can ship fast without breaking customer-facing APIs.\n\n• Partner with the Inference and MLOps teams on making model serving fast, reliable and operable.\n\n• Mentor junior engineers through RFC reviews, code review and pairing.\n\n• Practice design-first, documentation-first engineering: RFCs before code, no tribal knowledge.\n\n\nWhat we are looking for\n\n• 4–6 years of building and operating production backend systems.\n\n• At least one service you owned end to end under real load, including what broke and what you changed.\n\n• Strong distributed-systems fundamentals: concurrency, networking, queues, caching, consistency and failure modes.\n\n• Experience with low-latency or high-throughput services, and comfort reasoning about p95 and p99 latency.\n\n• Solid fundamentals with a relational database and a cache, such as PostgreSQL and Redis: schema design, query performance and caching strategy.\n\n• Fluency in at least one backend language and willingness to work in both Python and Golang.\n\n• Experience running services with containers, CI/CD and production monitoring.\n\n• Daily, hands-on use of AI tools in your engineering workflow, with concrete examples of what you automated or sped up.\n\n• A bias for action: fast on reversible decisions, careful on irreversible ones.\n\n• Clear writing, especially RFCs and design docs that others can act on.\n\n\nGood to have (not required)\n\n• Voice AI or real-time audio experience: WebSockets, WebRTC, streaming ASR or TTS, or audio processing with FFmpeg or pyav, codecs, sample rates and VAD.\n\n• Production experience in Go, or in Python with FastAPI.\n\n• Experience serving LLM, ASR, TTS or vision models in production.\n\n• Experience building metering, billing, wallet or payments infrastructure.\n\n• Running services on Kubernetes in production.\n\n• Time at an early- or growth-stage startup.\n\n\nWhy Sarvam\n\n• A fast-moving, high talent-density team building full-stack AI for India, with real population-scale impact.\n\n• Researchers, engineers, builders and business leaders who move fast and hold each other to a very high bar.\n\n• High ownership and high impact from day one.\n\n• AI-first in everything, from how we build and ship to how we think about problems",
+   "compensation": {
+    "compensationTierSummary": null,
+    "scrapeableCompensationSalarySummary": null,
+    "compensationTiers": [],
+    "summaryComponents": []
+   }
+  },
+  {
+   "id": "10f11bb2-fe15-4743-9b3f-81da6743ea6a",
+   "title": "Staff Engineer, Product Infrastructure",
+   "department": "Engineering",
+   "team": "Engineering",
+   "employmentType": "FullTime",
+   "location": "Bengaluru",
+   "shouldDisplayCompensationOnJobPostings": false,
+   "secondaryLocations": [],
+   "publishedAt": "2026-05-12T14:36:10.352+00:00",
+   "isListed": true,
+   "isRemote": false,
+   "workplaceType": "OnSite",
+   "address": {
+    "postalAddress": {
+     "addressRegion": "Karnataka",
+     "addressCountry": "India",
+     "addressLocality": "Bengaluru"
+    }
+   },
+   "jobUrl": "https://jobs.ashbyhq.com/sarvam/10f11bb2-fe15-4743-9b3f-81da6743ea6a",
+   "applyUrl": "https://jobs.ashbyhq.com/sarvam/10f11bb2-fe15-4743-9b3f-81da6743ea6a/application",
+   "descriptionPlain": "ABOUT SARVAM\n\nSarvam is building the bedrock of Sovereign AI for India. The company is developing India’s full-stack sovereign AI platform, building across research, models, infrastructure and applications with a singular focus on making AI genuinely work for India. Sarvam works with leading enterprises and public institutions and is backed by Lightspeed, Peak XV, and Khosla Ventures. Sarvam partners with India’s leading brands, including Tata Capital, SBI Life, CRED, IDFC, and LIC.\n\n\n\n\nTHE ROLE\n\nAt the heart of Sarvam’s conversational AI platform sits the system that lets our customers build, configure, deploy, and operate voice agents and campaigns — at scale. Today it handles 50M+ minutes of conversations every month, and it’s growing fast.\n\nWe’re looking for a Staff Engineer to own this system end-to-end. The data model. The APIs. The orchestration. The reliability. The performance. The standards we hold ourselves to. This is an IC role with the scope and authority of one — no people management, just the systems and the bar.\n\n\n\n\nWHAT YOU’LL OWN\n\n• The end-to-end backend for agent, campaign, and user management — from data modeling through API design to deployment, in Python and FastAPI\n\n• Workflow orchestration with Temporal for complex, long-running, stateful operations\n\n• Performance and reliability for a multi-tenant SaaS platform operating at sub-second latency SLOs\n\n• Observability — logging, metrics, tracing — so the team can debug production confidently and quickly\n\n• Integration testing — the test infrastructure that lets us ship fast without breaking customer-facing systems\n\n• Close collaboration with the frontend team (Next.js) to deliver an experience worthy of the underlying platform\n\n• Setting the design-first and documentation-first engineering culture within your team — RFCs before code, decisions written down, no tribal knowledge\n\n\n\n\nWHAT WE’RE LOOKING FOR\n\n• 5–10 years building production backend systems, with deep expertise in Python and FastAPI (or Golang)\n\n• A track record of full-stack ownership — you’ve designed systems end-to-end, made the trade-offs, and operated them in production\n\n• Hands-on experience with workflow orchestration at scale, ideally Temporal\n\n• Built and operated high-scale distributed systems — multi-tenant, low-latency, resilient under real load\n\n• Strong PostgreSQL and Redis fundamentals — schema design, query performance, caching strategy\n\n• The judgment to know when to build vs. buy, when to optimize vs. ship, when to abstract vs. inline\n\n\n\n\nNICE TO HAVE\n\n• Experience building products on top of LLMs or AI/ML systems\n\n• Background in telephony, VoIP, or SIP infrastructure\n\n• Time at an early- or growth-stage startup — comfort with ambiguity, speed, and ownership",
+   "compensation": {
+    "compensationTierSummary": null,
+    "scrapeableCompensationSalarySummary": null,
+    "compensationTiers": [],
+    "summaryComponents": []
+   }
+  }
+ ],
+ "apiVersion": "1"
+}

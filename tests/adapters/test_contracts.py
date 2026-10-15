@@ -14,6 +14,7 @@ from tests.adapters.conftest import company, recorded
 from veyra.config import VeyraConfig
 from veyra.models import DatePrecision
 from veyra.normalize.dates import parse_iso
+from veyra.sources.ashby import AshbyAdapter
 from veyra.sources.base import SourceAdapter, SourceError
 from veyra.sources.greenhouse import GreenhouseAdapter
 from veyra.sources.jibe import JibeAdapter
@@ -21,11 +22,16 @@ from veyra.sources.lever import LeverAdapter
 
 GH = "https://boards-api.greenhouse.io/v1/boards/{}/jobs"
 LEVER = "https://api.lever.co/v0/postings/mindtickle"
+ASHBY = "https://api.ashbyhq.com/posting-api/job-board/sarvam"
 ZS, AVALARA = "https://jobs.zs.com/api/jobs", "https://careers.avalara.com/api/jobs"
 
 
 def greenhouse(cfg, http, clock, board: str = "pubmatic") -> GreenhouseAdapter:
     return GreenhouseAdapter(cfg.sources.sources.greenhouse, company(cfg, board), http, clock)
+
+
+def ashby(cfg, http, clock) -> AshbyAdapter:
+    return AshbyAdapter(cfg.sources.sources.ashby, company(cfg, "sarvam"), http, clock)
 
 
 def lever(cfg, http, clock) -> LeverAdapter:
@@ -175,12 +181,58 @@ def test_jibe_stops_at_max_pages(cfg, http, clock) -> None:
     assert any("max_pages=2" in n for n in adapter.notes)
 
 
+# ── Ashby ─────────────────────────────────────────────────────────────────────
+
+
+@respx.mock
+def test_ashby_parses_recording(cfg, http, clock) -> None:
+    payload = recorded("ashby", "sarvam_jobs")
+    route = respx.get(ASHBY).respond(json=payload)
+    adapter = ashby(cfg, http, clock)
+    postings = list(adapter.list_postings())
+
+    assert route.calls.last.request.url.params["includeCompensation"] == "true"
+    assert len(postings) == len(payload["jobs"]) and adapter.errors == 0
+    for p, job in zip(postings, payload["jobs"], strict=True):
+        assert p.source == "ashby:sarvam" and p.company_id == "sarvam"
+        assert p.source_job_id == job["id"] and p.url == job["jobUrl"] and p.apply_url == job["applyUrl"]
+        assert p.published_at == parse_iso(job["publishedAt"]).at
+        assert p.published_precision == DatePrecision.EXACT
+        assert p.description_text and not p.description_is_partial
+        assert all(loc.endswith("India") for loc in p.locations_raw)
+    by_title = {p.title: p for p in postings}
+    assert by_title["Solution Architect"].locations_raw == ("Delhi, India", "Mumbai, Maharashtra, India")
+    assert by_title["Marketing Intern"].employment_type == "intern"
+
+
+@respx.mock
+def test_ashby_maps_salary_and_remote(cfg, http, clock) -> None:
+    job = copy.deepcopy(recorded("ashby", "sarvam_jobs")["jobs"][0])
+    job["isRemote"] = True
+    job["compensation"]["summaryComponents"] = [
+        {"compensationType": "EquityPercentage", "minValue": 0.1, "maxValue": 0.2},
+        {"compensationType": "Salary", "interval": "1 YEAR", "currencyCode": "INR",
+         "minValue": 1200000, "maxValue": 1800000},
+    ]  # fmt: skip
+    respx.get(ASHBY).respond(json={"jobs": [job], "apiVersion": "1"})
+    (p,) = ashby(cfg, http, clock).list_postings()
+    assert p.remote_hint == "remote"
+    assert p.salary_raw is not None
+    assert (p.salary_raw.min, p.salary_raw.max, p.salary_raw.currency, p.salary_raw.period) == (
+        1200000,
+        1800000,
+        "INR",
+        "year",
+    )
+
+
 # ── shared contract: empty page, malformed item, HTTP errors ──────────────────
 
 CASES: list[tuple[str, Callable[..., SourceAdapter], str, Callable[[], object], object]] = [
     ("greenhouse", greenhouse, GH.format("pubmatic"), lambda: recorded("greenhouse", "pubmatic_jobs"),
      {"jobs": [], "meta": {"total": 0}}),
     ("lever", lever, LEVER, lambda: recorded("lever", "mindtickle_postings"), []),
+    ("ashby", ashby, ASHBY, lambda: recorded("ashby", "sarvam_jobs"), {"jobs": [], "apiVersion": "1"}),
     ("jibe", jibe, ZS, lambda: recorded("jibe", "zs_pune_p1"), {"jobs": [], "totalCount": 0}),
 ]  # fmt: skip
 IDS = [c[0] for c in CASES]
@@ -195,7 +247,7 @@ def test_empty_page(kind, make, url, load, empty, cfg, http, clock) -> None:
 
 
 def _break_first_item(kind: str, payload):
-    if kind == "greenhouse":
+    if kind in ("greenhouse", "ashby"):
         del payload["jobs"][0]["title"]
     elif kind == "lever":
         payload[0]["hostedUrl"] = None
@@ -243,4 +295,5 @@ def test_unexpected_envelope_is_a_source_error(kind, make, url, load, empty, cfg
 def test_adapter_names(cfg: VeyraConfig, http, clock) -> None:
     assert greenhouse(cfg, http, clock).name == "greenhouse:pubmatic"
     assert lever(cfg, http, clock).name == "lever:mindtickle"
+    assert ashby(cfg, http, clock).name == "ashby:sarvam"
     assert jibe(cfg, http, clock, "avalara").name == "jibe:avalara"
