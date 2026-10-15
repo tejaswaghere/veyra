@@ -50,3 +50,27 @@ def test_steps_state_run_save_alert() -> None:
     alert = steps["Alert on failure"]
     assert alert["if"] == "failure()" and "Veyra run failed" in alert["run"]
     assert "${TELEGRAM_BOT_TOKEN}" in alert["run"] and "echo" not in alert["run"]  # token never echoed
+
+
+def test_daily_run_applies_telegram_commands_first() -> None:
+    names = [s.get("name", s.get("uses")) for s in load()["jobs"]["run"]["steps"]]
+    assert names.index("Apply Telegram commands") < names.index("Run Veyra")
+    step = {s.get("name"): s for s in load()["jobs"]["run"]["steps"]}["Apply Telegram commands"]
+    # never costs the digest, never runs on a dry run (it would reply and move the offset)
+    assert step["continue-on-error"] is True and "inputs.dry_run != true" in step["if"]
+    assert step["run"] == "veyra telegram-sync --state-dir .state/state"
+
+
+def test_sync_workflow() -> None:
+    data = yaml.safe_load((WORKFLOW.parent / "veyra-sync.yml").read_text(encoding="utf-8"))
+    on = data.pop(True, data.get("on"))
+    # dispatch only: a GitHub cron here could cancel a queued digest in the shared concurrency group
+    assert on == {"workflow_dispatch": None}
+    assert (
+        data["concurrency"] == load()["concurrency"] == {"group": "veyra-state", "cancel-in-progress": False}
+    )
+    assert data["permissions"] == {"contents": "write"}
+    steps = {s.get("name", s.get("uses")): s for s in data["jobs"]["sync"]["steps"]}
+    assert steps["Apply Telegram commands"]["run"] == "veyra telegram-sync --state-dir .state/state"
+    assert steps["Apply Telegram commands"]["env"]["TELEGRAM_CHAT_ID"] == "${{ secrets.TELEGRAM_CHAT_ID }}"
+    assert "git push -q origin HEAD:refs/heads/veyra-state" in steps["Save state to veyra-state"]["run"]

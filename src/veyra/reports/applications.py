@@ -1,8 +1,10 @@
-"""The applications log `data/applications.yaml` (HANDOFF §4) and its funnel (§12 weekly, §14 M10).
+"""The applications log (HANDOFF §4) and its funnel (§12 weekly, §14 M10).
 
-Each entry records one status of one job; a job's *current* status is its latest entry (by date, then file
-order). The funnel counts how far each job got: saved → applied → oa → interview → offer, plus rejected
-and ignored (with reasons). `ignored` becomes `skipped` in M11 (docs/HANDOFF.md §4).
+Entries come from `data/applications.yaml` (edited by hand) and, since M11, from Telegram commands stored as
+events in `state/actions.jsonl` (see `veyra.actions`). Each entry records one status of one job; a job's
+*current* status is its latest entry (by date, then order: the YAML file first, then the events). The funnel
+counts how far each job got: saved → applied → oa → interview → offer, plus rejected and skipped (with
+reasons). `skipped` was called `ignored` before M11; the YAML file still accepts the old name.
 """
 
 from __future__ import annotations
@@ -15,9 +17,10 @@ from pathlib import Path
 
 import yaml
 
-STATUSES = ("saved", "applied", "oa", "interview", "offer", "rejected", "ignored")
+STATUSES = ("saved", "applied", "oa", "interview", "offer", "rejected", "skipped")
+LEGACY_STATUSES = {"ignored": "skipped"}  # pre-M11 name, still accepted in data/applications.yaml
 STAGES = ("applied", "oa", "interview", "offer")  # reached-at-least counts, in order
-IGNORED_REASONS = ("not_relevant", "location", "seniority", "company", "other")
+SKIP_REASONS = ("not_relevant", "location", "seniority", "company", "other")
 V1_APPLICATIONS = 10  # HANDOFF §14 "Definition of V1 done"
 
 
@@ -30,7 +33,7 @@ class Application:
     job: str
     status: str
     date: date
-    ignored_reason: str | None = None
+    reason: str | None = None  # why skipped
     note: str | None = None
 
 
@@ -55,19 +58,21 @@ def load_applications(path: Path | str) -> list[Application]:
         where = f"{p.name} entry {i}"
         if not isinstance(e, dict) or not {"job", "status", "date"} <= set(e):
             raise ApplicationsError(f"{where}: needs job, status and date")
-        unknown = set(e) - {"job", "status", "date", "ignored_reason", "note"}
+        unknown = set(e) - {"job", "status", "date", "reason", "ignored_reason", "note"}
         if unknown:
             raise ApplicationsError(f"{where}: unknown keys {sorted(unknown)}")
-        if e["status"] not in STATUSES:
+        status = LEGACY_STATUSES.get(e["status"], e["status"])
+        if status not in STATUSES:
             raise ApplicationsError(f"{where}: status must be one of {', '.join(STATUSES)}")
-        reason = e.get("ignored_reason")
-        if reason is not None and reason not in IGNORED_REASONS:
-            raise ApplicationsError(f"{where}: ignored_reason must be one of {', '.join(IGNORED_REASONS)}")
+        key = "reason" if "reason" in e else "ignored_reason"  # ignored_reason: the pre-M11 key
+        reason = e.get(key)
+        if reason is not None and reason not in SKIP_REASONS:
+            raise ApplicationsError(f"{where}: {key} must be one of {', '.join(SKIP_REASONS)}")
         try:
             d = e["date"] if isinstance(e["date"], date) else date.fromisoformat(str(e["date"]))
         except ValueError:
             raise ApplicationsError(f"{where}: date must be YYYY-MM-DD, got {e['date']!r}") from None
-        out.append(Application(str(e["job"]), e["status"], d, reason, e.get("note")))
+        out.append(Application(str(e["job"]), status, d, reason, e.get("note")))
     return out
 
 
@@ -76,7 +81,7 @@ class Funnel:
     jobs: int  # distinct jobs in the log
     current: dict[str, int]  # latest status → jobs
     reached: dict[str, int]  # stage → jobs that reached it or a later stage
-    ignored_reasons: dict[str, int]
+    skip_reasons: dict[str, int]
     applied_from_veyra: int  # applied (or further) to a job Veyra knows about
     unknown_ids: list[str]  # ids not found in the state (typos, or jobs from elsewhere)
 
@@ -96,9 +101,7 @@ def funnel(apps: Sequence[Application], known: Callable[[str], bool] = lambda _:
         jobs=len(latest),
         current=dict(Counter(a.status for a in latest.values())),
         reached=reached,
-        ignored_reasons=dict(
-            Counter(a.ignored_reason or "other" for a in latest.values() if a.status == "ignored")
-        ),
+        skip_reasons=dict(Counter(a.reason or "other" for a in latest.values() if a.status == "skipped")),
         applied_from_veyra=sum(1 for job in applied if known(job)),
         unknown_ids=sorted(job for job in latest if not known(job)),
     )
@@ -106,14 +109,14 @@ def funnel(apps: Sequence[Application], known: Callable[[str], bool] = lambda _:
 
 def funnel_lines(f: Funnel) -> list[str]:
     if not f.jobs:
-        return ["Applications: none logged yet (data/applications.yaml)."]
+        return ["Applications: none logged yet (/applied in Telegram, or data/applications.yaml)."]
     stages = " → ".join(f"{s} {f.reached[s]}" for s in STAGES)
     lines = [f"Applications: {f.jobs} jobs logged · {stages} · rejected {f.current.get('rejected', 0)}"]
     if f.current.get("saved"):
         lines.append(f"  saved, not applied yet: {f.current['saved']}")
-    if f.ignored_reasons:
-        reasons = ", ".join(f"{k} {v}" for k, v in sorted(f.ignored_reasons.items(), key=lambda kv: -kv[1]))
-        lines.append(f"  ignored: {sum(f.ignored_reasons.values())} ({reasons})")
+    if f.skip_reasons:
+        reasons = ", ".join(f"{k} {v}" for k, v in sorted(f.skip_reasons.items(), key=lambda kv: -kv[1]))
+        lines.append(f"  skipped: {sum(f.skip_reasons.values())} ({reasons})")
     lines.append(
         f"  V1 goal: {min(f.applied_from_veyra, V1_APPLICATIONS)}/{V1_APPLICATIONS} "
         "applications to Veyra jobs"

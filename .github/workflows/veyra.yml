@@ -60,6 +60,16 @@ jobs:
       - name: Install
         run: pip install .
 
+      # Telegram commands (M11) sent since the last sync, so the weekly report counts them. A failure here
+      # must never cost the digest: the step is allowed to fail, and veyra-sync.yml retries later.
+      - name: Apply Telegram commands
+        if: ${{ inputs.dry_run != true }}
+        continue-on-error: true
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: veyra telegram-sync --state-dir .state/state
+
       - name: Run Veyra
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}

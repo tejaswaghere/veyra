@@ -3,8 +3,8 @@ state branch, plus `tracker.csv` (the applications tracker, for Excel / Google S
 
 Read-only and offline: no server, no framework, works from `file://`. The page only filters and sorts fields
 the core already computed (band, rank, fit, freshness, explanations); nothing is scored in JavaScript. It
-never triggers a source fetch. Applications are still logged in `data/applications.yaml`; each job card has a
-button that copies the YAML line to paste there.
+never triggers a source fetch. Applications are logged with Telegram commands (M11) or in
+`data/applications.yaml`; each job card has a button that copies the `/applied vy_…` command to send the bot.
 """
 
 from __future__ import annotations
@@ -83,7 +83,7 @@ def progress_url(rec: JobRecord, records: Mapping[str, JobRecord]) -> str | None
 @dataclass(frozen=True)
 class TrackerRow:
     veyra_id: str
-    applied_on: date | None  # first applied (or later stage) entry; None for saved/ignored only
+    applied_on: date | None  # first applied (or later stage) entry; None for saved/skipped only
     status: str  # latest status
     updated_on: date
     company: str
@@ -101,7 +101,7 @@ class TrackerRow:
 
 
 def tracker_rows(apps: Sequence[Application], records: Mapping[str, JobRecord]) -> list[TrackerRow]:
-    """One row per job in data/applications.yaml (its latest status), newest application first."""
+    """One row per logged job (its latest status), newest application first."""
     by_job: dict[str, list[Application]] = {}
     for a in sorted(enumerate(apps), key=lambda t: (t[1].date, t[0])):
         by_job.setdefault(a[1].job, []).append(a[1])
@@ -290,7 +290,7 @@ th{font-size:12px;color:var(--muted);font-weight:600}
     <select id="age"><option value="72">Last 3 days</option><option value="168" selected>Last 7 days</option>
       <option value="720">Last 30 days</option><option value="">Any age</option></select>
     <select id="status"><option value="none" selected>Not acted on</option><option value="saved">Saved</option>
-      <option value="applied">Applied+</option><option value="ignored">Ignored</option><option value="">Any status</option></select>
+      <option value="applied">Applied+</option><option value="skipped">Skipped</option><option value="">Any status</option></select>
     <select id="sort"><option value="rank">Best match</option><option value="new">Newest</option></select>
     <label><input type="checkbox" id="closed"> Include closed</label>
     <label><input type="checkbox" id="rejected"> Show rejected</label>
@@ -302,7 +302,7 @@ th{font-size:12px;color:var(--muted);font-weight:600}
 <section id="apps" class="hidden">
   <div class="funnel"><pre id="funnel"></pre>
     <button class="btn primary" id="dl">Download tracker.csv</button>
-    <span class="meta">Opens in Excel or Google Sheets. Edit data/applications.yaml to change it, then rerun <code>veyra ui</code>.</span>
+    <span class="meta">Opens in Excel or Google Sheets. Change a status with a Telegram command (<code>/help</code> in the bot) or in data/applications.yaml, then rerun <code>veyra ui</code>.</span>
   </div>
   <table><thead><tr><th>Applied</th><th>Days</th><th>Status</th><th>Company</th><th>Title</th><th>Location</th>
     <th>Fit</th><th>Links</th><th>Note</th></tr></thead><tbody id="rows"></tbody></table>
@@ -322,10 +322,9 @@ for (const j of D.jobs) j.hay = [j.t, j.c, j.loc.join(' '), j.line, j.src.join('
 
 function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1600)}
 function copy(text){
-  if (navigator.clipboard) navigator.clipboard.writeText(text).then(()=>toast('Copied — paste it into data/applications.yaml'),()=>prompt('Copy this line:', text));
-  else prompt('Copy this line:', text);
+  if (navigator.clipboard) navigator.clipboard.writeText(text).then(()=>toast('Copied — send it to the Veyra bot in Telegram'),()=>prompt('Copy this:', text));
+  else prompt('Copy this:', text);
 }
-function today(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 
 function filtered(){
   const q = $('#q').value.trim().toLowerCase().split(/\s+/).filter(Boolean);
@@ -348,7 +347,7 @@ function card(j){
   const age = j.age === null ? 'age unknown' : j.age < 24 ? 'today' : Math.round(j.age / 24) + 'd';
   const chips = [j.app && `<span class="chip">${h(j.app)}</span>`, j.intern && '<span class="chip">internship</span>',
     j.closed && '<span class="chip">closed?</span>', j.dec === 'reject' && '<span class="chip">rejected</span>'].filter(Boolean).join('');
-  const yaml = `- {job: ${j.id}, status: applied, date: ${today()}}`;
+  const cmd = `/applied ${j.id}`;
   return `<div class="job" data-id="${j.id}"><div class="head">
     <div><div class="badge b-${h(j.band)}">${h(j.band)}</div><div class="fit">${j.fit}</div></div>
     <div><div class="t">${h(j.t)}${chips}</div><div class="meta">${h(j.c)} · ${h(j.loc.slice(0,2).join(', ') || 'location unknown')}${j.sal ? ' · ' + h(j.sal) : ''}</div>
@@ -356,7 +355,7 @@ function card(j){
     <div class="right meta">${age}<br>${h(j.id)}</div></div>
     <div class="body"><pre>${h(j.why)}</pre>
       <a class="btn primary" href="${h(j.url)}" target="_blank" rel="noopener">Open posting</a>
-      <button class="btn" data-copy="${h(yaml)}">Copy "applied" YAML line</button>
+      <button class="btn" data-copy="${h(cmd)}">Copy /applied command</button>
       <button class="btn" data-copy="${h(j.id)}">Copy id</button>
       <span class="meta">sources: ${h(j.src.join(', '))} · first seen ${h(j.seen)}</span></div></div>`;
 }

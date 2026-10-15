@@ -1,0 +1,59 @@
+name: veyra-sync
+
+# Telegram commands (M11): apply what was sent to the bot since the last sync (/applied vy_…, /skip, …),
+# save it to state/actions.jsonl on branch veyra-state, and reply in the chat.
+#
+# Started by an external timer (cron-job.org) every two hours, see docs/SCHEDULING.md. There is no GitHub
+# cron here on purpose: runs share the veyra-state concurrency group with the daily run, and GitHub cancels
+# a *pending* run when a newer one queues, so a late cron firing here could cancel a queued digest. The daily
+# run applies the commands too, so a dead timer only delays the replies; Telegram keeps unread messages for
+# 24 hours, and the two daily triggers are less than 24 hours apart.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write # push the state commit to veyra-state
+
+concurrency:
+  group: veyra-state
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check out state (branch veyra-state → .state/)
+        run: |
+          git fetch --depth=1 origin veyra-state
+          git worktree add --detach .state FETCH_HEAD
+          mkdir -p .state/state
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install
+        run: pip install .
+
+      - name: Apply Telegram commands
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: veyra telegram-sync --state-dir .state/state
+
+      - name: Save state to veyra-state
+        working-directory: .state
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A state
+          if git diff --cached --quiet; then
+            echo "No state changes."
+            exit 0
+          fi
+          git commit -q -m "state: telegram commands #${{ github.run_number }}"
+          git push -q origin HEAD:refs/heads/veyra-state

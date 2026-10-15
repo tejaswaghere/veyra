@@ -114,14 +114,14 @@ def test_funnel_uses_each_jobs_latest_status() -> None:
         Application("vy_a", "saved", d), Application("vy_a", "applied", d + timedelta(1)),
         Application("vy_a", "interview", d + timedelta(5)),
         Application("vy_b", "applied", d), Application("vy_b", "rejected", d + timedelta(3)),
-        Application("vy_c", "ignored", d, "location"), Application("vy_d", "ignored", d, "location"),
+        Application("vy_c", "skipped", d, "location"), Application("vy_d", "skipped", d, "location"),
         Application("vy_e", "saved", d), Application("vy_zz", "applied", d),
     ]  # fmt: skip
     f = funnel(apps, known=lambda job: job != "vy_zz")
     assert f.jobs == 6
     assert f.reached == {"applied": 3, "oa": 1, "interview": 1, "offer": 0}
-    assert f.current == {"interview": 1, "rejected": 1, "ignored": 2, "saved": 1, "applied": 1}
-    assert f.ignored_reasons == {"location": 2} and f.applied_from_veyra == 2 and f.unknown_ids == ["vy_zz"]
+    assert f.current == {"interview": 1, "rejected": 1, "skipped": 2, "saved": 1, "applied": 1}
+    assert f.skip_reasons == {"location": 2} and f.applied_from_veyra == 2 and f.unknown_ids == ["vy_zz"]
     lines = funnel_lines(f)
     assert lines[0] == "Applications: 6 jobs logged · applied 3 → oa 1 → interview 1 → offer 0 · rejected 1"
     assert "V1 goal: 2/10 applications to Veyra jobs" in "\n".join(lines)
@@ -130,8 +130,12 @@ def test_funnel_uses_each_jobs_latest_status() -> None:
 def test_applications_yaml_validation(tmp_path: Path) -> None:
     path = tmp_path / "applications.yaml"
     path.write_text("- {job: vy_a, status: applied, date: 2026-09-20}\n"
-                    "- {job: vy_b, status: ignored, date: 2026-09-21, ignored_reason: location}\n", encoding="utf-8")  # fmt: skip
-    assert [a.status for a in load_applications(path)] == ["applied", "ignored"]
+                    "- {job: vy_b, status: ignored, date: 2026-09-21, ignored_reason: location}\n"
+                    "- {job: vy_c, status: skipped, date: 2026-09-22, reason: company}\n", encoding="utf-8")  # fmt: skip
+    # pre-M11 entries still load: `ignored` is now `skipped`, `ignored_reason` is now `reason`
+    assert [(a.status, a.reason) for a in load_applications(path)] == [
+        ("applied", None), ("skipped", "location"), ("skipped", "company"),
+    ]  # fmt: skip
     path.write_text("- {job: vy_a, status: hired, date: 2026-09-20}\n", encoding="utf-8")
     with pytest.raises(ApplicationsError, match="status must be one of"):
         load_applications(path)
@@ -141,7 +145,9 @@ def test_applications_yaml_validation(tmp_path: Path) -> None:
     with pytest.raises(ApplicationsError, match="ignored_reason"):
         load_applications(path)
     assert load_applications(tmp_path / "none.yaml") == []
-    assert funnel_lines(funnel([])) == ["Applications: none logged yet (data/applications.yaml)."]
+    assert funnel_lines(funnel([])) == [
+        "Applications: none logged yet (/applied in Telegram, or data/applications.yaml)."
+    ]
 
 
 # ── the Sunday report (acceptance: renders from fixture state) ────────────────

@@ -1,4 +1,5 @@
-"""Telegram Bot API sender (HANDOFF §12): sendMessage (HTML, no link previews) and sendDocument (the CSV).
+"""Telegram Bot API client (HANDOFF §12): sendMessage (HTML, no link previews) and sendDocument (the CSV),
+plus getUpdates / setMyCommands for the M11 commands (`veyra.commands`).
 
 The bot token is part of every API URL, so it must never reach a log or an exception: `HttpClient` errors
 are redacted (see `http.redact`), and this module only raises `TelegramError` with its own wording.
@@ -49,16 +50,16 @@ class TelegramSender:
             )
         return body.get("result")
 
-    def send_message(self, text: str) -> None:
-        self._call(
-            "sendMessage",
-            json={
-                "chat_id": self.creds.chat_id,
-                "text": text,
-                "parse_mode": "HTML",
-                "link_preview_options": {"is_disabled": True},  # current name of disable_web_page_preview
-            },
-        )
+    def send_message(self, text: str, *, reply_to: int | None = None) -> None:
+        payload: dict[str, Any] = {
+            "chat_id": self.creds.chat_id,
+            "text": text,
+            "parse_mode": "HTML",
+            "link_preview_options": {"is_disabled": True},  # current name of disable_web_page_preview
+        }
+        if reply_to is not None:
+            payload["reply_parameters"] = {"message_id": reply_to, "allow_sending_without_reply": True}
+        self._call("sendMessage", json=payload)
 
     def send_messages(self, texts: Sequence[str]) -> None:
         for text in texts:
@@ -74,6 +75,20 @@ class TelegramSender:
                 name = chat.get("username") or chat.get("first_name") or chat.get("title") or ""
                 chats[str(chat["id"])] = name
         return list(chats.items())
+
+    def get_updates(self, offset: int | None) -> list[dict[str, Any]]:
+        """New messages to the bot. Passing `offset` confirms every update below it: Telegram then drops
+        them. Unconfirmed updates are kept for 24 hours at most."""
+        payload: dict[str, Any] = {"timeout": 0, "allowed_updates": ["message"]}
+        if offset is not None:
+            payload["offset"] = offset
+        return self._call("getUpdates", json=payload) or []
+
+    def set_commands(self, commands: Sequence[tuple[str, str]]) -> None:
+        """The command menu Telegram shows next to the message box."""
+        self._call(
+            "setMyCommands", json={"commands": [{"command": c, "description": d} for c, d in commands]}
+        )
 
     def send_document(self, filename: str, content: bytes, caption: str | None = None) -> None:
         data = {"chat_id": self.creds.chat_id}

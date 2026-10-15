@@ -106,9 +106,9 @@ def test_tracker_rows_latest_status_first_applied_date(store: JobStore) -> None:
     assert f"2026-09-22,12,interview,2026-09-30,{a.company_display}," in text
 
 
-def test_ignored_only_has_no_applied_date(store: JobStore) -> None:  # noqa: F811
+def test_skipped_only_has_no_applied_date(store: JobStore) -> None:  # noqa: F811
     a = next(iter(store))
-    [row] = tracker_rows([Application(a.veyra_id, "ignored", date(2026, 9, 20), "location")], {a.veyra_id: a})
+    [row] = tracker_rows([Application(a.veyra_id, "skipped", date(2026, 9, 20), "location")], {a.veyra_id: a})
     assert row.applied_on is None and row.days_since(date(2026, 10, 4)) is None
 
 

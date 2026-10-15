@@ -1,4 +1,5 @@
-"""Command-line entry point: validate-config (M0), explain (M2/M3), probe (M4), run + telegram-test (M6)."""
+"""Command-line entry point: validate-config (M0), explain (M2/M3), probe (M4), run + telegram-test (M6),
+check-missed + report (M10), telegram-sync (M11), ui (M13)."""
 
 from __future__ import annotations
 
@@ -279,15 +280,16 @@ def _cmd_run(args: argparse.Namespace) -> int:
 
 
 def _cmd_check_missed(args: argparse.Namespace) -> int:
-    """data/missed.yaml recall: which of the jobs you found elsewhere did Veyra see, and why not shown?"""
+    """Missed-job recall (data/missed.yaml + /missed commands): did Veyra see them, and why not shown?"""
     from veyra.reports.missed import MissedError, check_missed, load_missed, results_table
+    from veyra.store.actions import missed_from, read_events
     from veyra.store.jsonl_store import JobStore, iter_archived
 
     cfg = _load_or_report(args.config_dir)
     if cfg is None:
         return 1
     try:
-        entries = load_missed(args.data_dir / "missed.yaml")
+        entries = load_missed(args.data_dir / "missed.yaml") + missed_from(read_events(args.state_dir))
     except MissedError as e:
         print(f"check-missed: {e}", file=sys.stderr)
         return 1
@@ -381,6 +383,40 @@ def _cmd_telegram_test(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_telegram_sync(args: argparse.Namespace) -> int:
+    """Apply the Telegram commands sent since the last sync (M11) and reply to them."""
+    from veyra.clock import SystemClock
+    from veyra.commands import sync
+    from veyra.digest.telegram import TelegramError, TelegramSender
+    from veyra.http import HttpClient
+    from veyra.secrets import MissingSecret, load_dotenv, telegram_credentials
+
+    cfg = _load_or_report(args.config_dir)
+    if cfg is None:
+        return 1
+    load_dotenv()
+    try:
+        creds = telegram_credentials()
+    except MissingSecret as e:
+        print(f"telegram-sync: {e}", file=sys.stderr)
+        return 2
+    args.state_dir.mkdir(parents=True, exist_ok=True)
+    with HttpClient(cfg.sources.http) as http:
+        try:
+            r = sync(TelegramSender(creds, http), cfg, state_dir=args.state_dir, data_dir=args.data_dir,
+                     now=SystemClock().now())  # fmt: skip
+        except TelegramError as e:
+            print(f"telegram-sync: {e}", file=sys.stderr)
+            return 1
+    line = f"telegram-sync: {r.updates} update(s), {r.handled} command(s) handled, {r.events} event(s) saved"
+    if r.other_chats:
+        line += f", {r.other_chats} from other chats ignored"
+    if r.reply_failures:
+        line += f", {r.reply_failures} repl{'y' if r.reply_failures == 1 else 'ies'} failed"
+    print(line)
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="veyra", description="Find it early. Apply with intent.")
     parser.add_argument("--config-dir", type=Path, default=Path("config"), help="default: ./config")
@@ -416,6 +452,10 @@ def build_parser() -> argparse.ArgumentParser:
     p = sub.add_parser("telegram-test", help="send one test message (checks TELEGRAM_BOT_TOKEN / _CHAT_ID)")
     p.add_argument("--find-chat", action="store_true", help="print the chat ids that messaged the bot")
     p.set_defaults(func=_cmd_telegram_test)
+    p = sub.add_parser("telegram-sync", help="apply the commands sent to the bot (/applied vy_…) and reply")
+    p.add_argument("--state-dir", type=Path, default=Path(".state/state"), help="default: ./.state/state")
+    p.add_argument("--data-dir", type=Path, default=Path("data"), help="default: ./data (for /status)")
+    p.set_defaults(func=_cmd_telegram_sync)
     p = sub.add_parser(
         "check-missed", help="data/missed.yaml recall: did Veyra see those jobs, and why not shown?"
     )
@@ -471,6 +511,7 @@ def _cmd_ui(args: argparse.Namespace) -> int:
 
     from veyra.clock import SystemClock
     from veyra.reports.applications import ApplicationsError, load_applications
+    from veyra.store.actions import applications_from, read_events
     from veyra.store.jsonl_store import JobStore, find_archived, read_runs
     from veyra.ui import page_data, render_page
 
@@ -490,6 +531,7 @@ def _cmd_ui(args: argparse.Namespace) -> int:
     except ApplicationsError as e:
         print(f"ui: {e}", file=sys.stderr)
         return 1
+    apps += applications_from(read_events(args.state_dir))  # Telegram commands (M11)
     records = dict(JobStore.load(args.state_dir).records)
     for a in apps:  # applied jobs that have since been archived still belong in the tracker
         if a.job not in records and (old := find_archived(args.state_dir, a.job)) is not None:

@@ -37,6 +37,7 @@ from veyra.reports.missed import MissedError, check_missed, load_missed
 from veyra.reports.weekly import is_weekly_day, render_weekly
 from veyra.sources import broad_filter
 from veyra.sources.base import SourceAdapter, SourceSkipped
+from veyra.store.actions import applications_from, missed_from, read_events
 from veyra.store.jsonl_store import (
     JobStore,
     append_run,
@@ -240,7 +241,8 @@ def weekly_messages(
     current: RunReport | None = None,
     strict: bool = False,
 ) -> list[str]:
-    """The weekly report from the stored runs (plus this run, not yet logged) and data/*.yaml.
+    """The weekly report from the stored runs (plus this run, not yet logged), data/*.yaml and the Telegram
+    commands in state/actions.jsonl.
 
     A broken data file drops its section and appends a warning message, so the daily run still sends the
     digest; `strict` (the `veyra report weekly` command) raises instead."""
@@ -269,6 +271,9 @@ def weekly_messages(
         if strict:
             raise
         applications, problems = [], [*problems, str(e)]
+    if state_dir is not None:
+        events = read_events(state_dir)
+        entries, applications = [*entries, *missed_from(events)], [*applications, *applications_from(events)]
     missed = check_missed(entries, records_all, cfg)
     apps = funnel(applications, lambda job: job in known)
     messages = render_weekly(records, runs, cfg, now=now, missed=missed, funnel=apps)
