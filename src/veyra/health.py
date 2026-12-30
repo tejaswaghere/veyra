@@ -53,7 +53,7 @@ def finalize(current: SourceHealth, previous: SourceHealth | None, *, now: datet
         current,
         status=status,
         consecutive_failures=0,
-        last_success_at=now,
+        last_success_at=now if status == "ok" else (previous.last_success_at if previous else None),
         recent_retrieved=[*prev_recent, current.retrieved][-RECENT_RUNS:],
     )
 

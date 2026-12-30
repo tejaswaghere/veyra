@@ -1,0 +1,46 @@
+{
+  "jobs": [
+    {
+      "id": 6272366004,
+      "title": "Customer Threat Advisor - Intern (Offensive)",
+      "absolute_url": "https://job-boards.greenhouse.io/cloudsek/jobs/6272366004",
+      "location": {
+        "name": "Bengaluru, Karnataka, India"
+      },
+      "offices": [
+        {
+          "id": 4026936004,
+          "name": "Bangalore Office",
+          "location": "Bengaluru, Karnataka, India",
+          "child_ids": [],
+          "parent_id": null
+        }
+      ],
+      "first_published": "2026-11-27T06:01:58-05:00",
+      "requisition_id": "446",
+      "content": "&lt;p&gt;WHO ARE WE?&lt;/p&gt;",
+      "company_name": "CloudSEK"
+    },
+    {
+      "id": 6272361004,
+      "title": "Product Specialist - Intern",
+      "absolute_url": "https://job-boards.greenhouse.io/cloudsek/jobs/6272361004",
+      "location": {
+        "name": "Bengaluru, Karnataka, India"
+      },
+      "offices": [
+        {
+          "id": 4026936004,
+          "name": "Bangalore Office",
+          "location": "Bengaluru, Karnataka, India",
+          "child_ids": [],
+          "parent_id": null
+        }
+      ],
+      "first_published": "2026-11-27T05:48:38-05:00",
+      "requisition_id": "445",
+      "content": "&lt;p&gt;WHO ARE WE?&lt;/p&gt;",
+      "company_name": "CloudSEK"
+    }
+  ]
+}

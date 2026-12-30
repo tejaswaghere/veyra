@@ -18,6 +18,7 @@ from veyra.config import VeyraConfig
 from veyra.evaluate.pipeline import BAND_ORDER, Breakdown, evaluate, to_last_eval
 from veyra.evaluate.urgency import best_date
 from veyra.models import Band, DatePrecision, JobRecord, NormalizedJob, RawPosting, SourceRef
+from veyra.normalize.dates import parse_deadline, parse_iso
 from veyra.normalize.locations import is_placeholder
 from veyra.normalize.posting import normalize_posting
 from veyra.store.jsonl_store import JobStore
@@ -97,20 +98,35 @@ def _probable_duplicate(store: JobStore, job: NormalizedJob, job_date: datetime)
     return best[1] if best else None
 
 
-def match(store: JobStore, job: NormalizedJob, *, job_date: datetime) -> Match:
+def match(store: JobStore, job: NormalizedJob, *, job_date: datetime, strict: bool = False) -> Match:
     """Layers in order, first hit wins (§10). Layers 1–3 attach the posting to an existing record; layer 4
     only links a new record to its probable duplicate. Two records of the same source kind are never merged
     by layers 3–4 unless their req ids match exactly (layer 4 requires different kinds)."""
     raw = job.raw
-    if vid := store.by_source_key.get((raw.source, raw.source_job_id)):
+
+    def compatible(vid: str) -> bool:
+        if not strict:
+            return True
+        rec = store.records[vid]
+        if job.company_id and rec.company_id and job.company_id != rec.company_id:
+            return False
+        return not (job.req_id_norm and rec.req_ids and job.req_id_norm not in rec.req_ids)
+
+    if (vid := store.by_source_key.get((raw.source, raw.source_job_id))) and compatible(vid):
         return Match(vid, "source")
-    if vid := store.by_url.get(job.canonical_url):
+    if (vid := store.by_url.get(job.canonical_url)) and compatible(vid):
         return Match(vid, "url")
     if job.company_id and job.req_id_norm and (vid := store.by_req.get((job.company_id, job.req_id_norm))):
         return Match(vid, "req")
-    if (vid := make_veyra_id(identity_key(job))) in store.records:
+    if (vid := make_veyra_id(identity_key(job))) in store.records and compatible(vid):
         return Match(vid, "identity")  # same identity key → by definition the same job
+    if strict and (vid := _collision_id(job)) in store.records and compatible(vid):
+        return Match(vid, "identity")
     return Match(None, None, _probable_duplicate(store, job, job_date))
+
+
+def _collision_id(job: NormalizedJob) -> str:
+    return make_veyra_id(f"{job.company_id}|{job.raw.source}|{job.raw.source_job_id}|{job.req_id_norm}")
 
 
 # ── ingest ────────────────────────────────────────────────────────────────────────────────────────────────
@@ -123,6 +139,7 @@ class Ingested:
     created: bool
     layer: Layer | None
     jd_text: str | None  # JD to put in today's archive: accept/review jobs whose JD is new or changed
+    evaluation_retained: bool = True
 
 
 def _published(job: NormalizedJob) -> tuple[datetime | None, DatePrecision]:
@@ -137,26 +154,85 @@ def _published(job: NormalizedJob) -> tuple[datetime | None, DatePrecision]:
 def _touch_source(rec: JobRecord, raw: RawPosting, now: datetime) -> None:
     for ref in rec.sources:
         if (ref.source, ref.source_job_id) == (raw.source, raw.source_job_id):
-            ref.last_seen_at, ref.url = now, raw.url
+            if now >= ref.last_seen_at:
+                ref.last_seen_at, ref.url = now, raw.url
             return
     rec.sources.append(SourceRef(raw.source, raw.source_job_id, raw.url, first_seen_at=now, last_seen_at=now))
 
 
+def _evidence(raw: RawPosting, now: datetime) -> dict:
+    text = (raw.description_text or "").strip()
+    quality = "missing" if not text else "partial" if raw.description_is_partial else "full"
+    direct = source_kind(raw.source) not in AGGREGATOR_KINDS
+    deadline = parse_deadline(text)
+    for field in ("posting_expiry_date", "end_date"):
+        value = raw.extra.get(field)
+        if isinstance(value, str) and (at := parse_iso(value).at):
+            deadline = at.date()
+            break
+    return {
+        "source": raw.source,
+        "quality": quality,
+        "direct": direct,
+        "observed_at": now.isoformat(),
+        "last_verified_at": now.isoformat() if direct and quality == "full" else None,
+        "deadline": deadline.isoformat() if deadline else None,
+        "missing": [] if quality == "full" else ["complete_description"],
+        "reason": None if quality == "full" else ("discovery_only" if not direct else "no_complete_text"),
+    }
+
+
+def _prefer_incoming(rec: JobRecord, incoming: dict) -> bool:
+    old = rec.last_eval.get("evidence")
+    if not old:
+        flags = rec.last_eval.get("flags", [])
+        old = {
+            "quality": "missing"
+            if not rec.description_hash
+            else "partial"
+            if "partial_jd" in flags
+            else "full",
+            "direct": not _is_aggregator(rec),
+        }
+
+    def priority(item):
+        return (("missing", "partial", "full").index(item["quality"]), item["direct"])
+
+    if priority(incoming) != priority(old):
+        return priority(incoming) > priority(old)
+    return "observed_at" not in old or datetime.fromisoformat(
+        incoming["observed_at"]
+    ) >= datetime.fromisoformat(old["observed_at"])
+
+
 def ingest(
-    store: JobStore, raw: RawPosting, cfg: VeyraConfig, *, now: datetime, baseline: bool = False
+    store: JobStore,
+    raw: RawPosting,
+    cfg: VeyraConfig,
+    *,
+    now: datetime,
+    baseline: bool = False,
+    evidence_first: bool = False,
 ) -> Ingested:
     job = normalize_posting(raw, cfg)
     published, precision = _published(job)
-    m = match(store, job, job_date=published or now)
+    m = match(store, job, job_date=published or now, strict=evidence_first)
     rec = store.get(m.veyra_id) if m.veyra_id else None
 
     b = evaluate(job, cfg, now=now, first_seen_at=rec.first_seen_at if rec else now, baseline=baseline)
     last_eval = to_last_eval(b, cfg, evaluated_at=now)
     dhash = description_hash(raw.description_text)
 
+    if evidence_first:
+        last_eval["evidence"] = _evidence(raw, now)
     if rec is None:
+        vid = make_veyra_id(identity_key(job))
+        if evidence_first and vid in store.records:
+            vid = _collision_id(job)
+            if vid in store.records:
+                raise ValueError("conflicting job identities")
         rec = JobRecord(
-            veyra_id=make_veyra_id(identity_key(job)),
+            veyra_id=vid,
             company_id=job.company_id,
             company_display=job.company_display,
             title=raw.title,
@@ -180,8 +256,26 @@ def ingest(
         store.add(rec)
         created, jd_changed = True, dhash is not None
     else:
+        accept = (
+            _prefer_incoming(rec, last_eval["evidence"])
+            if evidence_first
+            else (dhash is not None or "no_jd" in rec.last_eval.get("flags", ["no_jd"]))
+        )
         _touch_source(rec, raw, now)
-        rec.last_seen_at, rec.status, rec.missing_full_runs = now, "open", 0
+        if evidence_first and not accept:
+            rec.last_seen_at = max(now, rec.last_seen_at)
+            if job.req_id_norm and job.req_id_norm not in rec.req_ids:
+                rec.req_ids.append(job.req_id_norm)
+            store.index(rec)
+            return Ingested(rec, b, False, m.layer, None, evaluation_retained=False)
+        if evidence_first:
+            rec.title = raw.title
+            rec.company_id = job.company_id or rec.company_id
+            if job.company_id:
+                rec.company_display = job.company_display
+            if published and last_eval["evidence"]["direct"]:
+                rec.published_at, rec.published_precision = published, precision
+        rec.last_seen_at, rec.status, rec.missing_full_runs = max(now, rec.last_seen_at), "open", 0
         if job.req_id_norm and job.req_id_norm not in rec.req_ids:
             rec.req_ids.append(job.req_id_norm)
         rec.locations = list(dict.fromkeys([*rec.locations, *job_cities(job)]))
@@ -190,7 +284,7 @@ def ingest(
         if rec.published_at is None and published is not None:
             rec.published_at, rec.published_precision = published, precision
         # A JD-less sighting (e.g. an alert email) must not overwrite an evaluation made with the full JD.
-        if dhash is not None or "no_jd" in rec.last_eval.get("flags", ["no_jd"]):
+        if accept:
             rec.last_eval = last_eval
         jd_changed = dhash is not None and dhash != rec.description_hash
         if dhash is not None:
@@ -201,7 +295,7 @@ def ingest(
         created = False
 
     archive_jd = jd_changed and last_eval["decision"] in ("accept", "review")
-    return Ingested(rec, b, created, m.layer, raw.description_text if archive_jd else None)
+    return Ingested(rec, b, created, m.layer, raw.description_text if archive_jd else None, created or accept)
 
 
 # ── selection ─────────────────────────────────────────────────────────────────────────────────────────────

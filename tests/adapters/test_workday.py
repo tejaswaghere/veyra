@@ -283,6 +283,7 @@ def test_429_uses_one_global_backoff_then_marks_partial(cfg, http, clock, sleeps
     mc = adapter(cfg, http, clock, "mastercard")  # same run: the backoff is already used
     assert list(mc.list_postings()) == []
     assert mc.errors == 1 and any("HTTP 429" in n for n in mc.notes)
+    assert mc.stop_details and mc.issue == "listing HTTP 429"
 
 
 @respx.mock
@@ -295,6 +296,7 @@ def test_rate_limited_detail_stops_further_detail_fetches(cfg, http, clock) -> N
         p = a._posting(item, clock.now())
         assert a.enrich(p) is p  # unchanged list-level posting
     assert r.call_count == 1 and a.errors == 1
+    assert a.stop_details and a.issue == "detail HTTP 429"
 
 
 @respx.mock
@@ -310,3 +312,18 @@ def test_422_retries_with_underscored_tenant(cfg, http, clock) -> None:
     a = WorkdayAdapter(cfg.sources.sources.workday, hyphen, http, clock)
     assert len(list(a.list_postings())) == 5
     assert bad.call_count == 1 and good.called and a.tenant == "red_hat"
+
+
+@respx.mock
+def test_do_not_retry_before_provider_cooldown(cfg, http, clock):
+    route = respx.route(url__startswith=api(cfg, "redhat")).respond(429, headers={"Retry-After": "600"})
+    a = adapter(cfg, http, clock, "redhat", global_backoff_seconds=60)
+    assert list(a.list_postings()) == []
+    assert route.call_count == 1 and a.stop_details and a.issue == "listing HTTP 429"
+
+
+@respx.mock
+def test_missing_listing_array_cannot_drive_closures(cfg, http, clock):
+    respx.route(url__startswith=api(cfg, "redhat")).respond(json={"error": "unavailable"})
+    with pytest.raises(SourceError):
+        list(adapter(cfg, http, clock, "redhat").list_postings())

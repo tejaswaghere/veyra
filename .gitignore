@@ -11,3 +11,8 @@ dist/
 .state/
 !.env.example
 site/
+/.private/
+/*[Rr]esume*.pdf
+/*[Rr]esume*.docx
+veyra-ratings*.jsonl
+veyra-outcomes*.jsonl

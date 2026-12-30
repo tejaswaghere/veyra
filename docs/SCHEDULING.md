@@ -1,5 +1,11 @@
 # On-time daily run (07:17 IST)
 
+On the V2 development branch the daily checkout stops on a failed fetch or empty jobs or runs file.
+Only an explicit baseline with confirmed branch absence can initialize history. Never use force or
+baseline to work around an outage. Inspect branch availability and the latest successful state first.
+The manual command-sync workflow also requires both files. The existing failure alert can still fire.
+These safeguards take effect only after deployment.
+
 GitHub's own `schedule:` trigger is best-effort. Since the first run it has started the Veyra workflow
 5–6 hours late, between 07:08 and 07:51 UTC (12:38–13:21 IST) instead of 01:47 UTC (07:17 IST). So an
 external timer starts the run on time through GitHub's `workflow_dispatch` API, and GitHub's cron stays as

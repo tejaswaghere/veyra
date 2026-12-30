@@ -1,0 +1,46 @@
+{
+  "jobs": [
+    {
+      "id": 5498797008,
+      "title": "Software Development Engineer- Intern",
+      "absolute_url": "https://job-boards.greenhouse.io/greenlandinvestmentmanagement/jobs/5498797008",
+      "location": {
+        "name": "Mumbai, Maharashtra, India"
+      },
+      "offices": [
+        {
+          "id": 4010565008,
+          "name": "Greenland Investment Management LLP ",
+          "location": "Mumbai, Maharashtra, India",
+          "child_ids": [],
+          "parent_id": null
+        }
+      ],
+      "first_published": "2026-12-03T03:37:10-05:00",
+      "requisition_id": "33",
+      "content": "&lt;p&gt;Company Profile: Greenland Investment Management is&lt;/p&gt;",
+      "company_name": "Greenland Investment Management"
+    },
+    {
+      "id": 4074529008,
+      "title": "HR Intern",
+      "absolute_url": "https://job-boards.greenhouse.io/greenlandinvestmentmanagement/jobs/4074529008",
+      "location": {
+        "name": "Mumbai, Maharashtra, India"
+      },
+      "offices": [
+        {
+          "id": 4010565008,
+          "name": "Greenland Investment Management LLP ",
+          "location": "Mumbai, Maharashtra, India",
+          "child_ids": [],
+          "parent_id": null
+        }
+      ],
+      "first_published": "2024-07-12T03:38:52-04:00",
+      "requisition_id": "15",
+      "content": "&lt;p&gt;Job description HR Intern Company Description&lt;/p&gt;",
+      "company_name": "Greenland Investment Management"
+    }
+  ]
+}

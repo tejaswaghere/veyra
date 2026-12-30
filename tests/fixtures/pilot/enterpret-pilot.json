@@ -1,0 +1,46 @@
+{
+  "jobs": [
+    {
+      "id": 7847134003,
+      "title": "[Backend, Onsite] Software Engineering Intern",
+      "absolute_url": "https://job-boards.greenhouse.io/enterpret/jobs/7847134003",
+      "location": {
+        "name": "Bengaluru, Onsite"
+      },
+      "offices": [
+        {
+          "id": 4023377003,
+          "name": "Bangalore",
+          "location": "Bengaluru, Karnataka, India",
+          "child_ids": [],
+          "parent_id": null
+        }
+      ],
+      "first_published": "2026-08-10T05:52:34-04:00",
+      "requisition_id": "95",
+      "content": "&lt;p&gt;About Enterpret At Enterpret, we are&lt;/p&gt;",
+      "company_name": "Enterpret"
+    },
+    {
+      "id": 7723230003,
+      "title": "Machine Learning Intern",
+      "absolute_url": "https://job-boards.greenhouse.io/enterpret/jobs/7723230003",
+      "location": {
+        "name": "Bengaluru"
+      },
+      "offices": [
+        {
+          "id": 4023377003,
+          "name": "Bangalore",
+          "location": "Bengaluru, Karnataka, India",
+          "child_ids": [],
+          "parent_id": null
+        }
+      ],
+      "first_published": "2026-05-04T08:20:15-04:00",
+      "requisition_id": "84",
+      "content": "&lt;p&gt;About Us Enterpret is redefining how&lt;/p&gt;",
+      "company_name": "Enterpret"
+    }
+  ]
+}

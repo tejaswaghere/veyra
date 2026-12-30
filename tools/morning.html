@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Veyra · Morning brief</title>
+<style>
+:root{--ink:#162e36;--green:#0d6153;--muted:#475e63;--edge:#ccdcd6}
+*{box-sizing:border-box}body{margin:0;background:#f2f5f2;color:var(--ink);font:16px/1.5 system-ui}main{max-width:66rem;margin:auto;padding:2rem 1.4rem 6rem}
+header,nav,.line{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem}header{border-bottom:1px solid var(--edge);padding-bottom:1rem}
+header b{letter-spacing:.15em;margin-right:auto}h1{font:normal clamp(2.2rem,6vw,3.6rem)/1.2 Georgia,serif;margin:1.5rem 0 .3rem}
+h2{font-size:1.25rem;margin:.3rem 0}small,.muted,summary,footer{color:var(--muted)}p{margin:.5rem 0}#stats{color:var(--green);font-weight:600}
+button,select,input,a{font:inherit;border-radius:.55rem;padding:.45rem .8rem;color:inherit;background:white;border:1px solid var(--edge);max-width:100%}
+button,a,summary,select{cursor:pointer}button:hover,button[aria-pressed=true],a,#export{color:white;background:var(--green)}a{text-decoration:none}
+button:disabled{opacity:.5;cursor:default}nav{margin:1.6rem 0 1rem}#search{flex:1;min-width:9rem}
+article{border-radius:1rem;background:white;padding:1.35rem 1.5rem;margin-bottom:1rem;border:1px solid var(--edge);overflow-wrap:anywhere}
+.tag{color:var(--green);font-size:.82rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.check{background:#fbf3df;border-radius:.45rem;padding:.65rem .9rem;margin:.8rem 0}
+details{margin:1rem 0}summary{font-weight:600}li{margin:.5rem 0}article .line{margin-top:1rem}
+#message{min-height:1.4rem;font-size:.9rem;color:var(--green)}.editor{border-top:1px solid var(--edge);margin-top:1rem;padding-top:.6rem}
+input{min-width:0}small{display:block}footer{font-size:.87rem;margin-top:2rem}code{font-size:.85rem}
+@media(max-width:600px){main{padding:1rem .8rem}article{padding:1rem}nav button{font-size:.9rem}#search{min-width:100%}}
+</style>
+<main><header><b>VEYRA</b><span id="date"></span><button id="export" disabled>Export activity</button></header>
+<h1>Morning brief</h1>
+<p id="stats"></p><small id="coverage"></small>
+<details hidden id="skills"><summary>Skills to check before applying</summary></details>
+<nav id="tabs"><input type="search" id="search" placeholder="Search company or job title" aria-label="Search company or job title"></nav>
+<div id="message" role="status">Private preview. Record actions here after they happen. Export before leaving.</div>
+<div id="jobs"></div>
+<footer>Opening a listing does not submit an application. Only explicit actions count. Activity stays in this tab until exported. Import the downloaded file into the private tracker before refreshing. This preview never sends Telegram messages.</footer></main>
+<script>
+"use strict";
+const data=__PAYLOAD__;
+const $=id=>document.getElementById(id);
+const kinds={saved:"Saved",applied:"Applied",skipped:"Skipped",assessment:"Assessment",interview:"Interview",offer:"Offer",rejected:"Rejected",expired:"Expired"};
+const lanes={archive:"Past listing",apply:"Apply first",check:"Check first",discovery:"Explore",exclude:"Excluded"};
+let tab="Brief",dirty=false;
+const edits=[];
+function add(parent,type,text,cls=""){
+ const item=document.createElement(type);item.textContent=text;item.className=cls;parent.append(item);return item;
+}
+function button(parent,text,handle){
+ const b=add(parent,"button",text);b.onclick=handle;return b;
+}
+function historyFor(job){
+ const events=[...data.history,...edits].filter(e=>e.job===job);
+ const undone=new Set(events.filter(e=>e.kind==="undo").map(e=>e.undoes));
+ return events.filter(e=>e.kind!=="undo"&&!undone.has(e.id));
+}
+function record(job,kind,note="",resume="",undoes=""){
+ const id=Array.from(crypto.getRandomValues(new Uint32Array(4)),n=>n.toString(16).padStart(8,"0")).join("");
+ edits.push({id,job,kind,note,resume,undoes,at:new Date().toISOString()});
+ dirty=true;$("export").disabled=false;
+ $("message").textContent="Activity recorded in this tab. Export before closing.";render();
+}
+function showCard(r){
+ const box=add($("jobs"),"article","");
+ const history=historyFor(r.job),last=history.at(-1);
+ add(box,"div",lanes[r.lane]+"  /  "+r.company,"tag");add(box,"h2",r.title);
+ add(box,"div",[r.location,r.terms,r.age].filter(Boolean).join("  ·  "),"muted");
+ add(box,"p",r.reason);
+ if(r.reminder)add(box,"small",r.reminder);
+ if(r.concerns.length)add(box,"div",r.concerns.slice(0,3).join("   ·   "),"check");
+ const d=add(box,"details","");add(d,"summary","Requirements and résumé evidence");
+ for(const [label,arr] of [["Potential requirements",r.required],["Preferred skills",r.optional],["Confirmed matches",r.matches],["Check if required or accepted as an alternative",r.review_skills||[]]]){
+   if(arr.length)add(d,"p",label+"  ·  "+arr.join(", "));
+ }
+ const seen=new Set();const list=add(d,"ul","");
+ for(const f of r.findings){if(!seen.has(f.evidence)){add(list,"li",f.evidence);seen.add(f.evidence)}}
+ if(r.proof.length){
+   add(d,"b","Possible examples to review before applying");
+   for(const p of r.proof)add(d,"p",p);
+ }
+ add(d,"small","These are possible connections from the private profile. Check ownership and results before reuse. No tailored résumé has been generated.");
+ add(d,"code",r.job+" · "+r.source);
+ const line=add(box,"div","","line");
+ if(r.url){const a=add(line,"a","Employer listing ↗");a.href=r.url;a.target="_blank";a.rel="noopener noreferrer"}
+ if(last)add(line,"b",kinds[last.kind]);
+ const form=add(box,"div","","editor");form.hidden=true;
+ button(line,"Log activity",()=>{form.hidden=!form.hidden});
+ if(last)button(line,"Undo last",()=>record(r.job,"undo","","",last.id));
+ const inputs=add(form,"div","","line");
+ const kind=add(inputs,"select","");kind.setAttribute("aria-label","Activity");
+ for(const [k,v] of Object.entries(kinds))add(kind,"option",v).value=k;
+ const note=add(inputs,"input","");note.placeholder="Optional note";note.maxLength=500;
+ const ver=add(inputs,"input","");ver.hidden=true;ver.placeholder="Résumé version";ver.maxLength=128;
+ kind.onchange=()=>{ver.hidden=kind.value!=="applied"};
+ button(inputs,"Record",()=>record(r.job,kind.value,note.value,kind.value==="applied"?ver.value:""));
+ for(const e of history)add(form,"small",new Date(e.at).toLocaleDateString()+" · "+[kinds[e.kind],e.resume,e.note].filter(Boolean).join(" · "));
+}
+const views={Brief:r=>data.selected.includes(r.job),...(data.programs?{Programs:r=>data.programs.includes(r.job)}:{}),Explore:r=>r.lane!=="exclude",Activity:r=>historyFor(r.job).length,Excluded:r=>r.lane==="exclude"};
+if(data.evidence?.roles){
+ const panel=$("skills");panel.hidden=false;
+ add(panel,"small","Across "+data.evidence.roles+" potentially relevant roles. These terms appear in qualification text and lack explicit confirmation in the profile. Some are alternatives. This is not a list of missing skills.");
+ const list=add(panel,"ul","");
+ for(const [skill,n] of Object.entries(data.evidence.unverified_mentions)){
+  const names=data.cards.filter(r=>data.evidence.jobs.some(j=>j.job===r.job&&j.verify.includes(skill))).map(r=>r.company);
+  add(list,"li",skill+" · "+n+" of "+data.evidence.roles+" · "+names.join(", "));
+ }
+}
+if(data.title){
+ document.title="Veyra · "+data.title;document.querySelector("h1").textContent=data.title;
+}
+const controls=Object.entries(views).map(([label,filter])=>[label,filter,button($("tabs"),label,()=>{tab=label;render()})]);
+$("tabs").append($("search"));
+function render(){
+ const search=$("search").value.toLowerCase().trim();
+ $("jobs").replaceChildren();
+ const pool=label=>label==="Activity"?[...data.cards,...data.archive]:data.cards;
+ for(const [label,filter,b] of controls){
+    b.textContent=label+"  "+pool(label).filter(filter).length;b.setAttribute("aria-pressed",String(label===tab));
+ }
+ const shown=pool(tab).filter(r=>views[tab](r)&&(r.company+" "+r.title).toLowerCase().includes(search));
+ for(const r of shown)showCard(r);
+ if(!shown.length)add($("jobs"),"article",tab==="Brief"&&!search?"No new actionable matches. Check Explore for secondary roles.":"No matches in this view.");
+}
+$("search").oninput=render;
+$("export").onclick=()=>{
+ const body=edits.map(e=>JSON.stringify(e)).join("\n")+"\n";
+ const url=URL.createObjectURL(new Blob([body],{type:"application/x-ndjson"}));const a=document.createElement("a");
+ a.href=url;a.download="veyra-outcomes.jsonl";a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);
+ dirty=false;$("message").textContent="Check the downloaded file before leaving. Keep it private.";
+};
+window.onbeforeunload=e=>{if(dirty){e.preventDefault();e.returnValue=true}};
+$("date").textContent=data.date+" IST";$("stats").textContent=data.summary;$("coverage").textContent=data.coverage;
+render();
+</script></html>

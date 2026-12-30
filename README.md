@@ -1,5 +1,10 @@
 # Veyra
 
+**V2 development** · [Plan](docs/V2_MASTER_PLAN.md) · [Progress and offline checks](docs/V2_PROGRESS.md)
+
+This repository and its state branch are public. Avoid personal notes, private URLs and résumé data
+in either branch or Telegram tracking commands. The private profile is local and opt-in.
+
 *Find it early. Apply with intent.* A personal job-alert pipeline: it pulls postings from company ATS feeds
 (Workday, Greenhouse, Lever, Ashby, Jibe), Adzuna and alert emails, filters and scores them against
 `config/profile.yaml`, and sends one Telegram digest a day.

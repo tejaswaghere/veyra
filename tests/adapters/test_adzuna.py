@@ -305,6 +305,19 @@ def _check_handler(template: dict, phrase_hits: dict[str, list[str]], *, phrase_
 
 
 @respx.mock
+def test_student_pilot_reserves_checks_inside_daily_budget(cfg, http, clock):
+    template = recorded("adzuna", FIXTURE)["results"][0]
+    handler, log = _check_handler(template, {"3 years": ["1"]})
+    respx.get(url__startswith=SEARCH).mock(side_effect=handler)
+    a = adapter(cfg, http, clock, check={"years": [3]}, per_day=3)
+    a.cfg = a.cfg.model_copy(update={"verification_reserve": 2})
+    postings = list(a.list_postings())
+    assert postings[0].extra["full_ad_years"] == 3
+    assert len(log) <= 3 and "what_phrase" in log[1]
+    assert sum("what" in q for q in log) == 1
+
+
+@respx.mock
 def test_experience_check_tags_jobs_with_the_smallest_phrase(cfg, http, clock) -> None:
     template = recorded("adzuna", FIXTURE)["results"][0]
     handler, log = _check_handler(template, {"3 years": ["2", "99"], "5 years": ["1", "2"]})

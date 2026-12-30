@@ -32,7 +32,7 @@ from datetime import datetime
 from typing import Any
 
 from veyra.config.models import Company, Locations, WorkdayCfg
-from veyra.http import HttpClient, HttpError
+from veyra.http import HttpClient, HttpError, retry_after_seconds
 from veyra.models import Completeness, DatePrecision, RawPosting
 from veyra.normalize.dates import parse_iso
 from veyra.normalize.locations import parse_location
@@ -118,7 +118,6 @@ class WorkdayAdapter(SourceAdapter):
         self.completeness = Completeness.FULL if self.src.mode == "full" else Completeness.SEARCH  # type: ignore[misc]
         self.enrich_budget = cfg.max_detail_fetches_per_company  # type: ignore[misc]
         self.tenant = self.src.tenant
-        self._rate_limited = False
         self._size = min(cfg.page_size, 20)  # Workday silently returns nothing above 20
 
     @property
@@ -140,6 +139,10 @@ class WorkdayAdapter(SourceAdapter):
                 raise SourceError(str(e)) from None
             if resp.status_code == 429:
                 seconds = self.cfg.global_backoff_seconds  # type: ignore[attr-defined]
+                delay = retry_after_seconds(resp.headers.get("Retry-After"), self.clock.now())
+                if delay is not None and delay > seconds:
+                    # A longer provider cooldown is outside this run's retry budget.
+                    raise RateLimited("HTTP 429: provider cooldown exceeds retry budget")
                 if attempt == 0 and self.http.hold_group(_GROUP, seconds):
                     self.notes.append(f"HTTP 429: global Workday backoff {seconds:g}s")
                     self.http.wait_group(_GROUP)
@@ -158,7 +161,7 @@ class WorkdayAdapter(SourceAdapter):
     def _list(self, facets: dict[str, list[str]], offset: int, search: str) -> dict[str, Any]:
         body = {"appliedFacets": facets, "limit": self._size, "offset": offset, "searchText": search}
         data = self._call("POST", "/jobs", body)
-        if not isinstance(data, dict) or not isinstance(data.get("jobPostings", []), list):
+        if not isinstance(data, dict) or not isinstance(data.get("jobPostings"), list):
             raise SourceError(f"{self.name}: unexpected list payload")
         return data
 
@@ -212,9 +215,11 @@ class WorkdayAdapter(SourceAdapter):
                     yield from self._paginate(facets or {}, text, cfg.max_pages_per_query, seen, now)  # type: ignore[attr-defined]
                 for text in early:
                     yield from self._paginate(facets or {}, text, cfg.early_career_max_pages, seen, now)  # type: ignore[attr-defined]
-        except RateLimited as e:
+        except RateLimited:
             self.errors += 1
-            self.notes.append(f"{e}; stopped listing")
+            self.stop_details = True
+            self.issue = "listing HTTP 429"
+            self.notes.append("HTTP 429; stopped listing")
 
     def _paginate(
         self,
@@ -277,14 +282,15 @@ class WorkdayAdapter(SourceAdapter):
     # ── detail ───────────────────────────────────────────────────────────────
 
     def enrich(self, p: RawPosting) -> RawPosting:
-        if self._rate_limited:
+        if self.stop_details:
             return p
         try:
             data = self._call("GET", p.extra["external_path"])
-        except RateLimited as e:
-            self._rate_limited = True
+        except RateLimited:
+            self.stop_details = True
+            self.issue = "detail HTTP 429"
             self.errors += 1
-            self.notes.append(f"{e}; skipped remaining detail fetches")
+            self.notes.append("HTTP 429; skipped remaining detail fetches")
             return p
         info = data["jobPostingInfo"]
         country = ((info.get("jobRequisitionLocation") or {}).get("country") or {}).get("descriptor") or (

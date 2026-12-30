@@ -1,0 +1,38 @@
+[
+  {
+    "id": "01a169a5-3435-49ee-b8ef-e15ac2be78ec",
+    "text": "Customer success manager",
+    "categories": {
+      "commitment": "Full-Time",
+      "location": "Bangalore",
+      "team": "Customer Success",
+      "allLocations": [
+        "Bangalore"
+      ]
+    },
+    "country": "IN",
+    "createdAt": 1790769718663,
+    "descriptionPlain": "\u26a1\ufe0f About Merkle Science Merkle Science",
+    "hostedUrl": "https://jobs.lever.co/merklescience/01a169a5-3435-49ee-b8ef-e15ac2be78ec",
+    "applyUrl": "https://jobs.lever.co/merklescience/01a169a5-3435-49ee-b8ef-e15ac2be78ec/apply",
+    "workplaceType": "hybrid"
+  },
+  {
+    "id": "4222e626-5be7-4c4d-a542-292a6a3a8f69",
+    "text": "Senior Data Engineer",
+    "categories": {
+      "commitment": "Full-Time",
+      "location": "Bangalore",
+      "team": "Data Science & Analytics",
+      "allLocations": [
+        "Bangalore"
+      ]
+    },
+    "country": "IN",
+    "createdAt": 1794313069565,
+    "descriptionPlain": "\u26a1\ufe0f About Merkle Science Merkle Science",
+    "hostedUrl": "https://jobs.lever.co/merklescience/4222e626-5be7-4c4d-a542-292a6a3a8f69",
+    "applyUrl": "https://jobs.lever.co/merklescience/4222e626-5be7-4c4d-a542-292a6a3a8f69/apply",
+    "workplaceType": "hybrid"
+  }
+]

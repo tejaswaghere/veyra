@@ -23,3 +23,5 @@ page; `veyra probe --record` replaced the App ID in each `redirect_url` (`utm_so
 reported on page 0 and that an offset past the end returns page 0 again), and `<id>_india_detail`
 (the detail of the first India posting). `barclays`, `fis`, `broadcom` and `qualys` have only `_list_p0`,
 kept for their differently-named India location facets.
+
+- `pilot/*-pilot.json` contains two shortened public postings per board from the 30 December 2026 IST Greenhouse and Lever discovery run. The adapter tests exercise field mapping and links. Descriptions are abbreviated and unsuitable for eligibility evaluation. Full snapshots stay local.

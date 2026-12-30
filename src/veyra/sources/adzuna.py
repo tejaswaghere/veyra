@@ -35,7 +35,7 @@ from veyra.http import HttpClient
 from veyra.models import Completeness, RawPosting, SalaryRaw
 from veyra.normalize.dates import parse_iso
 from veyra.normalize.text import strip_html
-from veyra.sources.base import ProbeRequest, SourceAdapter, SourceError, SourceSkipped
+from veyra.sources.base import ProbeRequest, SourceAdapter, SourceError, SourceSkipped, failure_code
 from veyra.sources.budget import BudgetExhausted, CallBudget
 
 API = "https://api.adzuna.com/v1/api/jobs/{country}/search/{page}"
@@ -134,11 +134,21 @@ class AdzunaAdapter(SourceAdapter):
         queries = [(w, c) for w in cfg.what for c in cfg.where]
         open_queries = dict.fromkeys(queries, True)
         page = 1
+        reserve = min(cfg.verification_reserve, cfg.experience_check.max_calls)
         try:
             while any(open_queries.values()):
                 for query in queries:
                     if not open_queries[query]:
                         continue
+                    if (
+                        reserve
+                        and cfg.experience_check.enabled
+                        and groups
+                        and self.budget.remaining(now) <= reserve
+                    ):
+                        self.notes.append("paused discovery to reserve experience checks")
+                        open_queries.clear()
+                        break
                     data = self._search(self._params(*query), page, now)
                     results = data["results"]
                     for job in results:
@@ -160,7 +170,8 @@ class AdzunaAdapter(SourceAdapter):
                 years = self._experience_check(groups, now)
             except SourceError as e:  # the jobs already listed are kept; they just stay unchecked
                 self.errors += 1
-                self.notes.append(f"experience check failed: {e}"[:200])
+                self.issue = f"verification {failure_code(e)}"
+                self.notes.append(f"experience check failed: {failure_code(e)}")
                 years = {}
         except BudgetExhausted as e:
             self.notes.append(f"{e}; stopped after {self.calls} calls")

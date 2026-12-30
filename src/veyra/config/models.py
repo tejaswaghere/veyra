@@ -402,6 +402,7 @@ class AdzunaCfg(StrictModel):
     what: list[str] = Field(min_length=1)
     where: list[str] = Field(min_length=1)
     experience_check: AdzunaExperienceCheck
+    verification_reserve: int = Field(default=0, ge=0, exclude_if=lambda n: n == 0)
 
 
 class EmailParserCfg(StrictModel):

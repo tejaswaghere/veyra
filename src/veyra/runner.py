@@ -36,7 +36,7 @@ from veyra.reports.applications import ApplicationsError, funnel, load_applicati
 from veyra.reports.missed import MissedError, check_missed, load_missed
 from veyra.reports.weekly import is_weekly_day, render_weekly
 from veyra.sources import broad_filter
-from veyra.sources.base import SourceAdapter, SourceSkipped
+from veyra.sources.base import SourceAdapter, SourceSkipped, failure_code
 from veyra.store.actions import applications_from, missed_from, read_events
 from veyra.store.jsonl_store import (
     JobStore,
@@ -48,7 +48,6 @@ from veyra.store.jsonl_store import (
     write_jd_day,
 )
 
-ERROR_MAX_CHARS = 300
 MAX_PARALLEL_SOURCES = 4  # different hosts; per-host spacing is still enforced by HttpClient
 
 
@@ -60,6 +59,7 @@ class RunReport:
     ingested: list[Ingested] = field(default_factory=list)
     closed: list[str] = field(default_factory=list)
     notes: dict[str, list[str]] = field(default_factory=dict)  # per-source, secret-free
+    diagnostics: dict[str, dict[str, int | str]] = field(default_factory=dict)
 
     @property
     def jd_entries(self) -> dict[str, str]:
@@ -71,6 +71,7 @@ class RunReport:
 class _Fetched:
     health: SourceHealth
     postings: list[RawPosting]
+    detail_texts: int
 
 
 def _posted_at(p: RawPosting) -> datetime | None:
@@ -84,15 +85,18 @@ def _has_stored_jd(store: JobStore, p: RawPosting) -> bool:
 
 def _fail(health: SourceHealth, e: Exception) -> None:
     health.status = "failed"
-    health.last_error = f"{type(e).__name__}: {e}"[:ERROR_MAX_CHARS]
+    health.last_error = failure_code(e)
 
 
 def _fetch(adapter: SourceAdapter, store: JobStore, cfg: VeyraConfig) -> _Fetched:
     health = empty(adapter.name)
     started, errors_before = time.perf_counter(), adapter.http.thread_errors()
     postings: list[RawPosting] = []
+    detail_texts = 0
     try:
         listed = list(adapter.list_postings())
+        if adapter.errors and not adapter.issue:
+            adapter.issue = "listing partial"
         health.retrieved = len(listed)
         postings = [p for p in listed if broad_filter.passes(p, cfg)]
         health.passed_broad_filter = len(postings)
@@ -106,20 +110,32 @@ def _fetch(adapter: SourceAdapter, store: JobStore, cfg: VeyraConfig) -> _Fetche
                 _posted_at(postings[i]) or datetime.min.replace(tzinfo=postings[i].retrieved_at.tzinfo),
             ), reverse=True)  # fmt: skip
             for i in first[:budget]:
+                if adapter.stop_details:
+                    break
+                health.enriched += 1
                 try:
+                    before = postings[i]
                     postings[i] = adapter.enrich(postings[i])
+                    if (postings[i].description_text or "").strip() and (
+                        postings[i].description_text != before.description_text
+                    ):
+                        detail_texts += 1
                 except Exception as e:  # contract: per-item failure → keep the list-level posting
                     adapter.skip(f"enrich {postings[i].source_job_id}", e)
-                health.enriched += 1
-            if len(wanted) > budget:
+                    code = failure_code(e)
+                    adapter.issue = f"detail {code}"
+                    if code in {"HTTP 401", "HTTP 403", "HTTP 429"}:
+                        adapter.stop_details = True
+            if len(wanted) > budget and not adapter.stop_details:
                 adapter.notes.append(f"enriched {budget} of {len(wanted)} new postings (budget)")
     except SourceSkipped as e:  # deliberate: no credentials, budget used up
-        health.status, health.last_error = "skipped", str(e)[:ERROR_MAX_CHARS]
+        health.status, health.last_error = "skipped", failure_code(e)
     except Exception as e:
         _fail(health, e)
+        adapter.issue = f"listing {health.last_error}"
     health.duration_s = round(time.perf_counter() - started, 2)
     health.http_errors = adapter.http.thread_errors() - errors_before
-    return _Fetched(health, postings)
+    return _Fetched(health, postings, detail_texts)
 
 
 def _ingest(
@@ -133,6 +149,7 @@ def _ingest(
                 result = ingest(store, posting, cfg, now=now, baseline=baseline)
             except Exception as e:
                 adapter.skip(f"ingest {posting.source_job_id}", e)
+                adapter.issue = adapter.issue or f"ingest {failure_code(e)}"
                 continue
             report.ingested.append(result)
             if result.record.last_eval["decision"] != "reject":
@@ -143,6 +160,14 @@ def _ingest(
             health.status = "warn_zero"  # §6: alert emails arrived but no job parsed
     if adapter.notes:
         report.notes[adapter.name] = list(adapter.notes)
+    report.diagnostics[adapter.name] = {
+        "passed_filter": health.passed_broad_filter,
+        "detail_attempts": health.enriched,
+        "detail_texts": fetched.detail_texts,
+        "http_errors": health.http_errors,
+    }
+    if adapter.issue:
+        report.diagnostics[adapter.name]["issue"] = adapter.issue
     return health
 
 
@@ -338,7 +363,13 @@ def finish(
         "sent": sent,
         "shown": shown,
         "sources": {
-            h.source: {"status": h.status, "retrieved": h.retrieved, "new": h.new} for h in report.health
+            h.source: {
+                "status": h.status,
+                "retrieved": h.retrieved,
+                "new": h.new,
+                **report.diagnostics.get(h.source, {}),
+            }
+            for h in report.health
         },
         "bands": dict(sorted(bands.items())),
         "duplicates_linked": sum(1 for i in report.ingested if i.created and i.record.probable_duplicate_of),

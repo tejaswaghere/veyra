@@ -1,0 +1,40 @@
+[
+  {
+    "id": "bceb284f-56bd-48a1-9c46-dec05d28dc18",
+    "text": "Software Engineer, Intern",
+    "categories": {
+      "commitment": "Full-time",
+      "department": "Technology",
+      "location": "Bangalore",
+      "team": "Engineering",
+      "allLocations": [
+        "Bangalore"
+      ]
+    },
+    "country": "IN",
+    "createdAt": 1796121542464,
+    "descriptionPlain": "About Us We are a global",
+    "hostedUrl": "https://jobs.lever.co/Wayground/bceb284f-56bd-48a1-9c46-dec05d28dc18",
+    "applyUrl": "https://jobs.lever.co/Wayground/bceb284f-56bd-48a1-9c46-dec05d28dc18/apply",
+    "workplaceType": "onsite"
+  },
+  {
+    "id": "47a2dbee-4c45-4335-8f57-c71100b31f2e",
+    "text": "Account Executive",
+    "categories": {
+      "commitment": "Full-time",
+      "department": "Sales & Business Development",
+      "location": "Bangalore",
+      "team": "Inside Sales",
+      "allLocations": [
+        "Bangalore"
+      ]
+    },
+    "country": "IN",
+    "createdAt": 1743011042664,
+    "descriptionPlain": "About Us We are a global",
+    "hostedUrl": "https://jobs.lever.co/Wayground/47a2dbee-4c45-4335-8f57-c71100b31f2e",
+    "applyUrl": "https://jobs.lever.co/Wayground/47a2dbee-4c45-4335-8f57-c71100b31f2e/apply",
+    "workplaceType": "onsite"
+  }
+]

@@ -1,0 +1,34 @@
+# Only loaded by the opt-in discovery pilot.
+companies:
+  - {id: enterpret, name: Enterpret, aliases: [enterpret], category: startup, boost: 0, enabled: true, source: {type: greenhouse, board: enterpret}}
+  - {id: cloudsek, name: CloudSEK, aliases: [cloudsek], category: startup, boost: 0, enabled: true, source: {type: greenhouse, board: cloudsek}}
+  - {id: greenland-investment, name: Greenland Investment Management, aliases: [greenland investment management], category: finance, boost: 0, enabled: true, source: {type: greenhouse, board: greenlandinvestmentmanagement}}
+  - {id: wayground, name: Wayground, aliases: [wayground, quizizz], category: startup, boost: 0, enabled: true, source: {type: lever, site: Wayground}}
+  - {id: merkle-science, name: Merkle Science, aliases: [merkle science], category: startup, boost: 0, enabled: true, source: {type: lever, site: merklescience}}
+rotation_slots: 4
+verification_reserve: 20
+student_queries:
+  - Machine Learning Intern
+  - SDE Intern
+  - AI Engineer Intern
+  - Graduate Engineer Trainee
+  - Generative AI Intern
+  - Python Developer Intern
+  - Computer Vision Intern
+  - Associate Software Engineer
+  - Data Science Intern
+  - Software Engineering Intern
+  - AI Research Intern
+  - Graduate Software Engineer
+  - AI Intern
+  - Backend Engineering Intern
+  - ML Research Intern
+  - Software Engineer I
+  - NLP Intern
+  - New Grad
+  - University Graduate
+  - 2027 Graduate
+  - 2027 Batch
+  - Technical Apprentice
+  - AI ML Apprentice
+  - Fresher Python Developer

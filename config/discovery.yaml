@@ -1,0 +1,10 @@
+# Exploratory boards. Never included in the fixed comparison or the daily production runner.
+companies:
+  - {id: karya, name: Karya, aliases: [karya], category: startup, boost: 0, enabled: true, source: {type: greenhouse, board: karya}}
+  - {id: drivetrain, name: Drivetrain, aliases: [drivetrain], category: startup, boost: 0, enabled: true, source: {type: lever, site: drivetrain}}
+  - {id: meraki-labs, name: Meraki Labs, aliases: [meraki labs], category: startup, boost: 0, enabled: true, source: {type: ashby, org: Meraki-Labs}}
+  - {id: certifyos, name: CertifyOS, aliases: [certifyos], category: startup, boost: 0, enabled: true, source: {type: ashby, org: certifyos}}
+  - {id: shyftlabs, name: ShyftLabs, aliases: [shyftlabs], category: startup, boost: 0, enabled: true, source: {type: lever, site: shyftlabs}}
+  - {id: ion-group, name: ION Group, aliases: [ion group], category: finance, boost: 0, enabled: true, source: {type: lever, site: ion}}
+  - {id: maxima, name: Maxima, aliases: [maxima], category: startup, boost: 0, enabled: true, source: {type: ashby, org: Maxima}}
+  - {id: arcesium, name: Arcesium, aliases: [arcesium], category: finance, boost: 0, enabled: true, source: {type: greenhouse, board: arcesiumllc}}

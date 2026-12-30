@@ -6,6 +6,7 @@ Adapters are the only code besides the store and Telegram that does I/O. They ma
 
 from __future__ import annotations
 
+import re
 from abc import ABC, abstractmethod
 from collections.abc import Iterator
 from dataclasses import dataclass, field
@@ -27,6 +28,24 @@ class SourceSkipped(Exception):
     """The source deliberately did not run (missing credentials, budget used up). Health status `skipped`."""
 
 
+def failure_code(error: Exception) -> str:
+    """A bounded category for public logs. Never include payloads, URLs or exception arguments."""
+    if isinstance(error, SourceError | HttpError):
+        match = re.search(r"\bHTTP ([45]\d\d)\b", str(error))
+        if match:
+            return match.group()
+        return "SourceError"
+    if isinstance(error, SourceSkipped):
+        for prefix in ("no ADZUNA_APP_ID", "no GMAIL_USER", "Adzuna budget used up"):
+            if str(error).startswith(prefix):
+                return prefix
+        return "skipped"
+    for kind in (KeyError, TypeError, ValueError, AttributeError, TimeoutError, RuntimeError):
+        if isinstance(error, kind):
+            return kind.__name__
+    return "error"
+
+
 @dataclass(frozen=True)
 class ProbeRequest:
     """One request `veyra probe --record` sends and saves verbatim, e.g. the first list page."""
@@ -46,6 +65,8 @@ class SourceAdapter(ABC):
     def __init__(self, cfg: BaseModel, company: Company | None, http: HttpClient, clock: Clock):
         self.cfg, self.company, self.http, self.clock = cfg, company, http, clock
         self.errors = 0  # skipped malformed items + failed enrich calls → health status "partial"
+        self.stop_details = False
+        self.issue: str | None = None
         self.notes: list[str] = []  # short, secret-free explanations for the health record
         self.zero_yield_suspect = False  # input arrived but nothing parsed (email alerts) → `warn_zero`
 
@@ -77,7 +98,7 @@ class SourceAdapter(ABC):
             raise SourceError(str(e)) from None
 
     def skip(self, item_ref: str, error: Exception) -> None:
-        """Record a malformed item that was skipped (not fatal)."""
+        """Count malformed items. Omit the untrusted reference and error text from public notes."""
         self.errors += 1
         if len(self.notes) < 3:
-            self.notes.append(f"skipped {item_ref}: {type(error).__name__}: {error}"[:200])
+            self.notes.append(f"skipped item: {failure_code(error)}")

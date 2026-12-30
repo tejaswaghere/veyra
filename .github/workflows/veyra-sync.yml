@@ -28,7 +28,11 @@ jobs:
       - name: Check out state (branch veyra-state → .state/)
         run: |
           git fetch --depth=1 origin veyra-state
+          git cat-file -e FETCH_HEAD:state/jobs.jsonl
+          git cat-file -e FETCH_HEAD:state/runs.jsonl
           git worktree add --detach .state FETCH_HEAD
+          test -s .state/state/runs.jsonl
+          test -s .state/state/jobs.jsonl
           mkdir -p .state/state
 
       - uses: actions/setup-python@v5

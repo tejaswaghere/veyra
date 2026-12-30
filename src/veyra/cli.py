@@ -12,6 +12,18 @@ from veyra.config.loader import ConfigError, load_config
 from veyra.config.validate import summarize
 
 
+def _cmd_validate_candidate(args: argparse.Namespace) -> int:
+    from veyra.candidate import ProfileError, load_candidate
+
+    try:
+        load_candidate(args.file)
+    except ProfileError as exc:
+        print(exc, file=sys.stderr)
+        return 2
+    print("Private profile valid. Generation disabled.")
+    return 0
+
+
 def _cmd_validate_config(args: argparse.Namespace) -> int:
     try:
         cfg = load_config(args.config_dir)
@@ -424,6 +436,9 @@ def build_parser() -> argparse.ArgumentParser:
     p = sub.add_parser("validate-config", help="load and validate config/*.yaml and data/*.yaml")
     p.add_argument("--data-dir", type=Path, default=Path("data"), help="applications.yaml, missed.yaml")
     p.set_defaults(func=_cmd_validate_config)
+    p = sub.add_parser("validate-candidate", help="check a local private profile without printing values")
+    p.add_argument("--file", type=Path, default=Path(".private/candidate.yaml"))
+    p.set_defaults(func=_cmd_validate_candidate)
     p = sub.add_parser("explain", help="print the full score breakdown for a job")
     p.add_argument("target", help="fixture.yaml, a veyra_id (vy_…) or a posting URL")
     p.add_argument("--state-dir", type=Path, default=Path(".state/state"), help="default: ./.state/state")

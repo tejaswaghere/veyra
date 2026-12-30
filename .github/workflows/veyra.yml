@@ -40,11 +40,33 @@ jobs:
 
       - name: Check out state (branch veyra-state → .state/)
         id: state
+        env:
+          BASELINE: ${{ inputs.baseline }}
         run: |
+          set -eu
           if git fetch --depth=1 origin veyra-state; then
+            git cat-file -e FETCH_HEAD:state/jobs.jsonl
+            git cat-file -e FETCH_HEAD:state/runs.jsonl
             git worktree add --detach .state FETCH_HEAD
+            test -s .state/state/runs.jsonl
+            test -s .state/state/jobs.jsonl
           else
-            echo "Branch veyra-state does not exist yet: starting with empty state."
+            # Only an explicit first baseline may bootstrap a positively absent branch.
+            if [ "$BASELINE" != "true" ]; then
+              echo "State fetch failed. Refusing to run with empty history."
+              exit 1
+            fi
+            if git ls-remote --exit-code --heads origin refs/heads/veyra-state >/dev/null; then
+              echo "State branch exists but could not be fetched."
+              exit 1
+            else
+              status=$?
+              if [ "$status" -ne 2 ]; then
+                echo "Could not verify state branch absence."
+                exit 1
+              fi
+            fi
+            echo "Confirmed first baseline without an existing state branch."
             git worktree add --detach .state
             git -C .state checkout -q --orphan veyra-state
             git -C .state rm -rq --cached .
